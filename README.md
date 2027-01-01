@@ -24,3 +24,28 @@ IPv6 线路在测速节点无法验证时保留并排在最后。测速在服务
 
 ## 影视仓添加
 设置 → 直播地址 → 粘贴 live.txt 订阅地址 → 确认 → 返回直播页。
+
+## 影视源接口（直播 + 点播）
+- **配置地址（影视仓/TVBox 填这个）**：https://iptv-aggregator.pages.dev/config.json
+  影视仓：设置 → 配置地址（数据源）→ 粘贴 → 确认，即同时有直播与点播。
+- **点播接口**（MacCMS 兼容，TVBox type=1）：https://iptv-aggregator.pages.dev/api/vod
+  - `?ac=list` 分类 + 首页；`?ac=videolist&t=分类id&pg=页码` 分类列表；
+    `?ac=detail&ids=影片id` 详情（含播放地址）；`?ac=videolist&wd=关键词` 搜索。
+  - 实现在 `functions/api/vod.js`（Cloudflare Pages Functions），每日 workflow 只提交
+    `site/`，不会动它；`site/config.json`、`site/custom.json` 由 `aggregate.py` 每次生成。
+- **直播地址**：https://iptv-aggregator.pages.dev/live.txt
+
+点播内容为 Internet Archive (archive.org) 公开条目：公有领域经典电影、默片、
+开放授权动画与纪录片（Prelinger 等馆藏），播放为 archive.org 官方直链（高清/流畅两档）。
+不接盗版采集站、不抓付费/加密内容；版权归原权利方，非最新院线片，片名多为英文。
+
+### 加自有影片（我的收藏分类）
+编辑仓库根目录 `custom.json`（数组），每日聚合自动同步到线上 `/custom.json`，
+接口「我的收藏」分类与搜索即包含。格式：
+```json
+[{"enabled": true, "name": "我的影片", "url": "https://example.com/movie.mp4",
+  "pic": "https://example.com/poster.jpg", "year": "2026",
+  "category": "我的收藏", "remarks": "自有", "content": "简介"}]
+```
+`url` 需为可直连的 mp4/m3u8 直链；只放自有版权或已获授权的内容。
+`enabled: false` 的条目不展示（仓库里有一条示例）。

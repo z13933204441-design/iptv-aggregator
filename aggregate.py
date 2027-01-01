@@ -286,10 +286,41 @@ def main():
                          for g, chs in groups.items() for c in chs]}
     (SITE / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     (SITE / "index.html").write_text(render_html(data), encoding="utf-8")
+    write_vod_files()
     print(f"\n完成：{total} 个频道 / {lines} 条线路 / {len(groups)} 个分组，更新于 {now}")
     for g, v in groups.items():
         print(f"  {g}: {len(v)}")
     return 0
+
+def write_vod_files():
+    """影视源接口静态文件：TVBox/影视仓配置 config.json + 自有影片 custom.json。
+    点播接口本身在 functions/api/vod.js（Cloudflare Pages Functions，workflow 不动）。
+    本函数每次聚合都重写 site/config.json 与 site/custom.json，每日更新不丢。"""
+    base_url = "https://iptv-aggregator.pages.dev"
+    config = {
+        "spider": "",
+        "wallpaper": "",
+        "lives": [{
+            "name": "直播", "type": 0, "url": f"{base_url}/live.txt",
+            "playerType": 1, "ua": "Mozilla/5.0", "epg": "", "logo": "",
+        }],
+        "sites": [{
+            "key": "archive_vod", "name": "公有领域影院", "type": 1,
+            "api": f"{base_url}/api/vod", "playUrl": "",
+            "searchable": 1, "quickSearch": 1, "filterable": 1, "changeable": 1,
+        }],
+        "parses": [], "flags": [], "ads": [],
+    }
+    (SITE / "config.json").write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8")
+    custom_src = ROOT / "custom.json"
+    custom_text = custom_src.read_text(encoding="utf-8") if custom_src.exists() else "[]"
+    try:
+        json.loads(custom_text)
+    except Exception:
+        print("[警告] custom.json 不是合法 JSON，site/custom.json 写空数组")
+        custom_text = "[]"
+    (SITE / "custom.json").write_text(custom_text, encoding="utf-8")
+    print("影视源接口文件已写：site/config.json、site/custom.json")
 
 if __name__ == "__main__":
     sys.exit(main())

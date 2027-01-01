@@ -1,0 +1,31 @@
+{
+  "spider": "",
+  "wallpaper": "",
+  "lives": [
+    {
+      "name": "直播",
+      "type": 0,
+      "url": "https://iptv-aggregator.pages.dev/live.txt",
+      "playerType": 1,
+      "ua": "Mozilla/5.0",
+      "epg": "",
+      "logo": ""
+    }
+  ],
+  "sites": [
+    {
+      "key": "archive_vod",
+      "name": "公有领域影院",
+      "type": 1,
+      "api": "https://iptv-aggregator.pages.dev/api/vod",
+      "playUrl": "",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    }
+  ],
+  "parses": [],
+  "flags": [],
+  "ads": []
+}
