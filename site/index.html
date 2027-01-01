@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPTV 公开直播源聚合</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0f1115;color:#e8e8e8;max-width:860px;margin:0 auto;padding:20px}
+h1{font-size:22px}.tag{display:inline-block;background:#1e2430;border-radius:999px;padding:4px 12px;margin:3px;font-size:13px}
+.box{background:#171b23;border:1px solid #262d3a;border-radius:12px;padding:14px;margin:14px 0;word-break:break-all}
+button{background:#ff7a1a;color:#fff;border:0;border-radius:8px;padding:8px 16px;cursor:pointer}
+input{width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#0f1115;color:#fff;box-sizing:border-box}
+.ch{padding:6px 0;border-bottom:1px solid #1e2430;font-size:14px}.g{color:#ff9a4d;font-size:12px}
+small{color:#9aa3b2}
+</style></head><body>
+<h1>📺 IPTV 公开直播源聚合</h1>
+<p>共 <b>1513</b> 个频道 · 2212 条线路 · 更新于 2027-01-01 21:19（北京时间）</p>
+<div><span class='tag'>央视 94</span><span class='tag'>卫视 54</span><span class='tag'>港澳台 75</span><span class='tag'>地方/专题 162</span><span class='tag'>体育 82</span><span class='tag'>影视 131</span><span class='tag'>少儿动漫 30</span><span class='tag'>新闻财经 147</span><span class='tag'>综艺生活 52</span><span class='tag'>国际 260</span><span class='tag'>其他 426</span></div>
+<div class="box"><b>订阅地址（影视仓 / TVBox 用 txt，播放器用 m3u）</b><br><br>
+txt：<span id="txt"></span> <button onclick="copy('txt')">复制</button><br><br>
+m3u：<span id="m3u"></span> <button onclick="copy('m3u')">复制</button>
+<p><small>影视仓添加：设置 → 直播地址 → 粘贴 txt 订阅地址 → 确认，返回直播页即可。</small></p></div>
+<input id="q" placeholder="搜索频道名…" oninput="render()">
+<div id="list"></div>
+<div class="box"><b>来源</b><ul><li>iptv-org 中国（解析 161 条，新增线路 146）</li><li>iptv-org 香港（解析 26 条，新增线路 25）</li><li>iptv-org 台湾（解析 36 条，新增线路 36）</li><li>iptv-org 澳门（解析 6 条，新增线路 6）</li><li>iptv-org 中文（解析 246 条，新增线路 41）</li><li>fanmingming IPv6（解析 76 条，新增线路 76）</li><li>Guovin IPv4（解析 473 条，新增线路 346）</li><li>myIPTV IPv4（解析 1212 条，新增线路 869）</li><li>myIPTV IPv6（解析 853 条，新增线路 464）</li><li>zbds IPv4（解析 337 条，新增线路 160）</li><li>junhong044 tvbox（解析 660 条，新增线路 43）</li></ul>
+<small>本页仅聚合公开可获取的免费/公共直播源（如 iptv-org 等公开仓库），不破解、不提供付费/加密频道。
+流地址版权归原播出方所有，仅供个人学习与测试；如某源失效，重新运行聚合脚本刷新即可。</small></div>
+<script>
+var base=location.href.replace(/index\.html.*$/,'').replace(/\/$/,'');
+document.getElementById('txt').textContent=base+'/live.txt';
+document.getElementById('m3u').textContent=base+'/live.m3u';
+function copy(id){navigator.clipboard.writeText(document.getElementById(id).textContent).then(function(){alert('已复制');});}
+var DATA=[];
+fetch('data.json').then(function(r){return r.json();}).then(function(d){DATA=d.channels;render();});
+function render(){
+  var q=document.getElementById('q').value.trim();
+  var rows=DATA.filter(function(c){return !q||c.name.indexOf(q)>=0;}).slice(0,400);
+  document.getElementById('list').innerHTML=rows.map(function(c){
+    return '<div class="ch"><span class="g">'+c.group+'</span> '+c.name+' <small>'+c.urls.length+' 条线路</small></div>';
+  }).join('')+(rows.length===400?'<p><small>仅显示前 400 条，输入关键词缩小范围</small></p>':'');
+}
+</script></body></html>
