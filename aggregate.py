@@ -2,7 +2,8 @@
 """IPTV 公开直播源聚合：抓取公开免费 m3u/txt -> 去重 -> 分组 -> 输出 live.m3u/live.txt/index.html
 仅聚合公开可获取的免费/公共源，不破解、不抓取付费加密频道。版权归原播出方，仅供个人学习。
 零依赖，python3 aggregate.py 即可重复运行刷新。"""
-import json, re, ssl, sys, urllib.request
+import json, os, re, ssl, statistics, sys, time, urllib.error, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from collections import OrderedDict
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -104,6 +105,109 @@ def classify(name, hint):
 
 GROUP_ORDER = ["央视","卫视","港澳台","地方/专题","体育","影视","少儿动漫","新闻财经","综艺生活","国际","其他"]
 
+
+CHECK = os.environ.get("CHECK", "1") != "0"
+CHECK_TIMEOUT = float(os.environ.get("CHECK_TIMEOUT", "5"))
+CHECK_WORKERS = int(os.environ.get("CHECK_WORKERS", "50"))
+# 首字节超过此毫秒数视为加载慢并剔除（IPv6 未验证线路除外）
+CHECK_SLOW_MS = float(os.environ.get("CHECK_SLOW_MS", "4000"))
+
+def is_ipv6_url(url):
+    try:
+        host = urllib.parse.urlparse(url).hostname or ""
+    except Exception:
+        return False
+    return ":" in host
+
+def _probe_once(url):
+    """轻量探测一条线路，返回 (保留?, 耗时ms或None, 说明)。
+    GET 只读少量字节即断开；200/206 且首字节不慢才保留。
+    IPv6 字面地址探测失败不剔除（测速节点可能无 IPv6），标记未验证排最后。"""
+    start = time.monotonic()
+    try:
+        headers = dict(UA)
+        headers["Range"] = "bytes=0-8191"
+        safe = urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~")
+        req = urllib.request.Request(safe, headers=headers)
+        ctx = ssl.create_default_context()
+        with urllib.request.urlopen(req, timeout=CHECK_TIMEOUT, context=ctx) as r:
+            status = r.status
+            try:
+                (r.read1(8192) if hasattr(r, 'read1') else r.read(8192))
+            except Exception:
+                pass  # 已拿到响应头，读流中断不算失效
+            ms = (time.monotonic() - start) * 1000
+            if status in (200, 206):
+                if ms > CHECK_SLOW_MS:
+                    return (False, ms, f"slow {ms:.0f}ms")
+                return (True, ms, f"{status}")
+            return (False, ms, f"http {status}")
+    except urllib.error.HTTPError as e:
+        ms = (time.monotonic() - start) * 1000
+        if is_ipv6_url(url):
+            return (True, None, f"ipv6-unverified http {e.code}")
+        return (False, ms, f"http {e.code}")
+    except Exception as e:
+        ms = (time.monotonic() - start) * 1000
+        if is_ipv6_url(url):
+            return (True, None, f"ipv6-unverified {type(e).__name__}")
+        return (False, ms, type(e).__name__)
+
+
+def probe(url):
+    keep, ms, note = _probe_once(url)
+    # 超时/连接类失败重试一次，避免瞬时抖动误杀（HTTP 状态码不重试）
+    if not keep and not note.startswith("http") and not note.startswith("slow"):
+        keep2, ms2, note2 = _probe_once(url)
+        if keep2:
+            return keep2, ms2, note2
+    return keep, ms, note
+
+def check_channels(channels):
+    """并发测速：剔除失效/慢线路，同频道按耗时升序（未验证 IPv6 最后），每频道最多 4 条。"""
+    urls = [u for ch in channels.values() for u in ch["urls"]]
+    print(f"[测速] 共 {len(urls)} 条线路，并发 {CHECK_WORKERS}，超时 {CHECK_TIMEOUT}s，慢阈值 {CHECK_SLOW_MS:.0f}ms ...")
+    t0 = time.monotonic()
+    results = {}
+    with ThreadPoolExecutor(max_workers=CHECK_WORKERS) as ex:
+        for url, res in zip(urls, ex.map(probe, urls)):
+            results[url] = res
+    kept_ms, unverified, removed = [], 0, 0
+    fail_stats = {}
+    for ch in channels.values():
+        scored = []
+        for u in ch["urls"]:
+            keep, ms, note = results[u]
+            if keep:
+                scored.append((ms if ms is not None else float("inf"), u))
+                if ms is None:
+                    unverified += 1
+                else:
+                    kept_ms.append(ms)
+            else:
+                removed += 1
+                fail_stats[note.split()[0]] = fail_stats.get(note.split()[0], 0) + 1
+        scored.sort(key=lambda x: x[0])
+        ch["urls"] = [u for _, u in scored[:4]]
+        ch["latency_ms"] = [None if ms == float("inf") else round(ms) for ms, _ in scored[:4]]
+    elapsed = time.monotonic() - t0
+    info = {
+        "enabled": True,
+        "checked_lines": len(urls),
+        "removed_lines": removed,
+        "unverified_ipv6_lines": unverified,
+        "median_ms": round(statistics.median(kept_ms)) if kept_ms else None,
+        "p90_ms": round(sorted(kept_ms)[int(len(kept_ms) * 0.9)]) if kept_ms else None,
+        "elapsed_sec": round(elapsed, 1),
+        "timeout_sec": CHECK_TIMEOUT,
+        "slow_threshold_ms": CHECK_SLOW_MS,
+        "fail_reasons": fail_stats,
+        "note": "服务器节点测速过滤：失效与首字节过慢线路已剔除，同频道快线在前；IPv6 线路测速节点无法验证时保留排后。测速结果与本地宽带可能有差异。",
+    }
+    print(f"[测速] 完成：剔除 {removed} 条，IPv6 未验证保留 {unverified} 条，"
+          f"保留线路中位响应 {info['median_ms']}ms，耗时 {elapsed:.1f}s")
+    return info
+
 def render_html(d):
     stats = "".join(f"<span class='tag'>{g} {n}</span>" for g, n in d["groups"].items())
     srcs = "".join(f"<li>{s['name']}（解析 {s['parsed']} 条，{s['note']}）</li>" for s in d["sources"])
@@ -112,7 +216,8 @@ def render_html(d):
                .replace("{{LINES}}", str(d["total_lines"]))
                .replace("{{UPDATED}}", d["updated"])
                .replace("{{STATS}}", stats)
-               .replace("{{SOURCES}}", srcs))
+               .replace("{{SOURCES}}", srcs)
+               .replace("{{CHECK}}", (d.get("check") or {}).get("note", "本次未测速过滤。")))
 
 def main():
     channels = OrderedDict()
@@ -137,11 +242,19 @@ def main():
             key = norm(name) or name
             if key not in channels:
                 channels[key] = {"name": name.strip(), "group": classify(name, hint), "urls": []}
-            if len(channels[key]["urls"]) < 4:
+            if len(channels[key]["urls"]) < (6 if CHECK else 4):
                 channels[key]["urls"].append(u)
                 added += 1
         report.append((label, url, len(items), f"新增线路 {added}"))
         print(f"[ok] {label}: 解析 {len(items)} 条，新增线路 {added}")
+
+    pre_channels = len(channels)
+    pre_lines = sum(len(c["urls"]) for c in channels.values())
+    check_info = check_channels(channels) if CHECK else {"enabled": False, "note": "本次未测速过滤（CHECK=0）。"}
+    if CHECK:
+        channels = OrderedDict((k, v) for k, v in channels.items() if v["urls"])
+    check_info["before_channels"] = pre_channels
+    check_info["before_lines"] = pre_lines
 
     groups = OrderedDict((g, []) for g in GROUP_ORDER)
     for ch in channels.values():
@@ -165,10 +278,11 @@ def main():
             for c in chs:
                 for u in c["urls"]:
                     f.write(f'{c["name"]},{u}\n')
-    data = {"updated": now, "total_channels": total, "total_lines": lines,
+    data = {"updated": now, "total_channels": total, "total_lines": lines, "check": check_info,
             "groups": {g: len(v) for g, v in groups.items()},
             "sources": [{"name": a, "url": b, "parsed": c, "note": d} for a, b, c, d in report],
-            "channels": [{"name": c["name"], "group": g, "urls": c["urls"]}
+            "channels": [{"name": c["name"], "group": g, "urls": c["urls"],
+                          "latency_ms": c.get("latency_ms", [])}
                          for g, chs in groups.items() for c in chs]}
     (SITE / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     (SITE / "index.html").write_text(render_html(data), encoding="utf-8")

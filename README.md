@@ -4,7 +4,13 @@
 不破解、不提供付费/加密频道。流地址版权归原播出方，仅供个人学习。
 
 ## 本地刷新
-    python3 aggregate.py        # 输出 site/live.m3u、site/live.txt、site/index.html、site/data.json
+    python3 aggregate.py        # 聚合 + 线路测速过滤，输出 site/live.m3u、site/live.txt、site/index.html、site/data.json
+    CHECK=0 python3 aggregate.py  # 跳过测速（调试用）
+
+测速过滤（默认开启）：并发探测每条线路，失效（超时/403/404/410/5xx 等）
+与首字节过慢（>4 秒）的线路剔除，同频道按响应快慢排序、最多保留 4 条；
+IPv6 线路在测速节点无法验证时保留并排在最后。测速在服务器节点进行，
+与本地宽带实际体验可能有差异。每日自动更新（GitHub Actions）同样带测速。
 
 ## 部署到 Cloudflare Pages（免费，推荐）
 1. GitHub 新建仓库 iptv-aggregator，把本目录全部文件推上去（或让 Muse 推）。
