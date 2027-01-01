@@ -1,0 +1,21 @@
+name: update-iptv
+on:
+  schedule:
+    - cron: "0 20 * * *"   # 北京时间每天 04:00 自动刷新
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 aggregate.py
+      - run: |
+          git config user.name "iptv-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add site/
+          git diff --cached --quiet || git commit -m "auto update $(date -u +%F)"
+          git push
