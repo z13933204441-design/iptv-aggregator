@@ -240,13 +240,15 @@ CGTN阿语,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly8wNDcyLm9yZy9obHMvY2d0b
 浙江卫视,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9hbGktbS1sLmN6dHYuY29tL2NoYW5uZWxzL2xhbnRpYW4vY2hhbm5lbDAwMS8xMDgwcC5tM3U4
 浙江卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvemp3c2hkLm0zdTg
 海南卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19IQUlOQU4tSFEvR19IQUlOQU4tSFEubTN1OA
-海南卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC43Ni4yNDguMTM5L2xpdmUvYmZnZC80MjAwMDAwNDczLm0zdTg
+海南卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvbHl3c2hkLm0zdTg
+海南卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5Mi4xNTEuMTUwLjE1NC9saXZlL2x5d3NoZC5tM3U4
 海峡卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3IuamRzaGlwaW4uY29tL1d0WXQz
 海峡卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzguMTM4LjcuMjIzL3R2L2h4d3MubTN1OA
 深圳卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC43Ni4yNDguMTM5L2xpdmUvYmZnZC80MjAwMDAwMTAwLm0zdTg
 深圳卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3N6d3NoZC5tM3U4P2F1dGg9dGVzdHB1Yg
+湖北卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19IVUJFSS1IUS9HX0hVQkVJLUhRLm0zdTg
 湖北卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvaGJ3c2hkLm0zdTg
-湖北卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC43Ni4yNDguMTM5L2xpdmUvYmZnZC80MjAwMDAwMTAyLm0zdTg
+湖北卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2hid3NoZC5tM3U4P2F1dGg9dGVzdHB1Yg
 湖南卫视,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly90eG1vdjIuYS5rd2ltZ3MuY29tL2JzMy92aWRlby1obHMvNTE5OTY4NzMzODU1NDI5MTA3OF9obHNiLm0zdTg
 湖南卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzc0LjkxLjI2LjIxODo4Mi9saXZlL2hud3NoZC5tM3U4
 甘肃卫视,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlLmdzdHYuY29tLmNuL2xpdmUvb3hmaHZveS5tM3U4

@@ -106,6 +106,10 @@ CHANNEL_ALIASES = {
     "凤凰资讯台": "凤凰资讯", "凤凰资讯高清": "凤凰资讯",
     "Phoenix InfoNews Channel": "凤凰资讯",
     "凤凰香港台": "凤凰香港", "凤凰香港高清": "凤凰香港",
+    # 海南卫视原名旅游卫视（2027-01-02 核实台标为海南卫视），上游两种
+    # 写法并存、lyws 缩写线即海南卫视，合并候选避免拆条目。注意 hnws
+    # 缩写是湖南/河南卫视，与海南无关，勿混。
+    "旅游卫视": "海南卫视",
 }
 # 候选池扩容频道：上游候选多但失效/假线比例高，默认 cap 6 会把可用线挤在池外
 WIDE_CAP_NAMES = {"凤凰中文", "凤凰资讯", "凤凰香港", "凤凰电影"}
@@ -249,6 +253,30 @@ PINNED_LINES = {
         "http://223.110.245.139/PLTV/4/224/3221227008/index.m3u8",
         "http://39.134.65.65/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225660/index.m3u8",
     ],
+    # 湖北卫视（2027-01-02 不能播放修复）：原仅 2 线，首线海外 IP 用户本地
+    # 不能播，次线 120.76 bfgd 播放列表活但分片吞吐实测失败（假活线，
+    # 已拉黑）。全上游 14 条候选两轮深测（分片吞吐+ffprobe+抓帧看台标）：
+    # cmsrict G_HUBEI-HQ 域名线 1080p h264、抓帧台标「湖北卫视」无串台
+    # （G_HUBEI/G_HBWS 等无 -HQ 名为空播放列表占位），国内 CDN 置顶；
+    # 107 线吞吐 5.7Mbps、38 线 5.54Mbps 备选，均为 1080p。
+    "湖北卫视": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HUBEI-HQ/G_HUBEI-HQ.m3u8",
+        "http://107.150.60.122/live/hbwshd.m3u8",
+        "http://38.75.136.137:98/gslb/dsdqpub/hbwshd.m3u8?auth=testpub",
+    ],
+    # 海南卫视（2027-01-02 不能播放修复）：原仅 2 线，首线 120.76 bfgd
+    # 播放列表活着但分片主机 httplive.slave.bfgd.com.cn 断连（假活线，
+    # 已拉黑），播放器先撞它表现为不能播放。全上游候选两轮深测（分片
+    # 吞吐+ffprobe+抓帧台标）：cmsrict 域名线 1080p h264（国内 CDN、
+    # 吞吐约 5.5Mbps、抓帧台标海南卫视）置顶；107 lywshd 线吞吐约
+    # 16Mbps、192 线备选（lyws=旅游卫视旧名，抓帧台标同为海南卫视，
+    # 与 cmsrict 同节目无串台）。其余候选 livelyws 404、061899 403、
+    # zby TLS 失败、移动 OTT/home.wwang 超时，均不可用。
+    "海南卫视": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HAINAN-HQ/G_HAINAN-HQ.m3u8",
+        "http://107.150.60.122/live/lywshd.m3u8",
+        "http://192.151.150.154/live/lywshd.m3u8",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
@@ -298,6 +326,10 @@ BLOCKED_URLS = {
     "http://120.76.248.139/live/bfgd/4200000118.m3u8",
     # 康巴卫视官方旧域名线：scgctvshow.sctv.com 已无 A 记录死域名（2027-01-02）
     "http://scgctvshow.sctv.com/hdlive/kangba/1.m3u8",
+    # 湖北卫视 bfgd 线：播放列表活、分片吞吐实测失败假活（2027-01-02 深测）
+    "http://120.76.248.139/live/bfgd/4200000102.m3u8",
+    # 海南卫视 bfgd 线：播放列表活、分片主机断连假活（2027-01-02 深测）
+    "http://120.76.248.139/live/bfgd/4200000473.m3u8",
 }
 # 按频道拉黑的串台线模式（URL 含任一子串即对该频道剔除，但对正确频道保留）：
 # 山西/陕西拼音与缩写易混，2027-01-02 抓帧看台标核实：cmsrict G_SHANXI-HQ
