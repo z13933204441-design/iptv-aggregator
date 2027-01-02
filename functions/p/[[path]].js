@@ -87,6 +87,7 @@ function isAdUri(uri) {
 function rewritePlaylist(text, baseUrl, proxyBase) {
   const lines = text.split(/\r?\n/);
   const out = [];
+  const segments = []; // 非广告分片/子列表的绝对地址（供预取缓存）
   let pending = []; // 当前分片的标签行（EXTINF/EXT-X-DISCONTINUITY 等），确认非广告后再输出
   let inCueOut = false; // EXT-X-CUE-OUT 广告段
   let filtered = 0;
@@ -131,10 +132,14 @@ function rewritePlaylist(text, baseUrl, proxyBase) {
       continue;
     }
     flushPending();
+    try {
+      const abs = new URL(t, baseUrl).toString();
+      if (validateTarget(abs)) segments.push(abs);
+    } catch {}
     out.push(proxify(t));
   }
   flushPending();
-  return { text: out.join("\n") + "\n", filtered };
+  return { text: out.join("\n") + "\n", filtered, segments };
 }
 
 // 虎牙 FLV 转 HLS（2027-01-02 功夫电影修复）：虎牙影视房间解析服务
@@ -193,6 +198,40 @@ async function fetchUpstream(target, request, ua, referer) {
   return { res: new Response("too many redirects", { status: 502 }), finalUrl: url };
 }
 
+// 虎牙/斗鱼分片并行预取（2027-01-02 功夫电影卡顿优化）：虎牙 HLS
+// 播放列表只有 3 个 2 秒分片（6 秒窗口），分片约 400KB、码率约
+// 1.7Mbps，而 al.hls.huya.com 到 Cloudflare 单连接吞吐实测约
+// 1Mbps，播放器逐个拉分片必然卡顿；3 个分片并行拉取实测 2.5 秒
+// 全部完成（逐个拉 9.5 秒）。故播放列表改写后立即并行预取全部分片
+// 写入 Cache API（键与播放器随后请求的代理地址一致），播放器拉
+// 分片时命中缓存（实测 0.44 秒）。每次轮询新列表都会预取新分片，
+// 播放器需要时已在缓存中。
+async function prefetchSegments(segments, proxyBase, cache) {
+  await Promise.all(
+    segments.slice(-6).map(async (abs) => {
+      try {
+        const key = new Request(proxyBase + b64urlEncode(abs), { method: "GET" });
+        if (await cache.match(key)) return;
+        const u = new URL(abs);
+        const res = await fetch(abs, {
+          headers: { "User-Agent": PLAYER_UA, Referer: u.origin + "/", Accept: "*/*" },
+          cf: { cacheTtl: 0 },
+        });
+        if (!res.ok || !res.body) {
+          try { await res.body?.cancel(); } catch {}
+          return;
+        }
+        const h = new Headers();
+        h.set("Content-Type", res.headers.get("content-type") || "video/mp2t");
+        if (res.headers.get("content-length")) h.set("Content-Length", res.headers.get("content-length"));
+        h.set("Cache-Control", "public, max-age=60, s-maxage=300");
+        h.set("X-Cache", "MISS");
+        await cache.put(key, new Response(res.body, { status: 200, headers: h }));
+      } catch {}
+    })
+  );
+}
+
 export async function onRequest(context) {
   const { request } = context;
   const reqUrl = new URL(request.url);
@@ -235,12 +274,56 @@ export async function onRequest(context) {
     { ua: BROWSER_UA, referer: target.origin + "/" },
     { ua: PLAYER_UA, referer: null },
   ];
+  // 虎牙/斗鱼解析结果缓存（2027-01-02 功夫电影卡顿优化）：解析服务
+  // 302 一跳实测 0.6~1.1 秒，播放器每 2 秒轮询列表都要重解析，
+  // 列表拉取总耗时 2~4 秒。转换后的 HLS 地址签名约 1~2 分钟有效，
+  // 缓存 25 秒内直接用它拉列表，省一跳；失效（4xx/5xx）自动回退
+  // 重新解析，保证可播放。
+  const isResolver = /\/(huya|douyu)\/\d+/.test(target.pathname);
+  const resolverKey = new Request(reqUrl.origin + "/__resolver/" + b64urlEncode(targetRaw), {
+    method: "GET",
+  });
+  let fetchTarget = target;
+  let usedResolverCache = false;
+  if (isResolver && request.method === "GET") {
+    try {
+      const hit = await cache.match(resolverKey);
+      if (hit) {
+        const age = Date.now() - Number(hit.headers.get("x-stored-at") || 0);
+        const cached = validateTarget(await hit.text());
+        if (cached && age >= 0 && age < 25000) {
+          fetchTarget = cached;
+          usedResolverCache = true;
+        }
+      }
+    } catch {}
+  }
+
   let res, finalUrl;
-  for (let i = 0; i < attempts.length; i++) {
-    ({ res, finalUrl } = await fetchUpstream(target, request, attempts[i].ua, attempts[i].referer));
-    // 防盗链/源站抖动：401/403/404/5xx 换 UA/Referer 组合重试（实测同分片首访 404、重试 200）
-    if (![401, 403, 404, 500, 502, 503].includes(res.status) || i === attempts.length - 1) break;
+  const runAttempts = async (tgt) => {
+    let r, f;
+    for (let i = 0; i < attempts.length; i++) {
+      ({ res: r, finalUrl: f } = await fetchUpstream(tgt, request, attempts[i].ua, attempts[i].referer));
+      // 防盗链/源站抖动：401/403/404/5xx 换 UA/Referer 组合重试（实测同分片首访 404、重试 200）
+      if (![401, 403, 404, 500, 502, 503].includes(r.status) || i === attempts.length - 1) break;
+      try { await r.body?.cancel(); } catch {}
+    }
+    return { res: r, finalUrl: f };
+  };
+  ({ res, finalUrl } = await runAttempts(fetchTarget));
+  if (usedResolverCache && !res.ok) {
     try { await res.body?.cancel(); } catch {}
+    ({ res, finalUrl } = await runAttempts(target));
+  }
+  if (isResolver && res.ok && /(huya\.com|douyucdn)/i.test(finalUrl.hostname)) {
+    context.waitUntil(
+      cache.put(
+        resolverKey,
+        new Response(finalUrl.toString(), {
+          headers: { "Cache-Control": "public, max-age=25, s-maxage=25", "x-stored-at": String(Date.now()) },
+        })
+      ).catch(() => {})
+    );
   }
 
   const contentType = res.headers.get("content-type") || "";
@@ -257,7 +340,10 @@ export async function onRequest(context) {
   if (res.ok && request.method === "GET" && (isPlaylist(finalUrl, contentType) || looksText)) {
     const text = await res.text();
     if (text.trimStart().startsWith("#EXTM3U")) {
-      const { text: rewritten, filtered } = rewritePlaylist(text, finalUrl, proxyBase);
+      const { text: rewritten, filtered, segments } = rewritePlaylist(text, finalUrl, proxyBase);
+      // 虎牙/斗鱼短窗口列表：并行预取分片进缓存，防逐个拉取卡顿
+      if (/(huya\.com|douyucdn)/i.test(finalUrl.hostname) && segments.length)
+        context.waitUntil(prefetchSegments(segments, proxyBase, cache));
       outHeaders.set("Content-Type", "application/vnd.apple.mpegurl; charset=utf-8");
       outHeaders.set("Cache-Control", "no-cache, max-age=0");
       outHeaders.set("X-Proxy-Ad-Filtered", String(filtered));

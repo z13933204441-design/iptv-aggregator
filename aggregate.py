@@ -659,7 +659,9 @@ PINNED_LINES = {
     # （见 PROXY_CHANNELS），代理请求时现解析 FLV 重定向并转
     # HLS（见 functions/p/[[path]].js huyaFlvToHls），分片经
     # 代理改写。两条解析线置顶互为备选，PINNED 豁免测速剔除，
-    # 每日 04:00 自动更新保持。
+    # 每日 04:00 自动更新保持。2027-01-02 卡顿优化：虎牙列表仅
+    # 3 个 2 秒分片、单连接吞吐低于码率，代理已加分片并行预取
+    # 缓存 + 解析结果 25 秒缓存（见 prefetchSegments）。
     "功夫电影": [
         "https://live.metshop.top/huya/11352941",
         "https://live.ottiptv.cc/huya/11352941",
