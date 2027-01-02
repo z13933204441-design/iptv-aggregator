@@ -469,13 +469,17 @@ PINNED_LINES = {
         "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gswshd",
         "https://live.gstv.com.cn/live/oxfhvoy.m3u8",
     ],
-    # 西藏卫视（2027-01-02 用户指定顺序）：原顺序 264788 线、bfgd 线、
-    # 112 txiptv 线、38 线；用户要求 4 号线（38 线）排首线，其余顺延。
+    # 西藏卫视（2027-01-02 用户指定 4 号线排首线后反馈没有声音）：
+    # 原 4 号线 38 线 ffprobe 音频为 mp2，电视端 ExoPlayer/MediaCodec
+    # 多不支持解码（同安徽卫视），有画面没声音，已按频道拉黑（见
+    # CHANNEL_BLOCKED_PATTERNS）。cmsrict G_XIZANG（无 -HQ 后缀为真实
+    # 流，其余变体为空占位）国内 CDN 线 h264 720x576 + aac、抓帧台标
+    # XZTV 西藏卫视无串台，置顶；107 线 1080p + aac 第二；112 txiptv
+    # 线海外超时无法验证，国内可能可播，第三备选。
     # PINNED 置顶豁免测速剔除，每日 04:00 自动更新保持此顺序。
     "西藏卫视": [
-        "http://38.75.136.137:98/gslb/dsdqpub/xzws.m3u8?auth=testpub",
-        "https://live.264788.xyz/channel/xizangweishi?streamid=4b4e8ea919f1cfd5e43deed1d1675251&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
-        "http://120.76.248.139/live/bfgd/4200000121.m3u8",
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_XIZANG/G_XIZANG.m3u8",
+        "http://107.150.60.122/live/xzws.m3u8",
         "http://112.27.5.218:9901/tsfile/live/0111_1.m3u8?key=txiptv&playlive=1&authid=0",
     ],
 }
@@ -592,6 +596,9 @@ CHANNEL_BLOCKED_PATTERNS = {
     # 38/107/63 同后端 tjwshd 入口全部剔除，防每日聚合排回前面；
     # 真节目线见 PINNED_LINES 天津卫视（cmsrict+txiptv）
     "天津卫视": ("tjwshd",),
+    # 西藏卫视 mp2 音频线（电视端解不了没声音，2027-01-02 ffprobe
+    # 实测）：38 与 198 入口音频为 mp2，AAC 线见 PINNED_LINES 西藏卫视
+    "西藏卫视": ("38.75.136.137:98/gslb/dsdqpub/xzws", "198.204.228.26/live/xzws"),
 }
 # 频道级单独代理（2027-01-02 用户要求）：直连版 live.txt/live.m3u 中
 # 这些频道的播放地址单独改写为 /p/<base64url> 代理地址（分片缓存、

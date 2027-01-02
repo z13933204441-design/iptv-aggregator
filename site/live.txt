@@ -265,9 +265,8 @@ CGTN阿语,https://0472.org/hls/cgtna.m3u8
 莲花卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3B1c2guY2RuMS5obHMxMjMuZGU6ODA4MC9zdHJlYW1zLzhuc3JsNHM0ZXZ2L2luZGV4Lm0zdTg
 莲花卫视,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9jZG40LnNreWdvLm1uL2xpdmUvZGlzazEvTG90dXMvSExTdjMtRlRBL0xvdHVzLm0zdTg
 莲花卫视,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9jZG4xLnNreWdvLm1uL2xpdmUvZGlzazEvTG90dXMvSExTdjMtRlRBL0xvdHVzLm0zdTg
-西藏卫视,http://38.75.136.137:98/gslb/dsdqpub/xzws.m3u8?auth=testpub
-西藏卫视,https://live.264788.xyz/channel/xizangweishi?streamid=4b4e8ea919f1cfd5e43deed1d1675251&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
-西藏卫视,http://120.76.248.139/live/bfgd/4200000121.m3u8
+西藏卫视,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_XIZANG/G_XIZANG.m3u8
+西藏卫视,http://107.150.60.122/live/xzws.m3u8
 西藏卫视,http://112.27.5.218:9901/tsfile/live/0111_1.m3u8?key=txiptv&playlive=1&authid=0
 贵州卫视,http://38.75.136.137:98/gslb/dsdqpub/gzwshd.m3u8?auth=testpub
 贵州卫视,https://live.264788.xyz/channel/guizhouweishi?streamid=091bd59ea031989839c23459bb8cc9d4&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
