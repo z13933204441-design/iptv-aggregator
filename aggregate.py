@@ -124,6 +124,18 @@ def classify(name, hint):
 
 GROUP_ORDER = ["央视","卫视","戏曲","港澳台","地方/专题","体育","影视","少儿动漫","新闻财经","综艺生活","国际","其他"]
 
+# 频道专属优选线（置顶、豁免测速剔除）：测速节点在海外，国内官方域名线常被
+# 地区限制 403 误剔，但用户国内宽带可播；置顶后播放器先试官方线，失败自动切备选。
+# 三沙卫视：原 4 条全为海外 IP 直连线（1080p 约 4.2Mbps，用户本地不能播、代理版
+# IP 线也被 Cloudflare 拦），官方 ssws.tv 域名线来自 hujingguang 上游，海外节点 403。
+PINNED_LINES = {
+    "三沙卫视": ["https://srs.ssws.tv/video/sstv-10/index.m3u8"],
+}
+# 已证实会串台的入口（2027-01-02 复测曾重定向到 yss 延边卫视流），不再收录
+BLOCKED_URLS = {
+    "http://198.204.228.26/live/ssws.m3u8",
+}
+
 
 CHECK = os.environ.get("CHECK", "1") != "0"
 CHECK_TIMEOUT = float(os.environ.get("CHECK_TIMEOUT", "5"))
@@ -351,7 +363,7 @@ def main():
             continue
         added = 0
         for name, u, hint in items:
-            if not name or u in seen_url or len(name) > 40:
+            if not name or u in seen_url or u in BLOCKED_URLS or len(name) > 40:
                 continue
             if re.search(r"付费|VIP|破解|盗版|成人|18\+", name + hint, re.I):
                 continue
@@ -383,6 +395,16 @@ def main():
     else:
         # 未测速时国际频道无法确认能看，整组剔除
         channels = OrderedDict((k, v) for k, v in channels.items() if v["group"] != "国际")
+    # 专属优选线置顶（豁免测速剔除，见 PINNED_LINES 说明）
+    for pin_name, pin_urls in PINNED_LINES.items():
+        key = norm(pin_name) or pin_name
+        if key not in channels:
+            channels[key] = {"name": pin_name, "group": classify(pin_name, ""), "urls": []}
+        ch = channels[key]
+        rest = [u for u in ch["urls"] if u not in pin_urls]
+        rest_lat = [ms for u, ms in zip(ch["urls"], ch.get("latency_ms", [])) if u not in pin_urls]
+        ch["urls"] = (pin_urls + rest)[:4]
+        ch["latency_ms"] = ([None] * len(pin_urls) + rest_lat)[:4]
     check_info["ffprobe"] = ffprobe_sample(channels) if CHECK else {"enabled": False}
     check_info["before_channels"] = pre_channels
     check_info["before_lines"] = pre_lines

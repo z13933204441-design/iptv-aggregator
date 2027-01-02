@@ -280,13 +280,13 @@ https://0472.org/hls/cgtna.m3u8
 #EXTINF:-1 group-title="央视",央视台球
 http://173.208.212.130:8181/720p/ystq.m3u8
 #EXTINF:-1 group-title="卫视",三沙卫视
-http://198.204.228.26/live/ssws.m3u8
+https://srs.ssws.tv/video/sstv-10/index.m3u8
 #EXTINF:-1 group-title="卫视",三沙卫视 线路2
 http://107.150.60.122/live/ssws.m3u8
 #EXTINF:-1 group-title="卫视",三沙卫视 线路3
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ssws
-#EXTINF:-1 group-title="卫视",三沙卫视 线路4
 http://38.75.136.137:98/gslb/dsdqpub/ssws.m3u8?auth=testpub
+#EXTINF:-1 group-title="卫视",三沙卫视 线路4
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ssws
 #EXTINF:-1 group-title="卫视",东南卫视
 http://120.76.248.139/live/bfgd/4200000483.m3u8
 #EXTINF:-1 group-title="卫视",东南卫视 线路2

@@ -280,13 +280,13 @@ https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly8wNDcyLm9yZy9obHMvY2d0bmEubTN1OA
 #EXTINF:-1 group-title="央视",央视台球
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzE3My4yMDguMjEyLjEzMDo4MTgxLzcyMHAveXN0cS5tM3U4
 #EXTINF:-1 group-title="卫视",三沙卫视
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUvc3N3cy5tM3U4
+https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9zcnMuc3N3cy50di92aWRlby9zc3R2LTEwL2luZGV4Lm0zdTg
 #EXTINF:-1 group-title="卫视",三沙卫视 线路2
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvc3N3cy5tM3U4
 #EXTINF:-1 group-title="卫视",三沙卫视 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1zc3dz
-#EXTINF:-1 group-title="卫视",三沙卫视 线路4
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3Nzd3MubTN1OD9hdXRoPXRlc3RwdWI
+#EXTINF:-1 group-title="卫视",三沙卫视 线路4
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1zc3dz
 #EXTINF:-1 group-title="卫视",东南卫视
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC43Ni4yNDguMTM5L2xpdmUvYmZnZC80MjAwMDAwNDgzLm0zdTg
 #EXTINF:-1 group-title="卫视",东南卫视 线路2
