@@ -1,10 +1,12 @@
 #EXTM3U x-tvg-url="https://iptv-org.github.io/epg/guides/cn.xml"
 #EXTINF:-1 group-title="央视",CCTV-1 综合
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzc0LjkxLjI2LjIxODo4Mi9saXZlL2NjdHYxaGQubTN1OA
+https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19DQ1RWLTEtSFEvR19DQ1RWLTEtSFEubTN1OA
 #EXTINF:-1 group-title="央视",CCTV-1 综合 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djFoZC5tM3U4P2F1dGg9dGVzdDIwMjUxMDA5
+https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9zaGFuZ3lhbi1saXZvZC1jZG4uY21zcmljdC5jb20vZ2l0dl9saXZlL0dfQ0NUVi0xLUhRL0dfQ0NUVi0xLUhRLm0zdTg
 #EXTINF:-1 group-title="央视",CCTV-1 综合 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6ODoyMTo6MThdOjY2MTAvb3R0dHYuYmouY2hpbmFtb2JpbGUuY29tL1BMVFYvODg4ODg4ODgvMjI0LzMyMjEyMjY4OTUvMS5tM3U4Pw
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvY2N0djFoZC5tM3U4
+#EXTINF:-1 group-title="央视",CCTV-1 综合 线路4
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzc0LjkxLjI2LjIxODo4Mi9saXZlL2NjdHYxaGQubTN1OA
 #EXTINF:-1 group-title="央视",CCTV-2 财经
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzIwNC4xMi4yMjEuMjE4OjgxODEvM20xMDgwcC9jY3R2Mi5tM3U4
 #EXTINF:-1 group-title="央视",CCTV-2 财经 线路2

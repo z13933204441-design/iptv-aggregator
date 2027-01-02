@@ -267,6 +267,17 @@ GROUP_ORDER = ["央视","卫视","戏曲","港澳台","地方/专题","体育","
 # 频道专属优选线（置顶、豁免测速剔除）：测速节点在海外，国内官方域名线常被
 # 地区限制 403 误剔，但用户国内宽带可播；置顶后播放器先试官方线，失败自动切备选。
 PINNED_LINES = {
+    # CCTV-1 综合（2027-01-03 不能播放修复）：每日更新后仅剩 74/38 海外 IP
+    # 线 + IPv6 线，用户本地不能播。cmsrict 国内 CDN G_CCTV-1-HQ 为真实流
+    # （h264 1920×1080+AAC、抓帧台标 CCTV1 综合、分片吞吐 8~11Mbps、
+    # 代理实测 200），http 置顶、https 第二；107 线 720p+AAC 第三，
+    # 原 74 线第四备选。其余 cmsrict 猜测名均为空占位。央视 1~17 规则不变。
+    "CCTV-1 综合": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-1-HQ/G_CCTV-1-HQ.m3u8",
+        "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-1-HQ/G_CCTV-1-HQ.m3u8",
+        "http://107.150.60.122/live/cctv1hd.m3u8",
+        "http://74.91.26.218:82/live/cctv1hd.m3u8",
+    ],
     # 人间卫视（2027-01-02 卡顿优化）：全部上游只有台湾源站 bltvhd/bltv1 一个
     # 720p 约 2.5Mbps 流，IP 与 streamlock 域名同源。原排序 IP 线首字节略快
     # 排第一，但三轮分片吞吐中位仅 0.83Mbps（域名线 1.41~1.5Mbps）且代理版
