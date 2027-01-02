@@ -90,7 +90,7 @@ SAT = ["湖南卫视","浙江卫视","江苏卫视","东方卫视","北京卫视
        "安徽卫视","河南卫视","河北卫视","湖北卫视","四川卫视","重庆卫视","天津卫视","辽宁卫视",
        "黑龙江卫视","吉林卫视","山西卫视","陕西卫视","甘肃卫视","青海卫视","宁夏卫视","新疆卫视",
        "西藏卫视","内蒙古卫视","广西卫视","云南卫视","贵州卫视","海南卫视","东南卫视",
-       "江西卫视","兵团卫视","延边卫视","三沙卫视","厦门卫视","康巴卫视","安多卫视"]
+       "江西卫视","兵团卫视","延边卫视","厦门卫视","康巴卫视","安多卫视"]
 
 OPERA = re.compile(
     r"戏曲|梨园|豫剧|越剧|京剧|黄梅戏|秦腔|曲艺|评剧|晋剧|川剧|昆曲|粤剧|潮剧|"
@@ -157,22 +157,14 @@ def classify(name, hint):
 
 # 2027-01-02 用户要求删除国际、新闻频道：整组剔除「国际」「新闻财经」，每日更新保持
 DROP_GROUPS = {"国际", "新闻财经"}
+# 2027-01-02 用户要求删除三沙卫视：整频道剔除（采集阶段跳过、置顶/备选
+# 不再注入、写文件前兜底移除），每日 04:00 自动更新保持，不会排回。
+DROP_CHANNELS = {"三沙卫视"}
 GROUP_ORDER = ["央视","卫视","戏曲","港澳台","地方/专题","体育","影视","少儿动漫","综艺生活","其他"]
 
 # 频道专属优选线（置顶、豁免测速剔除）：测速节点在海外，国内官方域名线常被
 # 地区限制 403 误剔，但用户国内宽带可播；置顶后播放器先试官方线，失败自动切备选。
-# 三沙卫视：2027-01-02 用户要求单独使用代理访问（见 PROXY_CHANNELS）。
-# 域名线置顶先经代理试：安徽农大教育网线、官方 srs.ssws.tv、海南台
-# live2.hnntv.cn。本节点复测代理仍 503/403（地区限制），cmsrict 各猜测名
-# 为空占位、pi.0472 断连、livessws 404、epg.pw 为 no_signal 占位，均无
-# 代理实测可播域名线；代理出口随用户所在机房不同，国内机房可能放行。
-# 3 条海外 IP 真流（1080p）作末位备选见 EXTRA_LINES（IP 线经代理被拦）。
 PINNED_LINES = {
-    "三沙卫视": [
-        "http://itv.ahau.edu.cn:81/ssws/sd/live.m3u8",
-        "https://srs.ssws.tv/video/sstv-10/index.m3u8",
-        "https://live2.hnntv.cn/srs/tv/ssws.m3u8",
-    ],
     # 人间卫视（2027-01-02 卡顿优化）：全部上游只有台湾源站 bltvhd/bltv1 一个
     # 720p 约 2.5Mbps 流，IP 与 streamlock 域名同源。原排序 IP 线首字节略快
     # 排第一，但三轮分片吞吐中位仅 0.83Mbps（域名线 1.41~1.5Mbps）且代理版
@@ -512,12 +504,6 @@ PINNED_LINES = {
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
 # 作末位备选不影响首选；实测线全挂时播放器自动切到它。
 EXTRA_LINES = {
-    # 三沙卫视末位备选（2027-01-02 单独代理）：3 条海外 IP 入口为同一
-    # 后端 1080p 真流（抓帧台标确为三沙卫视），但用户宽带直连不通、
-    # IP 线经 Cloudflare 代理被拦，仅作域名代理线全挂时的末位兜底。
-    "三沙卫视": ["http://107.150.60.122/live/ssws.m3u8",
-                 "http://38.75.136.137:98/gslb/dsdqpub/ssws.m3u8?auth=testpub",
-                 "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ssws"],
     "凤凰中文": ["http://223.110.245.139/ott.js.chinamobile.com/PLTV/3/224/3221226922/index.m3u8"],
     "凤凰资讯": ["http://223.110.245.167/ott.js.chinamobile.com/PLTV/3/224/3221226923/index.m3u8"],
     "凤凰香港": ["https://epg.pw/stream/5f16dc7fc8aaaed3205516c63e4a8c24bca9dbba1181684244729cf574505b0e.m3u8",
@@ -635,10 +621,9 @@ CHANNEL_BLOCKED_PATTERNS = {
 # 这些频道的播放地址单独改写为 /p/<base64url> 代理地址（分片缓存、
 # 防盗链处理，见 functions/p/[[path]].js），其他频道保持直连。
 # 莲花卫视首线麒麟线直连卡顿、代理版分片实测 11~13Mbps 且可缓存，
-# 故单独走代理；三沙卫视 2027-01-02 用户要求单独代理访问，域名线
-# 置顶（见 PINNED_LINES 三沙说明）。data.json 仍保留原始地址供
-# 测速/排查，live-proxy 全量代理版不变。每日 04:00 自动更新保持。
-PROXY_CHANNELS = {"莲花卫视", "三沙卫视"}
+# 故单独走代理。data.json 仍保留原始地址供测速/排查，live-proxy
+# 全量代理版不变。每日 04:00 自动更新保持。
+PROXY_CHANNELS = {"莲花卫视"}
 
 # 单线单独代理：直连版中仅指定频道的指定线路改写为代理地址，
 # 其余线路保持直连（IP 线经 Cloudflare 代理会被拦，不能整频道代理）。
@@ -1083,6 +1068,9 @@ def main():
                 name = CHANNEL_ALIASES[alias_key]
             # 串台线按频道拉黑（山西/陕西互标，见 CHANNEL_BLOCKED_PATTERNS）
             base_name = re.sub(r"(高清|超清|蓝光|HD|4K|频道)+$", "", alias_key)
+            # 整频道删除（见 DROP_CHANNELS）：含高清等后缀变体一并剔除
+            if base_name in DROP_CHANNELS or name.strip() in DROP_CHANNELS:
+                continue
             if any(p in u for p in CHANNEL_BLOCKED_PATTERNS.get(base_name, ())):
                 continue
             group = classify(name, hint)
@@ -1128,6 +1116,9 @@ def main():
             if u not in ch["urls"] and len(ch["urls"]) < 6:
                 ch["urls"].append(u)
                 ch.setdefault("latency_ms", []).append(None)
+    # 整频道删除兜底：置顶/备选注入后仍移除（见 DROP_CHANNELS）
+    channels = OrderedDict((k, v) for k, v in channels.items()
+                           if v["name"] not in DROP_CHANNELS)
     check_info["ffprobe"] = ffprobe_sample(channels) if CHECK else {"enabled": False}
     check_info["before_channels"] = pre_channels
     check_info["before_lines"] = pre_lines

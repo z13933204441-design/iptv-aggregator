@@ -140,12 +140,6 @@ CGTN记录,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9lbmdsaXNoLWxpdmV0eC5jZ
 CGTN阿语,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly8wNDcyLm9yZy9obHMvY2d0bmEubTN1OA
 央视台球,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE3My4yMDguMjEyLjEzMDo4MTgxLzcyMHAveXN0cS5tM3U4
 卫视,#genre#
-三沙卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL2l0di5haGF1LmVkdS5jbjo4MS9zc3dzL3NkL2xpdmUubTN1OA
-三沙卫视,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9zcnMuc3N3cy50di92aWRlby9zc3R2LTEwL2luZGV4Lm0zdTg
-三沙卫视,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlMi5obm50di5jbi9zcnMvdHYvc3N3cy5tM3U4
-三沙卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvc3N3cy5tM3U4
-三沙卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3Nzd3MubTN1OD9hdXRoPXRlc3RwdWI
-三沙卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1zc3dz
 东南卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19ET05HTkFOLUhRL0dfRE9OR05BTi1IUS5tM3U4
 东南卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL2xpdmUuem9oaS50di92aWRlby9zMTAwMDEtZnp0di0zL2luZGV4Lm0zdTg
 东南卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvZG53c2hkLm0zdTg
