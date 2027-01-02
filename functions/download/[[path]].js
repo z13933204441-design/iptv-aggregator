@@ -8,7 +8,7 @@ export async function onRequest(context) {
       return context.env.ASSETS.fetch(context.request);
     }
     const parts = [];
-    const PART_COUNT = 9; // 更新 APK 重新分片后同步改此数（缺失路径会被 SPA 回退成首页200，不能靠404判断）
+    const PART_COUNT = 8; // 更新 APK 重新分片后同步改此数（缺失路径会被 SPA 回退成首页200，不能靠404判断）
     for (let i = 0; i < PART_COUNT; i++) {
       const name = "/download/wuwei-tv.apk.b64.part" + String(i).padStart(2, "0");
       const res = await context.env.ASSETS.fetch(new URL(name, url.origin).toString());
