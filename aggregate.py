@@ -217,6 +217,28 @@ PINNED_LINES = {
         "http://38.75.136.137:98/gslb/dsdqpub/gdwshd.m3u8?auth=testpub",
         "http://107.150.60.122/live/gdwshd.m3u8",
     ],
+    # 宁夏卫视（2027-01-02 不能播放修复）：原 4 线首/三线为 264788 两条，
+    # 实测重定向到 error_account_pirated.mp4 假线（已拉黑），次线海外 IP
+    # 用户本地不能播，cmsrict 国内 CDN 线被排末位。全上游 28 条候选两轮
+    # 深测（分片吞吐）：cmsrict 域名线置顶（国内 CDN、可走代理），112
+    # 国内 IP 线吞吐 2.2~2.7Mbps、107 线 1080p h264 备选；官方黄河云线
+    # 海外 WAF 403 作末位备选（见 EXTRA_LINES），移动 OTT 等均超时。
+    "宁夏卫视": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_NINGXIA/G_NINGXIA.m3u8",
+        "http://112.123.243.37:50085/tsfile/live/0125_1.m3u8?key=txiptv&playlive=0&authid=0",
+        "http://107.150.60.122/live/nxws.m3u8",
+    ],
+    # 康巴卫视（2027-01-02 不能播放修复）：原仅 1 条移动 IPv6 未验证线，
+    # 用户本地不能播。全上游仅 5 条候选深测：四川台官方域名
+    # scgctvshow.sctv.com 已无 A 记录（死域名、代理 1016，已拉黑），
+    # home.wwang 超时，cmsrict 猜测名为空播放列表假线，海外 107/192
+    # kangba 入口返回未配置/串台延边流不用。仅剩两条国内移动 OTT
+    # IPv4 线（iptv-org/myIPTV 收录），海外测速节点超时被误剔，
+    # 国内宽带可能可播，置顶先试；原 IPv6 线保留作备选自动切换。
+    "康巴卫视": [
+        "http://223.110.245.139/PLTV/4/224/3221227008/index.m3u8",
+        "http://39.134.65.65/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225660/index.m3u8",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
@@ -229,6 +251,8 @@ EXTRA_LINES = {
     "凤凰资讯": ["http://223.110.245.167/ott.js.chinamobile.com/PLTV/3/224/3221226923/index.m3u8"],
     "凤凰香港": ["https://epg.pw/stream/5f16dc7fc8aaaed3205516c63e4a8c24bca9dbba1181684244729cf574505b0e.m3u8",
                  "http://223.110.245.136/PLTV/3/224/3221226975/index.m3u8"],
+    # 宁夏官方黄河云线：海外 WAF 403，国内宽带可能可播，末位备选
+    "宁夏卫视": ["https://hls.ningxiahuangheyun.com/live/nxws1M.m3u8"],
 }
 # 已证实会串台的入口（2027-01-02 复测曾重定向到 yss 延边卫视流），不再收录
 BLOCKED_URLS = {
@@ -252,6 +276,14 @@ BLOCKED_URLS = {
     "http://ip1.xiaomidadi.cn:8004/pull/7PXtTuHrH6KsOblC/hls.m3u8",
     # 广东卫视 bfgd 线：两轮深测均断连假线（2027-01-02）
     "http://120.76.248.139/live/bfgd/4200000092.m3u8",
+    # 宁夏卫视 264788 三条：重定向到 error_account_pirated.mp4 假线；
+    # bfgd 线一轮通一轮超时假活（2027-01-02 深测）
+    "https://live.264788.xyz/channel/ningxiaweishi?streamid=e1236348f815c36a0429357e5b5c5f10&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+    "https://live.264788.xyz/channel/ningxiaweishi?streamid=551474d02bee1c160e1692e22c45ddba&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+    "https://live.264788.xyz/channel/ningxiaweishi?streamid=1b2952717a920173e66d4a348f9dcb5c&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+    "http://120.76.248.139/live/bfgd/4200000118.m3u8",
+    # 康巴卫视官方旧域名线：scgctvshow.sctv.com 已无 A 记录死域名（2027-01-02）
+    "http://scgctvshow.sctv.com/hdlive/kangba/1.m3u8",
 }
 
 

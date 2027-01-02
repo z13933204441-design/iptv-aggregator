@@ -376,11 +376,11 @@ https://iptv-aggregator.pages.dev/p/aHR0cDovLzguMTM4LjcuMjIzL3NvL3Rvb2wvbGl2ZS8y
 #EXTINF:-1 group-title="卫视",天津卫视 线路3
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvdGp3c2hkLm0zdTg
 #EXTINF:-1 group-title="卫视",宁夏卫视
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlLjI2NDc4OC54eXovY2hhbm5lbC9uaW5neGlhd2Vpc2hpP3N0cmVhbWlkPWUxMjM2MzQ4ZjgxNWMzNmEwNDI5MzU3ZTViNWM1ZjEwJmxpdmVrZXk9MDFXZ09SNDFycmlNbU1rek5zZDBVb2F4SlJ3ZXRaZHhJdnRWaw
-#EXTINF:-1 group-title="卫视",宁夏卫视 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlLjI2NDc4OC54eXovY2hhbm5lbC9uaW5neGlhd2Vpc2hpP3N0cmVhbWlkPTU1MTQ3NGQwMmJlZTFjMTYwZTE2OTJlMjJjNDVkZGJhJmxpdmVrZXk9MDFXZ09SNDFycmlNbU1rek5zZDBVb2F4SlJ3ZXRaZHhJdnRWaw
-#EXTINF:-1 group-title="卫视",宁夏卫视 线路3
 https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19OSU5HWElBL0dfTklOR1hJQS5tM3U4
+#EXTINF:-1 group-title="卫视",宁夏卫视 线路2
+https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9obHMubmluZ3hpYWh1YW5naGV5dW4uY29tL2xpdmUvbnh3czFNLm0zdTg
+#EXTINF:-1 group-title="卫视",宁夏卫视 线路3
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzExMi4xMjMuMjQzLjM3OjUwMDg1L3RzZmlsZS9saXZlLzAxMjVfMS5tM3U4P2tleT10eGlwdHYmcGxheWxpdmU9MCZhdXRoaWQ9MA
 #EXTINF:-1 group-title="卫视",宁夏卫视 线路4
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvbnh3cy5tM3U4
 #EXTINF:-1 group-title="卫视",安徽卫视
@@ -422,6 +422,10 @@ https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC43Ni4yNDguMTM5L2xpdmUvYmZnZC80
 #EXTINF:-1 group-title="卫视",广西卫视 线路4
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzE3My4yMDguMjEyLjEzMDo4MTgxLzEwODBwL2d4d3NoZC5tM3U4
 #EXTINF:-1 group-title="卫视",康巴卫视
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzIyMy4xMTAuMjQ1LjEzOS9QTFRWLzQvMjI0LzMyMjEyMjcwMDgvaW5kZXgubTN1OA
+#EXTINF:-1 group-title="卫视",康巴卫视 线路2
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzM5LjEzNC42NS42NS9vdHRycnMuaGwuY2hpbmFtb2JpbGUuY29tL1BMVFYvODg4ODg4ODgvMjI0LzMyMjEyMjU2NjAvaW5kZXgubTN1OA
+#EXTINF:-1 group-title="卫视",康巴卫视 线路3
 https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6ODoyMTo6MThdOjY2MTAvb3R0dHYuYmouY2hpbmFtb2JpbGUuY29tL1BMVFYvODg4ODg4ODgvMjI0LzMyMjEyMjcwMjcvMS5tM3U4P0d1YXJkRW5jVHlwZT0yJmFjY291bnRpbmZvPSU3RSU3RVYyLjAlN0VrSE12QnBXejRyY2NNeE52U1Jla3BRJTdFdFA0LWwwbG1TZmp3TFdFZktfZWwxdkhfbXYtczF6bzRBUUp3ZGVkYVZ3Rzl4a3VGVERnOEoyNmN3T3JOSnpuMjBCRXJySGRMaHVaOUV6TFVDRDNQTVctT014NE1HdGVIVjJ2TGVXNkJxb1klMkNFTkQ
 #EXTINF:-1 group-title="卫视",延边卫视
 https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9zcnMuaXliOTgzLmNuOjQ0My92aWRlby9DWVMvaW5kZXgubTN1OA
