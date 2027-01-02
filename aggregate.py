@@ -305,13 +305,34 @@ PINNED_LINES = {
         "https://h5cdn3.kylintv.tv/live/lotustv_iphone.m3u8",
         "https://cdn1.skygo.mn/live/disk1/Lotus/HLSv3-FTA/Lotus.m3u8",
     ],
+    # 内蒙古卫视（2027-01-02 不能播放修复）：原 4 线首线 264788 重定向到
+    # error_account_pirated.mp4 假线（已拉黑），末线 bfgd 播放列表活但
+    # 分片超时假活（已拉黑），中间海外 IP 线用户本地不能播。全上游 28 条
+    # 候选深测（分片吞吐+ffprobe+抓帧台标）：cmsrict G_NEIMENGGU 无 -HQ
+    # 后缀为真实流（-HQ 等变体为空播放列表占位），国内 CDN 域名线 h264
+    # 720x576、吞吐 7~8.7Mbps、抓帧台标「内蒙古卫视」无串台、代理实测
+    # 200，置顶；107 线吞吐约 15Mbps、38 线约 5Mbps 备选（抓帧台标同为
+    # 内蒙古卫视）。官方 play1-qk.nmtv.cn 线抓帧为蒙语频道（台标蒙文、
+    # 节目与内蒙古卫视不一致），防串台按频道拉黑（见
+    # CHANNEL_BLOCKED_PATTERNS）；其余候选移动 OTT/txiptv/061899 等
+    # 超时/403/失效。
+    "内蒙古卫视": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_NEIMENGGU/G_NEIMENGGU.m3u8",
+        "http://107.150.60.122/live/nmgws.m3u8",
+        "http://38.75.136.137:98/gslb/dsdqpub/nmgws.m3u8?auth=testpub",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
 # 作末位备选不影响首选；实测线全挂时播放器自动切到它。
 EXTRA_LINES = {
-    # 三沙官方域名线：海外/代理 403、用户本地置顶未播通，仅末位备选
-    "三沙卫视": ["https://srs.ssws.tv/video/sstv-10/index.m3u8",
+    # 三沙卫视三次修复（2027-01-02）：IP 线置顶后用户本地仍不能播，扩大
+    # 公开源深查：cmsrict 各猜测名均为空占位、pi.0472 断连、epg.pw 超时、
+    # 45.192 线不可达；IP 线抓帧台标确为三沙卫视 1080p 真流，问题在用户
+    # 宽带到海外后端不通。新增安徽农大教育网域名线（海外/代理 503，
+    # 国内教育网/宽带可能可播）作首备选，官方线仍末位。
+    "三沙卫视": ["http://itv.ahau.edu.cn:81/ssws/sd/live.m3u8",
+                 "https://srs.ssws.tv/video/sstv-10/index.m3u8",
                  "https://live2.hnntv.cn/srs/tv/ssws.m3u8"],
     "凤凰中文": ["http://223.110.245.139/ott.js.chinamobile.com/PLTV/3/224/3221226922/index.m3u8"],
     "凤凰资讯": ["http://223.110.245.167/ott.js.chinamobile.com/PLTV/3/224/3221226923/index.m3u8"],
@@ -364,6 +385,11 @@ BLOCKED_URLS = {
     "http://120.76.248.139/live/bfgd/4200000473.m3u8",
     # 莲花卫视 jdshipin 线：返回 invalid domain JSON 假线（2027-01-02 实测）
     "http://php.jdshipin.com:8880/amlh.php",
+    # 内蒙古卫视 264788 两条重定向 error_account_pirated.mp4 假线、
+    # bfgd 线分片超时假活（2027-01-02 深测）
+    "https://live.264788.xyz/channel/neimengguweishi?streamid=81a015dbecf3031d7d847b7a9b059f67&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+    "https://live.264788.xyz/channel/neimengguweishi?streamid=3e7340acf8869ac1c7dad1bb836dcd35&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+    "http://120.76.248.139/live/bfgd/4200000110.m3u8",
 }
 # 按频道拉黑的串台线模式（URL 含任一子串即对该频道剔除，但对正确频道保留）：
 # 山西/陕西拼音与缩写易混，2027-01-02 抓帧看台标核实：cmsrict G_SHANXI-HQ
@@ -371,6 +397,8 @@ BLOCKED_URLS = {
 CHANNEL_BLOCKED_PATTERNS = {
     "山西卫视": ("G_SHANXI", "snws"),
     "陕西卫视": ("sxws",),
+    # 官方 nmtv 该入口抓帧为蒙语频道，与内蒙古卫视节目不一致，防串台
+    "内蒙古卫视": ("play1-qk.nmtv.cn/live/1769652018126032",),
 }
 
 
