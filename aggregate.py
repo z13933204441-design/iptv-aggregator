@@ -557,6 +557,19 @@ PINNED_LINES = {
     "广西卫视": [
         "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUANGXI-HQ/G_GUANGXI-HQ.m3u8",
     ],
+    # 新疆卫视（2027-01-03 广告修复）：每日更新后仅剩 198/107/38/63
+    # 四条海外 xjws 后端线，用户本地反馈播广告（同天津/广西，疑按
+    # 国内 IP 插播贴片），全部剔除并按频道拉黑 xjws（见
+    # CHANNEL_BLOCKED_PATTERNS）。cmsrict G_XINJIANG（无 -HQ 后缀
+    # 为真实流，-HQ 为空占位）：国内 CDN 域名线 h264 720x576+aac、
+    # 播放列表带实时 PDT、分片吞吐约 8Mbps，置顶；txiptv 119 国内
+    # 线 h264 720x576+aac、分片约 7.2Mbps 第二。注：凌晨抓帧两线
+    # 与 xjws 线同播带新疆台标的购物广告，疑为频道夜间广告时段，
+    # 时段过后应恢复节目。移动 PLTV 域名线末位备选见 EXTRA_LINES。
+    "新疆卫视": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_XINJIANG/G_XINJIANG.m3u8",
+        "http://119.62.24.75:50085/tsfile/live/1001_1.m3u8?key=txiptv&playlive=0&authid=0",
+    ],
     # 亚洲影院（2027-01-02 不能播放修复）：百视通轮播频道，全部上游
     # 仅 myIPTV IPv6 一条移动 OTT 线（2409:8087 字面地址，用户本地
     # 无 IPv6 路由播不了，代理实测 1003）。cmsrict 各猜测名
@@ -777,6 +790,9 @@ EXTRA_LINES = {
     # 广西卫视移动 OTT 域名线（BurningC4 收录）：海外测速超时，国内
     # 宽带可能可播，末位备选
     "广西卫视": ["http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226549/index.m3u8"],
+    # 新疆卫视移动 PLTV 域名线（BurningC4 收录）：海外测速超时，国内
+    # 宽带可能可播，末位备选
+    "新疆卫视": ["http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225635/index.m3u8"],
     # 嘉佳卡通 wwang 线（myIPTV IPv6 收录）：海外测速超时，国内宽带
     # 可能可播，末位备选
     "嘉佳卡通": ["http://home.wwang.pw:35455/itv/1000000002000025964.m3u8?cdn=ystenlive"],
@@ -891,6 +907,10 @@ CHANNEL_BLOCKED_PATTERNS = {
     # 192/198 同后端 gxwshd 入口全部剔除，防每日聚合排回前面；liangtv
     # 线分片解码乱码疑加密一并剔除。真节目线见 PINNED_LINES 广西卫视
     "广西卫视": ("gxwshd", "hlscdn.liangtv.cn"),
+    # 新疆卫视广告线（2027-01-03 用户本地反馈播广告）：198/107/38/63
+    # 同后端 xjws 入口全部剔除，防每日聚合排回前面；真节目线见
+    # PINNED_LINES 新疆卫视（cmsrict+txiptv）
+    "新疆卫视": ("xjws",),
     # 哈哈炫动串台/广告线（2027-01-02 抓帧实测）：cmsrict
     # G_XUANDONG 台标 CCTV-1 综合；061899 tl.php?id=hhxd 为养生
     # 广告节目。防每日聚合把假线排回前面（炫动卡通别名同拉黑）。
