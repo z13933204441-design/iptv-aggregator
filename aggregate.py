@@ -293,6 +293,14 @@ PINNED_LINES = {
         "http://69.30.245.50/live/cctv3.m3u8",
         "http://107.150.60.122/live/cctv3hd.m3u8",
     ],
+    # CCTV-4 中文国际调序（2027-01-03 用户要求）：原 3 号线 cmsrict 国内
+    # CDN 线 G_CCTV-4-HQ 排首线（播放列表实测 200、PDT 实时），原 1/2 号
+    # 海外 IP 线 107/173 顺延备选。央视 1~17 规则不变。
+    "CCTV-4 中文国际": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-4-HQ/G_CCTV-4-HQ.m3u8",
+        "http://107.150.60.122/live/cctv4hd.m3u8",
+        "http://173.208.212.130:8181/1080p/cctv4.m3u8",
+    ],
     # 人间卫视（2027-01-02 卡顿优化）：全部上游只有台湾源站 bltvhd/bltv1 一个
     # 720p 约 2.5Mbps 流，IP 与 streamlock 域名同源。原排序 IP 线首字节略快
     # 排第一，但三轮分片吞吐中位仅 0.83Mbps（域名线 1.41~1.5Mbps）且代理版
