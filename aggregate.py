@@ -146,6 +146,14 @@ GROUP_ORDER = ["央视","卫视","戏曲","港澳台","地方/专题","体育","
 # IP 线也被 Cloudflare 拦），官方 ssws.tv 域名线来自 hujingguang 上游，海外节点 403。
 PINNED_LINES = {
     "三沙卫视": ["https://srs.ssws.tv/video/sstv-10/index.m3u8"],
+    # 人间卫视（2027-01-02 卡顿优化）：全部上游只有台湾源站 bltvhd/bltv1 一个
+    # 720p 约 2.5Mbps 流，IP 与 streamlock 域名同源。原排序 IP 线首字节略快
+    # 排第一，但三轮分片吞吐中位仅 0.83Mbps（域名线 1.41~1.5Mbps）且代理版
+    # IP 线被 Cloudflare 拦；域名主列表+子列表置顶，IP 线作备选。
+    "人间卫视": [
+        "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8",
+        "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
@@ -159,6 +167,9 @@ EXTRA_LINES = {
 # 已证实会串台的入口（2027-01-02 复测曾重定向到 yss 延边卫视流），不再收录
 BLOCKED_URLS = {
     "http://198.204.228.26/live/ssws.m3u8",
+    # 人间卫视 IP 线 .m3 与同路径 .m3u8 为同一流重复（且 .m3 后缀个别播放器
+    # 识别异常、分片吞吐最差），只保留 .m3u8 版作备选
+    "http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3",
 }
 
 
