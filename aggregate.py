@@ -369,6 +369,18 @@ PINNED_LINES = {
     "农林卫视": [
         "http://stream.snrtv.com/sxbc-nl-cwBCT3.m3u8",
     ],
+    # 云南卫视（2027-01-02 用户要求能播放的线排首线）：原 4 线前三条均为
+    # 海外 IP 线、末线 120.76 bfgd 播放列表活但分片断连假活（已拉黑）。
+    # cmsrict 猜测名逐个验证：G_YUNNAN-HQ 为真实流（其余 G_YUNNAN/
+    # G_YNWS(-HQ) 等均为空播放列表占位），国内 CDN 域名线 h264
+    # 1920x1080+aac、分片吞吐 3.2~11.7Mbps、抓帧台标「云南卫视」
+    # 无串台、代理版实测 200，置顶；107/38/63 海外 IP 线备选。
+    "云南卫视": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_YUNNAN-HQ/G_YUNNAN-HQ.m3u8",
+        "http://107.150.60.122/live/ynwshd.m3u8",
+        "http://38.75.136.137:98/gslb/dsdqbv/ynwshd.m3u8?auth=test20251009",
+        "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ynwshd",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
@@ -450,6 +462,8 @@ BLOCKED_URLS = {
     # （2027-01-02 深测，ffprobe 三轮失败）
     "http://120.76.248.139/live/bfgd/4200000122.m3u8",
     "http://43.143.123.112:8168/migu/migu.php?uid=13600944913&ukey=123456&pid=956904896",
+    # 云南卫视 bfgd 线：播放列表活、分片断连假活（2027-01-02 深测）
+    "http://120.76.248.139/live/bfgd/4200000482.m3u8",
 }
 # 按频道拉黑的串台线模式（URL 含任一子串即对该频道剔除，但对正确频道保留）：
 # 山西/陕西拼音与缩写易混，2027-01-02 抓帧看台标核实：cmsrict G_SHANXI-HQ
