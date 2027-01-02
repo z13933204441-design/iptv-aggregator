@@ -166,7 +166,6 @@ CGTN阿语,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly8wNDcyLm9yZy9obHMvY2d0b
 农林卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL2hvbWUud3dhbmcucHc6MzU0NTUvaXR2LzEwMDAwMDAwMDUwMDAyNjYwMDMubTN1OD9jZG49eXN0ZW5saXZl
 北京卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1iandzaGQ
 北京卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvYmp3c2hkLm0zdTg_YXV0aD10ZXN0MjAyNTEwMDk
-华藏卫视,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly81ZGRjZTMwZWI0YjU1LnN0cmVhbWxvY2submV0L0haVFYvSFpUVi9wbGF5bGlzdC5tM3U4
 厦门卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19YSUFNRU4vR19YSUFNRU4ubTN1OA
 厦门卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUveG13cy5tM3U4
 厦门卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD14bXdz
