@@ -208,6 +208,15 @@ PINNED_LINES = {
         "http://107.150.60.122/live/xmws.m3u8",
         "http://192.151.150.154/live/xmws.m3u8",
     ],
+    # 广东卫视（2027-01-02 不能播放修复）：原仅 2 线，首线海外 IP 用户本地
+    # 不能播，次线 120.76 bfgd 两轮深测均断连（假线，已拉黑）。全上游 20 条
+    # 候选两轮深测（分片吞吐+ffprobe）：cmsrict 域名线 1080p h264（国内 CDN、
+    # 代理版实测 200）置顶，38 线吞吐 9.5~10Mbps、107 线备选，均为 1080p。
+    "广东卫视": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUANGDONG-HQ/G_GUANGDONG-HQ.m3u8",
+        "http://38.75.136.137:98/gslb/dsdqpub/gdwshd.m3u8?auth=testpub",
+        "http://107.150.60.122/live/gdwshd.m3u8",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
@@ -241,6 +250,8 @@ BLOCKED_URLS = {
     # 厦门卫视死线（2027-01-02 深测）：8.138 线 502、xiaomidadi 超时/断连
     "http://8.138.7.223/tv/fjtv1.php?id=xmws",
     "http://ip1.xiaomidadi.cn:8004/pull/7PXtTuHrH6KsOblC/hls.m3u8",
+    # 广东卫视 bfgd 线：两轮深测均断连假线（2027-01-02）
+    "http://120.76.248.139/live/bfgd/4200000092.m3u8",
 }
 
 
