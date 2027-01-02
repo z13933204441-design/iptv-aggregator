@@ -11,9 +11,9 @@ input{width:100%;padding:10px;border-radius:8px;border:1px solid #333;background
 small{color:#9aa3b2}
 </style></head><body>
 <h1>📺 IPTV 公开直播源聚合</h1>
-<p>共 <b>666</b> 个频道 · 989 条线路 · 更新于 2027-01-02 19:40（北京时间）</p>
+<p>共 <b>646</b> 个频道 · 974 条线路 · 更新于 2027-01-03 04:29（北京时间）</p>
 <p><small>⚡ 服务器节点测速过滤：失效/地区限制(403等)/DRM加密/假线(网页mp4)与首字节过慢线路已剔除，同频道快线在前，纯音频排后；IPv6 线路测速节点无法验证时保留排后。测速结果与本地宽带可能有差异。</small></p>
-<div><span class='tag'>央视 86</span><span class='tag'>卫视 43</span><span class='tag'>戏曲 3</span><span class='tag'>港澳台 49</span><span class='tag'>地方/专题 102</span><span class='tag'>体育 11</span><span class='tag'>影视 61</span><span class='tag'>少儿动漫 16</span><span class='tag'>综艺生活 36</span><span class='tag'>其他 259</span></div>
+<div><span class='tag'>央视 81</span><span class='tag'>卫视 43</span><span class='tag'>戏曲 3</span><span class='tag'>港澳台 35</span><span class='tag'>地方/专题 99</span><span class='tag'>体育 10</span><span class='tag'>影视 45</span><span class='tag'>少儿动漫 17</span><span class='tag'>综艺生活 39</span><span class='tag'>其他 274</span></div>
 <div class="box"><b>订阅地址（影视仓 / TVBox 用 txt，播放器用 m3u）</b><br><br>
 txt：<span id="txt"></span> <button onclick="copy('txt')">复制</button><br><br>
 m3u：<span id="m3u"></span> <button onclick="copy('m3u')">复制</button><br><br>
@@ -31,7 +31,7 @@ m3u：<span id="m3u"></span> <button onclick="copy('m3u')">复制</button><br><b
 点播内容为 Internet Archive 公开条目：公有领域经典电影、默片、开放授权动画与纪录片，版权归原权利方；非最新院线片。</small></p></div>
 <input id="q" placeholder="搜索频道名…" oninput="render()">
 <div id="list"></div>
-<div class="box"><b>来源</b><ul><li>iptv-org 中国（解析 161 条，新增线路 146）</li><li>iptv-org 香港（解析 26 条，新增线路 25）</li><li>iptv-org 台湾（解析 36 条，新增线路 36）</li><li>iptv-org 澳门（解析 6 条，新增线路 6）</li><li>iptv-org 中文（解析 246 条，新增线路 41）</li><li>fanmingming IPv6（解析 66 条，新增线路 66）</li><li>Guovin IPv4（解析 473 条，新增线路 407）</li><li>myIPTV IPv4（解析 1212 条，新增线路 1054）</li><li>myIPTV IPv6（解析 853 条，新增线路 575）</li><li>zbds IPv4（解析 139 条，新增线路 46）</li><li>junhong044 tvbox（解析 632 条，新增线路 141）</li><li>Guovin IPv6（解析 1300 条，新增线路 857）</li><li>hujingguang ChinaIPTV（解析 60 条，新增线路 36）</li><li>BurningC4 Chinese-IPTV（解析 58 条，新增线路 23）</li><li>YueChan GNTV（解析 160 条，新增线路 101）</li><li>jincg99 tvbox（解析 1339 条，新增线路 856）</li><li>iptv-org 新闻（解析 1067 条，新增线路 1005）</li><li>iptv-org cn streams（解析 526 条，新增线路 291）</li><li>fanmingming IPv6 GitHub（解析 82 条，新增线路 0）</li></ul>
+<div class="box"><b>来源</b><ul><li>iptv-org 中国（解析 161 条，新增线路 38）</li><li>iptv-org 香港（解析 26 条，新增线路 2）</li><li>iptv-org 台湾（解析 36 条，新增线路 3）</li><li>iptv-org 澳门（解析 6 条，新增线路 1）</li><li>iptv-org 中文（解析 246 条，新增线路 5）</li><li>fanmingming IPv6（解析 82 条，新增线路 74）</li><li>Guovin IPv4（解析 473 条，新增线路 332）</li><li>myIPTV IPv4（解析 1212 条，新增线路 924）</li><li>myIPTV IPv6（解析 853 条，新增线路 534）</li><li>zbds IPv4（解析 397 条，新增线路 152）</li><li>junhong044 tvbox（解析 632 条，新增线路 161）</li><li>Guovin IPv6（解析 1300 条，新增线路 623）</li><li>hujingguang ChinaIPTV（解析 61 条，新增线路 27）</li><li>BurningC4 Chinese-IPTV（解析 58 条，新增线路 51）</li><li>YueChan GNTV（解析 160 条，新增线路 50）</li><li>jincg99 tvbox（解析 1339 条，新增线路 317）</li><li>iptv-org 新闻（解析 1068 条，新增线路 32）</li><li>iptv-org cn streams（解析 526 条，新增线路 307）</li><li>fanmingming IPv6 GitHub（解析 82 条，新增线路 0）</li></ul>
 <small>本页仅聚合公开可获取的免费/公共直播源（如 iptv-org 等公开仓库），不破解、不提供付费/加密频道。
 流地址版权归原播出方所有，仅供个人学习与测试；如某源失效，重新运行聚合脚本刷新即可。</small></div>
 <script>
