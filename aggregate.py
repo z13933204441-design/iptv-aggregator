@@ -596,6 +596,7 @@ def main():
                 for u in c["urls"]:
                     f.write(f'{c["name"]},{u}\n')
     write_proxy_files(groups)
+    write_lite_files(groups)
     data = {"updated": now, "total_channels": total, "total_lines": lines, "check": check_info,
             "groups": {g: len(v) for g, v in groups.items()},
             "sources": [{"name": a, "url": b, "parsed": c, "note": d} for a, b, c, d in report],
@@ -642,6 +643,29 @@ def write_proxy_files(groups):
                     f.write(f'{c["name"]},{proxy_url(u)}\n')
     print("代理版订阅已写：site/live-proxy.txt、site/live-proxy.m3u")
 
+LITE_GROUPS = ["央视", "卫视", "戏曲", "港澳台", "地方/专题", "体育", "影视", "少儿动漫"]
+
+def write_lite_files(groups):
+    """精简版订阅 live-lite.txt/live-lite.m3u：只留常用分组（央视/卫视/戏曲/
+    港澳台/地方/体育/影视/少儿），去国际/新闻财经/综艺生活/其他，老盒子翻台更快。
+    完整版 live.txt/live.m3u 不受影响。"""
+    lite = {g: groups[g] for g in LITE_GROUPS if g in groups}
+    with open(SITE / "live-lite.m3u", "w", encoding="utf-8") as f:
+        f.write('#EXTM3U x-tvg-url="https://iptv-org.github.io/epg/guides/cn.xml"\n')
+        for g, chs in lite.items():
+            for c in chs:
+                for i, u in enumerate(c["urls"]):
+                    suffix = "" if i == 0 else f" 线路{i+1}"
+                    f.write(f'#EXTINF:-1 group-title="{g}",{c["name"]}{suffix}\n{u}\n')
+    with open(SITE / "live-lite.txt", "w", encoding="utf-8") as f:
+        for g, chs in lite.items():
+            f.write(f"{g},#genre#\n")
+            for c in chs:
+                for u in c["urls"]:
+                    f.write(f'{c["name"]},{u}\n')
+    n = sum(len(v) for v in lite.values())
+    print(f"精简版订阅已写：site/live-lite.txt、site/live-lite.m3u（{n} 个频道）")
+
 def write_vod_files():
     """影视源接口静态文件：TVBox/影视仓配置 config.json + 自有影片 custom.json。
     点播接口本身在 functions/api/vod.js（Cloudflare Pages Functions，workflow 不动）。
@@ -655,6 +679,9 @@ def write_vod_files():
             "playerType": 1, "ua": "Mozilla/5.0", "epg": "", "logo": "",
         }, {
             "name": "直播(代理)", "type": 0, "url": f"{base_url}/live-proxy.txt",
+            "playerType": 1, "ua": "Mozilla/5.0", "epg": "", "logo": "",
+        }, {
+            "name": "直播(精简)", "type": 0, "url": f"{base_url}/live-lite.txt",
             "playerType": 1, "ua": "Mozilla/5.0", "epg": "", "logo": "",
         }],
         "sites": [{

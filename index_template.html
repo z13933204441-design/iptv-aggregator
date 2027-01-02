@@ -18,10 +18,13 @@ small{color:#9aa3b2}
 txt：<span id="txt"></span> <button onclick="copy('txt')">复制</button><br><br>
 m3u：<span id="m3u"></span> <button onclick="copy('m3u')">复制</button><br><br>
 代理版 txt：<span id="ptxt"></span> <button onclick="copy('ptxt')">复制</button><br><br>
-代理版 m3u：<span id="pm3u"></span> <button onclick="copy('pm3u')">复制</button>
+代理版 m3u：<span id="pm3u"></span> <button onclick="copy('pm3u')">复制</button><br><br>
+精简版 txt：<span id="ltxt"></span> <button onclick="copy('ltxt')">复制</button><br><br>
+精简版 m3u：<span id="lm3u"></span> <button onclick="copy('lm3u')">复制</button>
 <p><small>影视仓添加：设置 → 直播地址 → 粘贴 txt 订阅地址 → 确认，返回直播页即可。
 代理版播放地址经本站 /p/ 代理（Range 拖动、m3u8 广告过滤、分片缓存、防盗链），
-直连慢/被防盗链拦的频道可试代理版；默认直连版更快更稳，优先用直连。</small></p></div>
+直连慢/被防盗链拦的频道可试代理版；默认直连版更快更稳，优先用直连。
+精简版只留央视、卫视、戏曲、港澳台、地方、体育、影视、少儿，老盒子翻台更快，完整版保留不动。</small></p></div>
 <div class="box"><b>🎬 影视源接口（影视仓 / TVBox 配置地址，直播+点播一键导入）</b><br><br>
 配置：<span id="cfg"></span> <button onclick="copy('cfg')">复制</button><br><br>
 点播接口：<span id="vod"></span> <button onclick="copy('vod')">复制</button><br><br>
@@ -39,6 +42,8 @@ document.getElementById('txt').textContent=base+'/live.txt';
 document.getElementById('m3u').textContent=base+'/live.m3u';
 document.getElementById('ptxt').textContent=base+'/live-proxy.txt';
 document.getElementById('pm3u').textContent=base+'/live-proxy.m3u';
+document.getElementById('ltxt').textContent=base+'/live-lite.txt';
+document.getElementById('lm3u').textContent=base+'/live-lite.m3u';
 document.getElementById('cfg').textContent=base+'/config.json';
 document.getElementById('vod').textContent=base+'/api/vod';
 document.getElementById('live').textContent=base+'/live.txt';
