@@ -193,7 +193,9 @@ CGTN阿语,https://0472.org/hls/cgtna.m3u8
 安徽卫视,http://107.150.60.122/live/ahwshd.m3u8
 安徽卫视,http://198.204.228.26/live/ahwshd.m3u8
 安徽卫视,http://173.208.212.130:8181/720p/ahws.m3u8
-山东卫视,http://120.76.248.139/live/bfgd/4200000099.m3u8
+山东卫视,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANDONG-HQ/G_SHANDONG-HQ.m3u8
+山东卫视,http://107.150.60.122/live/sdwshd.m3u8
+山东卫视,http://222.90.21.30:9901/hls/26/index.m3u8
 山东卫视,http://38.75.136.137:98/gslb/dsdqpub/sdwshd.m3u8?auth=testpub
 山西卫视,https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANXI-HQ/G_SHANXI-HQ.m3u8
 山西卫视,http://107.150.60.122/live/sxwshd.m3u8

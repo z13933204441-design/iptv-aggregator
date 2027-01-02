@@ -174,6 +174,16 @@ PINNED_LINES = {
         "http://107.150.60.122/live/sxwshd.m3u8",
         "http://192.151.150.154/live/sxwshd.m3u8",
     ],
+    # 山东卫视（2027-01-02 不能播放修复）：原仅 2 线，首线 120.76 bfgd 播放
+    # 列表活着但分片主机 httplive.slave.bfgd.com.cn 超时（ffprobe/分片吞吐均
+    # 失败，假活线，已拉黑），次线海外 IP 用户本地不能播。全上游 29 条候选
+    # 三轮深测：cmsrict 域名线 1080p h264（国内 CDN、可走代理）置顶，
+    # 107 线吞吐 5.5Mbps、222 国内 IP 线 hevc 1080p 备选。
+    "山东卫视": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANDONG-HQ/G_SHANDONG-HQ.m3u8",
+        "http://107.150.60.122/live/sdwshd.m3u8",
+        "http://222.90.21.30:9901/hls/26/index.m3u8",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
@@ -200,6 +210,8 @@ BLOCKED_URLS = {
     # 山西卫视 264788 两条：重定向到 error_account_pirated.mp4 假线（2027-01-02 实测）
     "https://live.264788.xyz/channel/shanxiweishi?streamid=69e002ac7467d661ff7ad0671ed43f16&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
     "https://live.264788.xyz/channel/shanxiweishi?streamid=eeb7d60ca6e0db131ea7a092a3cd28d2&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+    # 山东卫视 bfgd 线：播放列表活、分片主机超时假活（2027-01-02 深测）
+    "http://120.76.248.139/live/bfgd/4200000099.m3u8",
 }
 
 
