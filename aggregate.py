@@ -103,7 +103,7 @@ def classify(name, hint):
         return "国际"
     return "其他"
 
-GROUP_ORDER = ["央视","卫视","港澳台","地方/专题","体育","影视","少儿动漫","新闻财经","综艺生活","国际","其他"]
+GROUP_ORDER = ["央视","卫视","港澳台","地方/专题","体育","影视","少儿动漫","新闻财经","综艺生活","其他"]
 
 
 CHECK = os.environ.get("CHECK", "1") != "0"
@@ -238,10 +238,13 @@ def main():
                 continue
             if name.startswith("http") or "://" in name:
                 continue
+            group = classify(name, hint)
+            if group == "国际":
+                continue  # 用户要求取消国际频道分组：聚合时直接剔除
             seen_url.add(u)
             key = norm(name) or name
             if key not in channels:
-                channels[key] = {"name": name.strip(), "group": classify(name, hint), "urls": []}
+                channels[key] = {"name": name.strip(), "group": group, "urls": []}
             if len(channels[key]["urls"]) < (6 if CHECK else 4):
                 channels[key]["urls"].append(u)
                 added += 1
