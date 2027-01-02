@@ -143,10 +143,20 @@ def _probe_once(url):
         ctx = ssl.create_default_context()
         with urllib.request.urlopen(req, timeout=CHECK_TIMEOUT, context=ctx) as r:
             status = r.status
+            data = b""
             try:
-                (r.read1(8192) if hasattr(r, 'read1') else r.read(8192))
+                data = (r.read1(8192) if hasattr(r, 'read1') else r.read(8192)) or b""
             except Exception:
                 pass  # 已拿到响应头，读流中断不算失效
+            # 内容校验：200 但返回网页/假 mp4/m3u8 无播放列表标记 = 不能播，剔除
+            low = data[:2048].lower()
+            path = urllib.parse.urlparse(url).path.lower()
+            if b"<html" in low or b"<!doctype" in low:
+                return (False, (time.monotonic()-start)*1000, "invalid html")
+            if path.endswith(".mp4"):
+                return (False, (time.monotonic()-start)*1000, "invalid mp4")
+            if ".m3u8" in path and data and b"#EXT" not in data:
+                return (False, (time.monotonic()-start)*1000, "invalid playlist")
             ms = (time.monotonic() - start) * 1000
             if status in (200, 206):
                 if ms > CHECK_SLOW_MS:
@@ -168,7 +178,7 @@ def _probe_once(url):
 def probe(url):
     keep, ms, note = _probe_once(url)
     # 超时/连接类失败重试一次，避免瞬时抖动误杀（HTTP 状态码不重试）
-    if not keep and not note.startswith("http") and not note.startswith("slow"):
+    if not keep and not note.startswith(("http","slow","invalid")):
         keep2, ms2, note2 = _probe_once(url)
         if keep2:
             return keep2, ms2, note2
@@ -202,6 +212,13 @@ def check_channels(channels):
                 removed += 1
                 fail_stats[note.split()[0]] = fail_stats.get(note.split()[0], 0) + 1
         scored.sort(key=lambda x: x[0])
+        if ch.get("group") == "卫视":
+            verified = [x for x in scored if x[0] != float("inf")]
+            if verified:
+                scored = verified  # 有实测可播线时剔除 IPv6 未验证线
+            fast = [x for x in scored if x[0] <= 2500]
+            if len(fast) >= 2:
+                scored = fast  # 有足够快线时剔除首字节>2.5s 慢线
         ch["urls"] = [u for _, u in scored[:4]]
         ch["latency_ms"] = [None if ms == float("inf") else round(ms) for ms, _ in scored[:4]]
     elapsed = time.monotonic() - t0
@@ -263,7 +280,8 @@ def main():
             key = norm(name) or name
             if key not in channels:
                 channels[key] = {"name": name.strip(), "group": group, "urls": []}
-            if len(channels[key]["urls"]) < (6 if CHECK else 4):
+            cap = 14 if group == "卫视" else (6 if CHECK else 4)
+            if len(channels[key]["urls"]) < cap:
                 channels[key]["urls"].append(u)
                 added += 1
         report.append((label, url, len(items), f"新增线路 {added}"))
