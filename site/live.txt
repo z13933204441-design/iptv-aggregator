@@ -609,7 +609,11 @@ EBS少儿,http://ebsonairios.ebs.co.kr/ebsutablet500k/_definst_/tablet500k/chunk
 北京卡酷少儿,http://221.120.140.115:8000/play/a01f
 北京卡酷少儿,http://rrs01.hw.gmcc.net:8088/PLTV/81/224/3221226677/1.m3u8
 哈哈炫动,http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226931/1.m3u8
+嘉佳卡通,http://112.25.48.68/live/program/live/jjkt/1300000/mnf.m3u8
+嘉佳卡通,http://223.110.245.139/PLTV/4/224/3221227009/index.m3u8
+嘉佳卡通,https://iptv-aggregator.pages.dev/p/aHR0cDovL2dteHcuNzc2Ni5vcmc6ODA4L2hscy84L2luZGV4Lm0zdTg
 嘉佳卡通,http://120.198.86.186:9901/tsfile/live/1053_1.m3u8?key=txiptv&playlive=1&authid=0
+嘉佳卡通,http://home.wwang.pw:35455/itv/1000000002000025964.m3u8?cdn=ystenlive
 宝宝动画,http://[2409:8087:5e00:24::2d]:6610/000000001000/1/5000000011000288002/index.m3u8?channel-id=bestzb&Contentid=5000000011000288002&livemode=1&stbId=YanG-1989
 少儿动漫,http://[2409:8087:5e00:24::2d]:6610/000000001000/1/8145334647720731271/index.m3u8?channel-id=wasusyt&Contentid=8145334647720731271&livemode=1&stbId=YanG-1989
 少儿频道,http://ali-xwl.cztv.com/live/channel081080Plxw.m3u8

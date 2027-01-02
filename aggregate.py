@@ -528,6 +528,23 @@ PINNED_LINES = {
         "http://gslbserv.itv.cmvideo.cn/5000000011000288005/1.m3u8?channel-id=bestzb&Contentid=5000000011000288005&livemode=1&stbId=3",
         "http://39.134.136.161:6610/000000001000/5000000011000288005/index.m3u8?channel-id=bestzb&Contentid=5000000011000288005&livemode=1&stbId=3",
     ],
+    # 嘉佳卡通（2027-01-02 不能播放修复）：原仅 1 线 txiptv 120.198
+    # （播放列表活、序列实时，但分片下载 20s 未下完、音频 mp2 电视端
+    # 可能没声音，用户本地不能播）。全部上游仅 4 条候选：112.25 广东
+    # jjkt 线与移动 PLTV 线海外测速超时（国内宽带可能可播，广东本地
+    # 线置顶、移动线第二）；cmsrict 各猜测名（G_JIAJIA/G_JJKT 等）
+    # 均为空播放列表占位，107/38/63 gslb jjkt 入口均未配置频道，
+    # 8.138 跳广告 mp4 假线（已拉黑），freetv/php17186/cntv.lat
+    # 海外超时。gmxw 域名线抓帧台标「嘉佳卡通」无串台、h264
+    # 1920x1080+mp2、播放列表实时，但分片极慢（代理实测约
+    # 0.28Mbps），单独走代理作第三线（见 PROXY_LINES）；txiptv
+    # 原线降末位。wwang 线海外超时作备选见 EXTRA_LINES。
+    "嘉佳卡通": [
+        "http://112.25.48.68/live/program/live/jjkt/1300000/mnf.m3u8",
+        "http://223.110.245.139/PLTV/4/224/3221227009/index.m3u8",
+        "http://gmxw.7766.org:808/hls/8/index.m3u8",
+        "http://120.198.86.186:9901/tsfile/live/1053_1.m3u8?key=txiptv&playlive=1&authid=0",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
@@ -567,6 +584,9 @@ EXTRA_LINES = {
     # 广西卫视移动 OTT 域名线（BurningC4 收录）：海外测速超时，国内
     # 宽带可能可播，末位备选
     "广西卫视": ["http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226549/index.m3u8"],
+    # 嘉佳卡通 wwang 线（myIPTV IPv6 收录）：海外测速超时，国内宽带
+    # 可能可播，末位备选
+    "嘉佳卡通": ["http://home.wwang.pw:35455/itv/1000000002000025964.m3u8?cdn=ystenlive"],
 }
 # 已证实会串台的入口（2027-01-02 复测曾重定向到 yss 延边卫视流），不再收录
 BLOCKED_URLS = {
@@ -623,6 +643,8 @@ BLOCKED_URLS = {
     "http://8.138.7.223/tv/xkws.m3u8",
     # 广西卫视 bfgd 线：播放列表活、分片主机假活模式（2027-01-02）
     "http://120.76.248.139/live/bfgd/4200000116.m3u8",
+    # 嘉佳卡通 8.138 线：302 跳 add.mp4 广告假线（2027-01-02 实测）
+    "http://8.138.7.223/tv/jjkt.m3u8",
 }
 # 按频道拉黑的串台线模式（URL 含任一子串即对该频道剔除，但对正确频道保留）：
 # 山西/陕西拼音与缩写易混，2027-01-02 抓帧看台标核实：cmsrict G_SHANXI-HQ
@@ -675,6 +697,12 @@ PROXY_LINES = {
     },
     "金鹰卡通": {
         "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JINYING/G_JINYING.m3u8",
+    },
+    # 嘉佳卡通 gmxw 域名线直连分片极慢，代理播放列表实测 200 且
+    # 分片改写正常，故该线单独代理；其余 IP 线保持直连（IP 线经
+    # Cloudflare 代理会被拦）。
+    "嘉佳卡通": {
+        "http://gmxw.7766.org:808/hls/8/index.m3u8",
     },
 }
 
