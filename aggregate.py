@@ -511,10 +511,18 @@ PINNED_LINES = {
     # 与 Guovin 收录的 freetv 域名线海外测速超时、代理 520/522，
     # 国内宽带可能可播且为域名线，置顶先试；38 线第三，mp2 的
     # txiptv 线保留末位保画面。PINNED 豁免测速剔除，每日保持。
+    # 二次修复（2027-01-02 晚用户再报修复）：全上游重搜新增候选
+    # 218.202 STARTV 线（iptv-org 收录）、txiptv 111/122 国内线、
+    # freetv 10/11 号线；本节点深测国内线均超时/EOF、freetv 5xx、
+    # 域名线经自有代理 520/超时（单独代理救不了，故不设代理），
+    # 38 线仍返回未配置，唯一实测可播仍是 mp2 的 116 线（见
+    # EXTRA_LINES 末位保画面）。新顺序把未试过的国内线提前先试，
+    # 音轨待用户本地实测反馈。PINNED 豁免测速剔除，每日保持。
     "星空卫视": [
+        "http://218.202.220.2:5000/nn_live.ts?id=STARTV",
+        "http://111.221.137.234:44330/tsfile/live/0112_2.m3u8?key=txiptv&playlive=0&authid=0",
         "http://iot-mqqt.111yao.cn:8080/live/diyp_xingkong.m3u8",
         "https://stream1.freetv.fun/xing-kong-wei-shi-12.m3u8",
-        "http://38.75.136.137:98/gslb/dsdqpub/xkwshd.m3u8?auth=testpub",
     ],
     # 广西卫视（2027-01-02 广告修复）：原 4 线中 38/107/173 同为海外
     # gslb 后端（gxwshd 入口，抓帧台标广西卫视），用户本地反馈播广告
@@ -668,6 +676,10 @@ PINNED_LINES = {
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
 # 作末位备选不影响首选；实测线全挂时播放器自动切到它。
 EXTRA_LINES = {
+    # 星空卫视备选：38 gslb 线时好时坏（aac 但常返回未配置）、
+    # txiptv 116 线唯一实测可播但音频 mp2 电视端没声音，末位保画面
+    "星空卫视": ["http://38.75.136.137:98/gslb/dsdqpub/xkwshd.m3u8?auth=testpub",
+                 "http://116.77.33.98:44330/tsfile/live/1012_1.m3u8?key=txiptv&playlive=0&authid=0"],
     "凤凰中文": ["http://223.110.245.139/ott.js.chinamobile.com/PLTV/3/224/3221226922/index.m3u8"],
     "凤凰资讯": ["http://223.110.245.167/ott.js.chinamobile.com/PLTV/3/224/3221226923/index.m3u8"],
     "凤凰香港": ["https://epg.pw/stream/5f16dc7fc8aaaed3205516c63e4a8c24bca9dbba1181684244729cf574505b0e.m3u8",

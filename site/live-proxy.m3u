@@ -442,8 +442,12 @@ https://iptv-aggregator.pages.dev/p/aHR0cDovL2lvdC1tcXF0LjExMXlhby5jbjo4MDgwL2xp
 #EXTINF:-1 group-title="卫视",星空卫视 线路2
 https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9zdHJlYW0xLmZyZWV0di5mdW4veGluZy1rb25nLXdlaS1zaGktMTIubTN1OA
 #EXTINF:-1 group-title="卫视",星空卫视 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3hrd3NoZC5tM3U4P2F1dGg9dGVzdHB1Yg
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzIxOC4yMDIuMjIwLjI6NTAwMC9ubl9saXZlLnRzP2lkPVNUQVJUVg
 #EXTINF:-1 group-title="卫视",星空卫视 线路4
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzExMS4yMjEuMTM3LjIzNDo0NDMzMC90c2ZpbGUvbGl2ZS8wMTEyXzIubTN1OD9rZXk9dHhpcHR2JnBsYXlsaXZlPTAmYXV0aGlkPTA
+#EXTINF:-1 group-title="卫视",星空卫视 线路5
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3hrd3NoZC5tM3U4P2F1dGg9dGVzdHB1Yg
+#EXTINF:-1 group-title="卫视",星空卫视 线路6
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzExNi43Ny4zMy45ODo0NDMzMC90c2ZpbGUvbGl2ZS8xMDEyXzEubTN1OD9rZXk9dHhpcHR2JnBsYXlsaXZlPTAmYXV0aGlkPTA
 #EXTINF:-1 group-title="卫视",江苏卫视
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvanN3c2hkLm0zdTg_YXV0aD10ZXN0MjAyNTEwMDk
