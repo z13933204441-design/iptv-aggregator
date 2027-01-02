@@ -206,11 +206,18 @@ PINNED_LINES = {
     # 107 线吞吐 5.5Mbps、222 国内 IP 线 hevc 1080p 备选。
     # 山东卫视无声修复（2027-01-02）：cmsrict 首线有 AAC 音轨但音量实测
     # mean -28.9dB 明显偏低（用户反馈没声音），107 线 mean -19.8dB 正常，
-    # 故 107 置顶、cmsrict 降第二、222 第三。
+    # 故 107 置顶、cmsrict 降第二。
+    # 山东卫视串台修复（2027-01-02 用户反馈播北京卫视节目）：逐线抓帧
+    # 核对台标，107/cmsrict/38 三线均为山东卫视，原第三线 222.90 线
+    # （hevc+aac）抓帧台标为 BRTV 北京卫视、与北京卫视线同节目，系
+    # 上游互标串台，已剔除并按频道拉黑（见 CHANNEL_BLOCKED_PATTERNS）。
+    # 补 192 线为第四线：抓帧台标山东卫视、h264 1080p+aac；63 线
+    # （id=sdwshd）虽为真山东但音频 mp2 电视端解不了，一并按频道拉黑。
     "山东卫视": [
         "http://107.150.60.122/live/sdwshd.m3u8",
         "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANDONG-HQ/G_SHANDONG-HQ.m3u8",
-        "http://222.90.21.30:9901/hls/26/index.m3u8",
+        "http://38.75.136.137:98/gslb/dsdqpub/sdwshd.m3u8?auth=testpub",
+        "http://192.151.150.154/live/sdwshd.m3u8",
     ],
     # 东南卫视（2027-01-02 不能播放修复）：原首线 120.76 bfgd 播放列表活着
     # 但分片主机 httplive.slave.bfgd.com.cn 超时/吞吐仅 1.4Mbps（假活线，
@@ -617,6 +624,10 @@ CHANNEL_BLOCKED_PATTERNS = {
     # 西藏卫视 mp2 音频线（电视端解不了没声音，2027-01-02 ffprobe
     # 实测）：38 与 198 入口音频为 mp2，AAC 线见 PINNED_LINES 西藏卫视
     "西藏卫视": ("38.75.136.137:98/gslb/dsdqpub/xzws", "198.204.228.26/live/xzws"),
+    # 山东卫视串台线（2027-01-02 抓帧实测）：222.90 线台标为 BRTV
+    # 北京卫视；63 线 id=sdwshd 音频 mp2 电视端没声音。真山东 AAC 线
+    # 见 PINNED_LINES 山东卫视（107/cmsrict/38/192）。
+    "山东卫视": ("222.90.21.30:9901/hls/26", "id=sdwshd"),
 }
 # 频道级单独代理（2027-01-02 用户要求）：直连版 live.txt/live.m3u 中
 # 这些频道的播放地址单独改写为 /p/<base64url> 代理地址（分片缓存、
