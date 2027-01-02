@@ -296,14 +296,16 @@ PINNED_LINES = {
     # 403（域名未授权，末位备选见 EXTRA_LINES）；cmsrict 各猜测名均为空
     # 播放列表占位；107 lhwshd 未配置频道（偶发重定向为其他流，串台风险
     # 不用）；hls123 线断连。skygo Lotus 线播放列表实时更新（720p 两档）
-    # 但分片在海外/代理节点 403 地区限制，国内宽带可能可播，置顶先试；
+    # 但分片 403 地区限制，置顶后用户本地反馈仍不能播（2027-01-02），
+    # 已降为末位备选（见 EXTRA_LINES）并按频道拉黑 skygo.mn 防每日聚合
+    # 把它当存活候选重新排到前面（见 CHANNEL_BLOCKED_PATTERNS）。
     # 麒麟 kylintv 线抓帧台标 LOTUS MACAU 无串台、h264 1280x760 分片
-    # 吞吐约 12Mbps，但播放列表冻结在 2026-12-31（延迟循环、播约两分钟
-    # 可能停滞），作备选。均为域名线，代理版可走。
+    # 吞吐约 12Mbps，2027-01-02 复测分片仍可下载（206），但播放列表
+    # 冻结在 2026-12-31（延迟循环、播约两分钟可能停滞），现置顶先播，
+    # 是公开源里唯一实测能出画面的线。官网首页带签名入口本次节点
+    # 无法访问（连接被断），jdshipin https 变体亦断连，无新线可用。
     "莲花卫视": [
-        "https://cdn4.skygo.mn/live/disk1/Lotus/HLSv3-FTA/Lotus.m3u8",
         "https://h5cdn3.kylintv.tv/live/lotustv_iphone.m3u8",
-        "https://cdn1.skygo.mn/live/disk1/Lotus/HLSv3-FTA/Lotus.m3u8",
     ],
     # 内蒙古卫视（2027-01-02 不能播放修复）：原 4 线首线 264788 重定向到
     # error_account_pirated.mp4 假线（已拉黑），末线 bfgd 播放列表活但
@@ -342,10 +344,13 @@ EXTRA_LINES = {
     "宁夏卫视": ["https://hls.ningxiahuangheyun.com/live/nxws1M.m3u8"],
     # 厦门移动 OTT 线：海外测速超时，国内宽带可能可播，末位备选
     "厦门卫视": ["http://223.110.245.159/ott.js.chinamobile.com/PLTV/3/224/3221226996/index.m3u8"],
-    # 莲花卫视官方域名线（CDN 现返回 invalid domain 403）与 hls123 线
-    # （断连）：末位备选，官方恢复授权后自动可播
+    # 莲花卫视官方域名线（CDN 现返回 invalid domain 403）、hls123 线
+    # （断连）与 skygo 两线（分片 403 地区限制、用户本地置顶实测不能播，
+    # 2027-01-02 降位）：末位备选，官方恢复授权后自动可播
     "莲花卫视": ["http://live-hls.macaulotustv.com/lotustv/macaulotustv.m3u8",
-                 "http://push.cdn1.hls123.de:8080/streams/8nsrl4s4evv/index.m3u8"],
+                 "http://push.cdn1.hls123.de:8080/streams/8nsrl4s4evv/index.m3u8",
+                 "https://cdn4.skygo.mn/live/disk1/Lotus/HLSv3-FTA/Lotus.m3u8",
+                 "https://cdn1.skygo.mn/live/disk1/Lotus/HLSv3-FTA/Lotus.m3u8"],
 }
 # 已证实会串台的入口（2027-01-02 复测曾重定向到 yss 延边卫视流），不再收录
 BLOCKED_URLS = {
@@ -399,6 +404,10 @@ CHANNEL_BLOCKED_PATTERNS = {
     "陕西卫视": ("sxws",),
     # 官方 nmtv 该入口抓帧为蒙语频道，与内蒙古卫视节目不一致，防串台
     "内蒙古卫视": ("play1-qk.nmtv.cn/live/1769652018126032",),
+    # 莲花 skygo 线播放列表存活但分片 403 地区限制、用户本地不能播：
+    # 阻止每日聚合把它当存活候选排到麒麟线前面（末位备选走 EXTRA_LINES，
+    # 不经候选采集，不受此拉黑影响）
+    "莲花卫视": ("skygo.mn",),
 }
 
 
