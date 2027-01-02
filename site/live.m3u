@@ -1204,6 +1204,12 @@ http://221.120.140.115:8000/play/a01f
 #EXTINF:-1 group-title="少儿动漫",北京卡酷少儿 线路6
 http://rrs01.hw.gmcc.net:8088/PLTV/81/224/3221226677/1.m3u8
 #EXTINF:-1 group-title="少儿动漫",哈哈炫动
+http://111.22.153.159:35455/itv/5000000011000031123.m3u8?cdn=bestzb
+#EXTINF:-1 group-title="少儿动漫",哈哈炫动 线路2
+http://223.110.245.139/PLTV/4/224/3221226388/index.m3u8
+#EXTINF:-1 group-title="少儿动漫",哈哈炫动 线路3
+http://home.wwang.pw:35455/itv/5000000011000031123.m3u8?cdn=bestzb
+#EXTINF:-1 group-title="少儿动漫",哈哈炫动 线路4
 http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226931/1.m3u8
 #EXTINF:-1 group-title="少儿动漫",嘉佳卡通
 http://112.25.48.68/live/program/live/jjkt/1300000/mnf.m3u8
