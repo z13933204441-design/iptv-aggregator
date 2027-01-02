@@ -63,3 +63,4 @@ IPv6 线路在测速节点无法验证时保留并排在最后。测速在服务
 - 分片：.b64 按 700KB 切为 wuwei-tv.apk.b64.part00… 逐个推送（单次推送体积受限，整包会 413），
   Function 按序拼接；更新时删旧分片、重新切分推送（分片数变化时注意清理多余旧分片）。
 - 更新分片后必须同步改 `functions/download/[[path]].js` 里的 PART_COUNT 为实际分片数。
+- `site/download/version.json` 供 App「检查更新」读取（versionCode/versionName/url/notes），每次发布新版本必须同步更新，否则 App 会误判最新版。
