@@ -329,8 +329,6 @@ https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC43Ni4yNDguMTM5L2xpdmUvYmZnZC80
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC43Ni4yNDguMTM5L2xpdmUvYmZnZC80MjAwMDAwMTIyLm0zdTg
 #EXTINF:-1 group-title="卫视",农林卫视 线路2
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzQzLjE0My4xMjMuMTEyOjgxNjgvbWlndS9taWd1LnBocD91aWQ9MTM2MDA5NDQ5MTMmdWtleT0xMjM0NTYmcGlkPTk1NjkwNDg5Ng
-#EXTINF:-1 group-title="卫视",凤凰卫视台
-https://iptv-aggregator.pages.dev/p/aHR0cDovL3BocC5qZHNoaXBpbi5jb20vVFZPRC9pcHR2LnBocD9pZD1maHp3
 #EXTINF:-1 group-title="卫视",北京卫视
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1iandzaGQ
 #EXTINF:-1 group-title="卫视",北京卫视 线路2
@@ -618,23 +616,27 @@ https://iptv-aggregator.pages.dev/p/aHR0cDovLzIxMS43Mi4xNzQuOTU6ODExNi8wLnRz
 #EXTINF:-1 group-title="港澳台",凤凰中文
 https://iptv-aggregator.pages.dev/p/aHR0cDovL3IuamRzaGlwaW4uY29tL2NDQ3pX
 #EXTINF:-1 group-title="港澳台",凤凰中文 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzQzLjE1Mi4yMjQuMjA5L3FjdHYuZmVuZ3Nob3dzLmNuL2xpdmUvMDcwMXBjYzcyLmZsdg
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC4yMzguODQuNDU6OTkwMS90c2ZpbGUvbGl2ZS8xMDA3XzEubTN1OD9rZXk9dHhpcHR2JnBsYXlsaXZlPTEmYXV0aGlkPTA
+#EXTINF:-1 group-title="港澳台",凤凰中文 线路3
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzIyMy4xMTAuMjQ1LjEzOS9vdHQuanMuY2hpbmFtb2JpbGUuY29tL1BMVFYvMy8yMjQvMzIyMTIyNjkyMi9pbmRleC5tM3U4
 #EXTINF:-1 group-title="港澳台",凤凰资讯
-https://iptv-aggregator.pages.dev/p/aHR0cDovL3IuamRzaGlwaW4uY29tLzBScDA3
-#EXTINF:-1 group-title="港澳台",凤凰资讯 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzQzLjE1Mi4yMjQuMjA5L3FjdHYuZmVuZ3Nob3dzLmNuL2xpdmUvMDcwMXBpbjcyLmZsdg
-#EXTINF:-1 group-title="港澳台",凤凰资讯台
 https://iptv-aggregator.pages.dev/p/aHR0cDovL3BocC5qZHNoaXBpbi5jb20vVFZPRC9pcHR2LnBocD9pZD1maHp4
-#EXTINF:-1 group-title="港澳台",凤凰资讯台 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovL2JvYm9ob21lLmlnbm9yZWxpc3QuY29tOjIwMjQ3L2ZlbmdzaG93cz9pZD0xLm0zdTg
+#EXTINF:-1 group-title="港澳台",凤凰资讯 线路2
+https://iptv-aggregator.pages.dev/p/aHR0cDovL3IuamRzaGlwaW4uY29tLzBScDA3
+#EXTINF:-1 group-title="港澳台",凤凰资讯 线路3
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzE4My4yMzYuMTYxLjExNTo4OTYwL2xpdmUxMTcxLm0zdTg
+#EXTINF:-1 group-title="港澳台",凤凰资讯 线路4
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzE4My4yMzkuMjQ4LjIxODo4MTgxL3RzZmlsZS9saXZlLzEwMTVfMS5tM3U4P2tleT10eGlwdHYmcGxheWxpdmU9MSZhdXRoaWQ9
+#EXTINF:-1 group-title="港澳台",凤凰资讯 线路5
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzIyMy4xMTAuMjQ1LjE2Ny9vdHQuanMuY2hpbmFtb2JpbGUuY29tL1BMVFYvMy8yMjQvMzIyMTIyNjkyMy9pbmRleC5tM3U4
 #EXTINF:-1 group-title="港澳台",凤凰香港
 https://iptv-aggregator.pages.dev/p/aHR0cDovL3IuamRzaGlwaW4uY29tL3lEb1RO
 #EXTINF:-1 group-title="港澳台",凤凰香港 线路2
 https://iptv-aggregator.pages.dev/p/aHR0cDovL3IuamRzaGlwaW4uY29tL05mQzBm
 #EXTINF:-1 group-title="港澳台",凤凰香港 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzQzLjE1Mi4yMjQuMjA5L3FjdHYuZmVuZ3Nob3dzLmNuL2xpdmUvMDcwMXBoazcyLmZsdg
-#EXTINF:-1 group-title="港澳台",凤凰香港台
-https://iptv-aggregator.pages.dev/p/aHR0cDovL3BocC5qZHNoaXBpbi5jb20vVFZPRC9pcHR2LnBocD9pZD1maGhr
+https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9lcGcucHcvc3RyZWFtLzVmMTZkYzdmYzhhYWFlZDMyMDU1MTZjNjNlNGE4YzI0YmNhOWRiYmExMTgxNjg0MjQ0NzI5Y2Y1NzQ1MDViMGUubTN1OA
+#EXTINF:-1 group-title="港澳台",凤凰香港 线路4
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzIyMy4xMTAuMjQ1LjEzNi9QTFRWLzMvMjI0LzMyMjEyMjY5NzUvaW5kZXgubTN1OA
 #EXTINF:-1 group-title="港澳台",华丽翡翠台
 https://iptv-aggregator.pages.dev/p/aHR0cDovL3IuamRzaGlwaW4uY29tL3RodVlY
 #EXTINF:-1 group-title="港澳台",华丽翡翠台 线路2

@@ -81,7 +81,8 @@ def parse(text):
 
 def norm(name):
     n = re.sub(r"[\s\-_·•\[\]【】()（）]", "", name).upper()
-    n = re.sub(r"(高清|超清|蓝光|HD|FHD|UHD|4K|1080P|720P|标清|频道)$", "", n)
+    # 分辨率/画质后缀归一（如 四川卫视(576p)/四川卫视4K 与 四川卫视 同频道合并候选）
+    n = re.sub(r"(高清|超清|蓝光|HD|FHD|UHD|4K|8K|\d{3,4}P|标清|频道)+$", "", n)
     return n
 
 CCTV = re.compile(r"CCTV|央视|CGTN", re.I)
@@ -96,15 +97,30 @@ OPERA = re.compile(
     r"梆子|二人转|蒲剧|吕剧|花鼓戏|湘剧|汉剧|祁剧|赣剧|婺剧|绍剧|淮剧|扬剧|"
     r"锡剧|沪剧|闽剧|歌仔戏|高甲戏|采茶戏|二人台|七彩戏剧|CCTV-?11(?!\d)", re.I)
 
+# 频道别名归一（2027-01-02 凤凰修复）：同一频道多写法曾被拆成多个条目，
+# 每条只剩 1-2 线且多为同一后端/FLV，单线挂即不能播；合并后候选池共享、
+# 测速保留多条异构线路供播放器自动切换。凤凰卫视台=凤凰中文（EPG 同此映射）。
+CHANNEL_ALIASES = {
+    "凤凰卫视台": "凤凰中文", "凤凰卫视": "凤凰中文", "凤凰中文台": "凤凰中文",
+    "凤凰中文高清": "凤凰中文", "Phoenix Chinese Channel": "凤凰中文",
+    "凤凰资讯台": "凤凰资讯", "凤凰资讯高清": "凤凰资讯",
+    "Phoenix InfoNews Channel": "凤凰资讯",
+    "凤凰香港台": "凤凰香港", "凤凰香港高清": "凤凰香港",
+}
+# 候选池扩容频道：上游候选多但失效/假线比例高，默认 cap 6 会把可用线挤在池外
+WIDE_CAP_NAMES = {"凤凰中文", "凤凰资讯", "凤凰香港", "凤凰电影"}
+
 def classify(name, hint):
     n, h = name, (hint or "")
     if OPERA.search(n):
         return "戏曲"
     if CCTV.search(n):
         return "央视"
+    if "凤凰" in n:
+        return "港澳台"  # 须在卫视判定前，否则凤凰卫视台被误分卫视组
     if any(s in n for s in SAT) or "卫视" in n:
         return "卫视"
-    if re.search(r"凤凰|TVB|翡翠|明珠|无线|港|澳|台视|中视|华视|民视|东森|三立|年代|纬来|八大|公视|客家|原民", n):
+    if re.search(r"TVB|翡翠|明珠|无线|港|澳|台视|中视|华视|民视|东森|三立|年代|纬来|八大|公视|客家|原民", n):
         return "港澳台"
     if re.search(r"体育|足球|篮球|NBA|赛事|搏击|电竞|游戏", n, re.I):
         return "体育"
@@ -130,6 +146,15 @@ GROUP_ORDER = ["央视","卫视","戏曲","港澳台","地方/专题","体育","
 # IP 线也被 Cloudflare 拦），官方 ssws.tv 域名线来自 hujingguang 上游，海外节点 403。
 PINNED_LINES = {
     "三沙卫视": ["https://srs.ssws.tv/video/sstv-10/index.m3u8"],
+}
+# 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
+# 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
+# 作末位备选不影响首选；实测线全挂时播放器自动切到它。
+EXTRA_LINES = {
+    "凤凰中文": ["http://223.110.245.139/ott.js.chinamobile.com/PLTV/3/224/3221226922/index.m3u8"],
+    "凤凰资讯": ["http://223.110.245.167/ott.js.chinamobile.com/PLTV/3/224/3221226923/index.m3u8"],
+    "凤凰香港": ["https://epg.pw/stream/5f16dc7fc8aaaed3205516c63e4a8c24bca9dbba1181684244729cf574505b0e.m3u8",
+                 "http://223.110.245.136/PLTV/3/224/3221226975/index.m3u8"],
 }
 # 已证实会串台的入口（2027-01-02 复测曾重定向到 yss 延边卫视流），不再收录
 BLOCKED_URLS = {
@@ -191,6 +216,8 @@ def _probe_once(url):
         ctx = ssl.create_default_context()
         with urllib.request.urlopen(req, timeout=CHECK_TIMEOUT, context=ctx) as r:
             status = r.status
+            ctype = (r.headers.get_content_type() or "").lower()
+            final_url = r.geturl()
             data = b""
             try:
                 data = (r.read1(16384) if hasattr(r, 'read1') else r.read(16384)) or b""
@@ -201,11 +228,37 @@ def _probe_once(url):
             path = urllib.parse.urlparse(url).path.lower()
             if b"<html" in low or b"<!doctype" in low:
                 return (False, ms, "fake", empty)
-            if path.endswith(".mp4"):
+            if path.endswith(".mp4") or data[4:8] == b"ftyp":
+                return (False, ms, "fake", empty)  # MP4 点播伪装直播线
+            # FLV 流电视端 ExoPlayer 不支持（凤凰多条 .flv/伪 m3u8 实为 FLV 曾被当活线保留）
+            if data[:3] == b"FLV" or "flv" in ctype or path.endswith(".flv"):
                 return (False, ms, "fake", empty)
             if ".m3u8" in path and data and b"#EXT" not in data:
                 return (False, ms, "fake", empty)
             info = analyze_playlist(data) if b"#EXT" in data else empty
+            if "_audio" in path:
+                info = dict(info, audio_only=True)  # 如凤凰 ifeng _audio 纯音频线
+            # 主播放列表深探：只测主列表首字节会放过子列表握手超时/失效的假活线
+            # （凤凰 jdshipin 主列表 0.3s 返回、子列表曾 11s+ 超时，用户端不能播）。
+            # 跟随一层变体列表，总耗时计入 ms，子列表失败即判 dead。
+            if b"#EXT-X-STREAM-INF" in data and status in (200, 206):
+                variants = [l.strip() for l in data.decode("utf-8", "ignore").splitlines()
+                            if l.strip() and not l.startswith("#")]
+                if variants:
+                    sub = urllib.parse.urljoin(final_url, variants[-1])
+                    sub_req = urllib.request.Request(
+                        urllib.parse.quote(sub, safe=":/?#[]@!$&'()*+,;=%~"), headers=headers)
+                    try:
+                        with urllib.request.urlopen(sub_req, timeout=CHECK_TIMEOUT, context=ctx) as sr:
+                            sdata = sr.read(16384) or b""
+                        ms = (time.monotonic() - start) * 1000
+                        if sr.status not in (200, 206) or b"#EXT" not in sdata:
+                            return (False, ms, "dead", info)
+                        if sdata[:3] == b"FLV":
+                            return (False, ms, "fake", info)
+                    except Exception:
+                        ms = (time.monotonic() - start) * 1000
+                        return (False, ms, "dead", info)
             if info.get("drm"):
                 return (False, ms, "drm", info)  # DRM 加密流普通播放器播不了
             if status in (200, 206):
@@ -238,6 +291,40 @@ def probe(url):
         if keep2:
             return keep2, ms2, cat2, info2
     return keep, ms, cat, info
+
+def segment_mbps(url):
+    """卫视线分片吞吐实测：拉播放列表后 Range 下载末分片至多 512KB，返回 Mbps。
+    首字节快但分片吞吐低（如 txiptv 576p 线 0.1Mbps）是卡顿主因，仅靠首字节测不出。"""
+    import http.client
+    ctx = ssl.create_default_context()
+    try:
+        cur = url
+        for _ in range(2):  # 主列表 -> 子列表 至多跟一层
+            req = urllib.request.Request(urllib.parse.quote(cur, safe=":/?#[]@!$&'()*+,;=%~"), headers=UA)
+            with urllib.request.urlopen(req, timeout=6, context=ctx) as r:
+                final, raw = r.geturl(), r.read(65536)
+            lines = [l.strip() for l in raw.decode("utf-8", "ignore").splitlines() if l.strip()]
+            segs = [l for l in lines if not l.startswith("#")]
+            if not segs:
+                return None
+            nxt = urllib.parse.urljoin(final, segs[-1])
+            if ".m3u8" in nxt.split("?")[0]:
+                cur = nxt
+                continue
+            t0, got = time.monotonic(), 0
+            req = urllib.request.Request(nxt, headers={**UA, "Range": "bytes=0-524287"})
+            with urllib.request.urlopen(req, timeout=6, context=ctx) as r:
+                while got < 524288 and time.monotonic() - t0 < 6:
+                    chunk = r.read(65536)
+                    if not chunk:
+                        break
+                    got += len(chunk)
+            dt = time.monotonic() - t0
+            return round(got * 8 / dt / 1e6, 2) if dt > 0 and got else None
+    except http.client.IncompleteRead:
+        return None
+    except Exception:
+        return None
 
 def check_channels(channels):
     """并发测速：剔除失效/慢线路，同频道按耗时升序（未验证 IPv6 最后），每频道最多 4 条。"""
@@ -275,6 +362,24 @@ def check_channels(channels):
             fast = [x for x in scored if x[0] <= 2500]
             if len(fast) >= 2:
                 scored = fast  # 有足够快线时剔除首字节>2.5s 慢线
+        # 有视频线时剔除纯音频线（电视频道只出声等于不能看，如凤凰 ifeng _audio）
+        if any(x[0] < 1e9 for x in scored):
+            scored = [x for x in scored if x[0] < 1e9]
+        # 异构选线：先按速度挑不同主机的线，再补齐，避免 4 条全是同一后端同挂
+        picked, seen_hosts = [], set()
+        for x in scored:
+            host = urllib.parse.urlparse(x[1]).hostname or ""
+            if host not in seen_hosts:
+                picked.append(x); seen_hosts.add(host)
+            if len(picked) >= 4:
+                break
+        if len(picked) < 4:
+            for x in scored:
+                if x not in picked:
+                    picked.append(x)
+                if len(picked) >= 4:
+                    break
+        scored = sorted(picked[:4], key=lambda x: x[0])
         ch["urls"] = [u for _, u, _ in scored[:4]]
         ch["latency_ms"] = [None if ms >= 1e9 else round(ms) for ms, _, _ in scored[:4]]
         heights = [i["max_height"] for _, _, i in scored[:4] if i.get("max_height")]
@@ -374,13 +479,17 @@ def main():
                 name = "CCTV-11 戏曲"
             elif name.strip() == "梨园频道":
                 name = "梨园"
+            # 别名归一（凤凰等）：去掉分辨率后缀后查表合并同一频道
+            alias_key = re.sub(r"\s*\((?:720|576|1080)p\)\s*$", "", name.strip())
+            if alias_key in CHANNEL_ALIASES:
+                name = CHANNEL_ALIASES[alias_key]
             group = classify(name, hint)
             # 国际分组恢复：只保留测速实测通过的频道（见 check_channels 严格过滤）
             seen_url.add(u)
             key = norm(name) or name
             if key not in channels:
                 channels[key] = {"name": name.strip(), "group": group, "urls": []}
-            cap = 14 if group == "卫视" else (6 if CHECK else 4)
+            cap = 24 if name.strip() in WIDE_CAP_NAMES else (14 if group == "卫视" else (6 if CHECK else 4))
             if len(channels[key]["urls"]) < cap:
                 channels[key]["urls"].append(u)
                 added += 1
@@ -405,6 +514,16 @@ def main():
         rest_lat = [ms for u, ms in zip(ch["urls"], ch.get("latency_ms", [])) if u not in pin_urls]
         ch["urls"] = (pin_urls + rest)[:4]
         ch["latency_ms"] = ([None] * len(pin_urls) + rest_lat)[:4]
+    # 备选兜底线追加（见 EXTRA_LINES 说明）
+    for extra_name, extra_urls in EXTRA_LINES.items():
+        key = norm(extra_name) or extra_name
+        if key not in channels:
+            channels[key] = {"name": extra_name, "group": classify(extra_name, ""), "urls": [], "latency_ms": []}
+        ch = channels[key]
+        for u in extra_urls:
+            if u not in ch["urls"] and len(ch["urls"]) < 5:
+                ch["urls"].append(u)
+                ch.setdefault("latency_ms", []).append(None)
     check_info["ffprobe"] = ffprobe_sample(channels) if CHECK else {"enabled": False}
     check_info["before_channels"] = pre_channels
     check_info["before_lines"] = pre_lines
