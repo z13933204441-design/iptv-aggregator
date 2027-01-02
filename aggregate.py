@@ -330,6 +330,20 @@ PINNED_LINES = {
         "http://107.150.60.122/live/nmgws.m3u8",
         "http://38.75.136.137:98/gslb/dsdqpub/nmgws.m3u8?auth=testpub",
     ],
+    # 四川卫视（2027-01-02 再次卡顿修复）：此前优化后 3 条均为海外 IP 线
+    # （38/107/63，服务器端分片吞吐 14~18Mbps 但用户本地仍卡）。cmsrict
+    # 猜测名逐个验证：G_SICHUAN-HQ 为真实流（其余 G_SICHUAN/G_SCWS(-HQ)/
+    # G_SICHUANWS(-HQ)/G_SC(-HQ) 均为空播放列表占位），国内 CDN 域名线
+    # h264 1920x1080+aac、分片吞吐约 11Mbps、抓帧台标「四川卫视」无串台，
+    # 置顶；原 3 条 IP 线保留备选。注：cmsrict 线经 Cloudflare 代理实测
+    # 403/530（http/https 均失败），代理版首线可能播不了会自动切 IP 备选，
+    # 直连版优先。
+    "四川卫视": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SICHUAN-HQ/G_SICHUAN-HQ.m3u8",
+        "http://38.75.136.137:98/gslb/dsdqpub/scwshd.m3u8?auth=testpub",
+        "http://107.150.60.122/live/scwshd.m3u8",
+        "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=scwshd",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
