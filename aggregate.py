@@ -482,6 +482,22 @@ PINNED_LINES = {
         "http://107.150.60.122/live/xzws.m3u8",
         "http://112.27.5.218:9901/tsfile/live/0111_1.m3u8?key=txiptv&playlive=1&authid=0",
     ],
+    # 星空卫视（2027-01-02 没有声音修复）：原仅 1 线 txiptv 116 线，
+    # ffprobe 音频为 mp2 384kb/s（音量 mean -27.6dB 正常），电视端
+    # ExoPlayer/MediaCodec 多不支持 mp2 解码（同安徽/西藏卫视），
+    # 有画面没声音。全部上游候选深测：cmsrict 各猜测名均为空占位，
+    # 107/63/192/198 的 xkws 入口未配置频道，8.138 线跳广告 mp4
+    # 假线（已拉黑），txiptv 其他入口同为 mp2，移动/教育网线超时/
+    # 503。38 gslb xkwshd 入口首测 h264 720p+aac，但复测返回
+    # 「频道没有配置任何服务器」时好时坏。myIPTV 收录的 iot 域名线
+    # 与 Guovin 收录的 freetv 域名线海外测速超时、代理 520/522，
+    # 国内宽带可能可播且为域名线，置顶先试；38 线第三，mp2 的
+    # txiptv 线保留末位保画面。PINNED 豁免测速剔除，每日保持。
+    "星空卫视": [
+        "http://iot-mqqt.111yao.cn:8080/live/diyp_xingkong.m3u8",
+        "https://stream1.freetv.fun/xing-kong-wei-shi-12.m3u8",
+        "http://38.75.136.137:98/gslb/dsdqpub/xkwshd.m3u8?auth=testpub",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
@@ -576,6 +592,8 @@ BLOCKED_URLS = {
     "http://120.76.248.139/live/bfgd/4200000482.m3u8",
     # 金鹰卡通 tvbox6 线：返回 HTML 网页假线（2027-01-02 深测）
     "http://tvbox6.icu/tv/mgtv.php?id=287",
+    # 星空卫视 8.138 线：302 跳 aad.mp4 广告假线（2027-01-02 实测）
+    "http://8.138.7.223/tv/xkws.m3u8",
 }
 # 按频道拉黑的串台线模式（URL 含任一子串即对该频道剔除，但对正确频道保留）：
 # 山西/陕西拼音与缩写易混，2027-01-02 抓帧看台标核实：cmsrict G_SHANXI-HQ

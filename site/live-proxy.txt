@@ -228,6 +228,9 @@ CGTN阿语,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly8wNDcyLm9yZy9obHMvY2d0b
 新疆卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUveGp3cy5tM3U4
 新疆卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD14andz
 新疆卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUveGp3cy5tM3U4
+星空卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL2lvdC1tcXF0LjExMXlhby5jbjo4MDgwL2xpdmUvZGl5cF94aW5na29uZy5tM3U4
+星空卫视,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9zdHJlYW0xLmZyZWV0di5mdW4veGluZy1rb25nLXdlaS1zaGktMTIubTN1OA
+星空卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3hrd3NoZC5tM3U4P2F1dGg9dGVzdHB1Yg
 星空卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzExNi43Ny4zMy45ODo0NDMzMC90c2ZpbGUvbGl2ZS8xMDEyXzEubTN1OD9rZXk9dHhpcHR2JnBsYXlsaXZlPTAmYXV0aGlkPTA
 江苏卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvanN3c2hkLm0zdTg_YXV0aD10ZXN0MjAyNTEwMDk
 江苏卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvanN3c2hkLm0zdTg
