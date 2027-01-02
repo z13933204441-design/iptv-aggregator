@@ -200,7 +200,6 @@ CGTN阿语,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly8wNDcyLm9yZy9obHMvY2d0b
 山东卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvc2R3c2hkLm0zdTg
 山东卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzIyMi45MC4yMS4zMDo5OTAxL2hscy8yNi9pbmRleC5tM3U4
 山东卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3Nkd3NoZC5tM3U4P2F1dGg9dGVzdHB1Yg
-山西卫视,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9zaGFuZ3lhbi1saXZvZC1jZG4uY21zcmljdC5jb20vZ2l0dl9saXZlL0dfU0hBTlhJLUhRL0dfU0hBTlhJLUhRLm0zdTg
 山西卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvc3h3c2hkLm0zdTg
 山西卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5Mi4xNTEuMTUwLjE1NC9saXZlL3N4d3NoZC5tM3U4
 山西卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE3My4yMDguMjEyLjEzMDo4MTgxLzcyMHAvc3h3c2hkLm0zdTg
@@ -269,7 +268,6 @@ CGTN阿语,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly8wNDcyLm9yZy9obHMvY2d0b
 重庆卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvY3F3c2hkLm0zdTg
 重庆卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY3F3c2hkLm0zdTg_YXV0aD10ZXN0MjAyNTEwMDk
 陕西卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19TSEFOWEktSFEvR19TSEFOWEktSFEubTN1OA
-陕西卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3N4d3NoZC5tM3U4P2F1dGg9dGVzdHB1Yg
 陕西卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvc253c2hkLm0zdTg
 陕西卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzExMy4yNS4yNTIuMjI2Ojk5MDEvdHNmaWxlL2xpdmUvMTA0MF8xLm0zdTg_a2V5PXR4aXB0diZwbGF5bGl2ZT0xJmF1dGhpZD0w
 青海卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvcWh3cy5tM3U4

@@ -164,15 +164,23 @@ PINNED_LINES = {
         "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8",
         "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8",
     ],
-    # 山西卫视（2027-01-02 不能播放修复）：原首/末线为 264788 两条，实测重定向
-    # 到 error_account_pirated.mp4 假线（已拉黑，见 BLOCKED_URLS），中间两条海外
-    # IP 线用户本地不能播。全上游 17 条候选三轮深测（分片吞吐+ffprobe）：cmsrict
-    # 域名线 1080p h264（国内 CDN、可走代理）置顶，107 线吞吐 11~12Mbps、
-    # 192 线 4~6Mbps 备选，均为 1080p。
+    # 山西卫视（2027-01-02 串台修复）：此前置顶的 cmsrict G_SHANXI-HQ 经
+    # 抓帧看台标实为陕西卫视（拼音 SHANXI 对应陕西，cmsrict 无山西线，
+    # G_SHAANXI 等变体均为空占位），用户反馈山西播陕西节目。sxws 流抓帧
+    # 台标为山西卫视，107/192/173 三入口分片序号一致为同一山西流，置顶；
+    # G_SHANXI/snws 对山西按频道拉黑（见 CHANNEL_BLOCKED_PATTERNS），
+    # 该 cmsrict 线归陕西卫视（见下）。
     "山西卫视": [
-        "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANXI-HQ/G_SHANXI-HQ.m3u8",
         "http://107.150.60.122/live/sxwshd.m3u8",
         "http://192.151.150.154/live/sxwshd.m3u8",
+        "http://173.208.212.130:8181/720p/sxwshd.m3u8",
+    ],
+    # 陕西卫视（2027-01-02 串台修复）：cmsrict G_SHANXI-HQ 与 snws 流抓帧
+    # 台标均为陕西卫视，置顶；原首线 38 线 sxwshd 实为山西卫视串台，
+    # sxws 对陕西按频道拉黑（见 CHANNEL_BLOCKED_PATTERNS）。
+    "陕西卫视": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANXI-HQ/G_SHANXI-HQ.m3u8",
+        "http://107.150.60.122/live/snwshd.m3u8",
     ],
     # 山东卫视（2027-01-02 不能播放修复）：原仅 2 线，首线 120.76 bfgd 播放
     # 列表活着但分片主机 httplive.slave.bfgd.com.cn 超时（ffprobe/分片吞吐均
@@ -290,6 +298,13 @@ BLOCKED_URLS = {
     "http://120.76.248.139/live/bfgd/4200000118.m3u8",
     # 康巴卫视官方旧域名线：scgctvshow.sctv.com 已无 A 记录死域名（2027-01-02）
     "http://scgctvshow.sctv.com/hdlive/kangba/1.m3u8",
+}
+# 按频道拉黑的串台线模式（URL 含任一子串即对该频道剔除，但对正确频道保留）：
+# 山西/陕西拼音与缩写易混，2027-01-02 抓帧看台标核实：cmsrict G_SHANXI-HQ
+# 与 snws 流为陕西卫视，sxws 流为山西卫视。上游常把两者互标串台。
+CHANNEL_BLOCKED_PATTERNS = {
+    "山西卫视": ("G_SHANXI", "snws"),
+    "陕西卫视": ("sxws",),
 }
 
 
@@ -648,6 +663,10 @@ def main():
             alias_key = re.sub(r"\s*\((?:720|576|1080)p\)\s*$", "", name.strip())
             if alias_key in CHANNEL_ALIASES:
                 name = CHANNEL_ALIASES[alias_key]
+            # 串台线按频道拉黑（山西/陕西互标，见 CHANNEL_BLOCKED_PATTERNS）
+            base_name = re.sub(r"(高清|超清|蓝光|HD|4K|频道)+$", "", alias_key)
+            if any(p in u for p in CHANNEL_BLOCKED_PATTERNS.get(base_name, ())):
+                continue
             group = classify(name, hint)
             if group in DROP_GROUPS:
                 continue
