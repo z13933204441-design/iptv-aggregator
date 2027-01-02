@@ -277,6 +277,17 @@ PINNED_LINES = {
         "http://107.150.60.122/live/lywshd.m3u8",
         "http://192.151.150.154/live/lywshd.m3u8",
     ],
+    # 辽宁卫视（2027-01-02 不能播放修复）：原仅 3 条海外 IP 线，用户本地
+    # 不能播。全上游 26 条候选两轮深测（分片吞吐+ffprobe+抓帧台标）：
+    # cmsrict G_LIAONING-HQ 域名线 1080p h264、抓帧台标「辽宁卫视」无串台
+    # （G_LIAONING/G_LNWS 等变体为空播放列表占位），国内 CDN 置顶；
+    # 107 线吞吐 5.8~13Mbps、38 线 7~9.7Mbps 备选，均为 1080p。
+    # 其余候选移动 OTT/txiptv/home.wwang/zby 等均超时/失效。
+    "辽宁卫视": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_LIAONING-HQ/G_LIAONING-HQ.m3u8",
+        "http://107.150.60.122/live/lnwshd.m3u8",
+        "http://38.75.136.137:98/gslb/dsdqpub/lnwshd.m3u8?auth=testpub",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，

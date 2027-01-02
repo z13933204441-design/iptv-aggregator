@@ -264,9 +264,9 @@ CGTN阿语,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly8wNDcyLm9yZy9obHMvY2d0b
 贵州卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2d6d3NoZC5tM3U4P2F1dGg9dGVzdHB1Yg
 贵州卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzIwNC4xMi4yMjEuMjE4OjgxODEvM20xMDgwcC9nendzLm0zdTg
 贵州卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1nendzaGQ
-辽宁卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzIwNC4xMi4yMjEuMjE4OjgxODEvM20xMDgwcC9sbndzLm0zdTg
-辽宁卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1sbndzaGQ
-辽宁卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUvbG53c2hkLm0zdTg
+辽宁卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19MSUFPTklORy1IUS9HX0xJQU9OSU5HLUhRLm0zdTg
+辽宁卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvbG53c2hkLm0zdTg
+辽宁卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2xud3NoZC5tM3U4P2F1dGg9dGVzdHB1Yg
 重庆卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvY3F3c2hkLm0zdTg
 重庆卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY3F3c2hkLm0zdTg_YXV0aD10ZXN0MjAyNTEwMDk
 陕西卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19TSEFOWEktSFEvR19TSEFOWEktSFEubTN1OA
