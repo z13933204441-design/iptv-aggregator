@@ -186,8 +186,8 @@ CGTN阿语,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly8wNDcyLm9yZy9obHMvY2d0b
 四川卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3Njd3NoZC5tM3U4P2F1dGg9dGVzdHB1Yg
 四川卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvc2N3c2hkLm0zdTg
 四川卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1zY3dzaGQ
-大湾区卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvbmZ3cy5tM3U4
 大湾区卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL25md3MubTN1OD9hdXRoPXRlc3RwdWI
+大湾区卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvbmZ3cy5tM3U4
 大湾区卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUvbmZ3cy5tM3U4
 大湾区卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1uZndz
 天津卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19USUFOSklOLUhRL0dfVElBTkpJTi1IUS5tM3U4
