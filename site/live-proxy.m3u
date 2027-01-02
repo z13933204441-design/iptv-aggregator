@@ -516,9 +516,9 @@ https://iptv-aggregator.pages.dev/p/aHR0cDovLzc0LjkxLjI2LjIxODo4Mi9saXZlL2hud3No
 #EXTINF:-1 group-title="卫视",甘肃卫视
 https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlLmdzdHYuY29tLmNuL2xpdmUvb3hmaHZveS5tM3U4
 #EXTINF:-1 group-title="卫视",甘肃卫视 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC43Ni4yNDguMTM5L2xpdmUvYmZnZC80MjAwMDAwMTE5Lm0zdTg
-#EXTINF:-1 group-title="卫视",甘肃卫视 线路3
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzExOS42Mi4yNC43NTo1MDA4NS90c2ZpbGUvbGl2ZS8wMTMxXzEubTN1OD9rZXk9dHhpcHR2JnBsYXlsaXZlPTAmYXV0aGlkPTA
+#EXTINF:-1 group-title="卫视",甘肃卫视 线路3
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC43Ni4yNDguMTM5L2xpdmUvYmZnZC80MjAwMDAwMTE5Lm0zdTg
 #EXTINF:-1 group-title="卫视",甘肃卫视 线路4
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1nc3dzaGQ
 #EXTINF:-1 group-title="卫视",莲花卫视

@@ -459,6 +459,15 @@ PINNED_LINES = {
         "http://38.75.136.137:98/gslb/dsdqpub/szwshd.m3u8?auth=testpub",
         "http://120.76.248.139/live/bfgd/4200000100.m3u8",
     ],
+    # 甘肃卫视（2027-01-02 用户指定顺序）：原顺序 bfgd 线、119 txiptv 线、
+    # 63 线、甘肃台官方 gstv 线；用户要求 2 号线（119 txiptv 线）排首线，
+    # 其余顺延。PINNED 置顶豁免测速剔除，每日 04:00 自动更新保持此顺序。
+    "甘肃卫视": [
+        "http://119.62.24.75:50085/tsfile/live/0131_1.m3u8?key=txiptv&playlive=0&authid=0",
+        "http://120.76.248.139/live/bfgd/4200000119.m3u8",
+        "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gswshd",
+        "https://live.gstv.com.cn/live/oxfhvoy.m3u8",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
