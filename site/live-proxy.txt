@@ -527,6 +527,8 @@ RT Documentary（英语纪录）,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9
 辽宁体育,https://iptv-aggregator.pages.dev/p/aHR0cDovL2Rhc3NieS5xcWZmLnRvcDo5OS9saXZlL-i-veWugeS9k-iCsi9pbmRleC5tM3U4
 风云足球,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE3My4yMDguMjEyLjEzMDo4MTgxLzcyMHAvZnl6cS5tM3U4
 影视,#genre#
+AMC电影台,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMi4xMTcuNzEuMTAzOjg1NTkvaHR0cC82MS4yMjIuNTMuMjUwOjgwOTIvdXBsb2FkLzExNS9BTUNfVFMtMTExMV8xLm0zdTg
+AMC电影台,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYxLjIyMi41My4yNTA6ODA5Mi91cGxvYWQvMTE1L0FNQ19UUy0xMTExXzEubTN1OA
 AMC电影台,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYxLjIyMS4yMTUuMjU6ODgwMC9obHMvNDMvaW5kZXgubTN1OA
 CHC Action (1080p),https://iptv-aggregator.pages.dev/p/aHR0cDovLzI3LjQxLjI1MS4xNzoxMDgwL2hscy81MjMvaW5kZXgubTN1OA
 CHC Home Theater (1080p),https://iptv-aggregator.pages.dev/p/aHR0cDovLzI3LjQxLjI1MS4xNzoxMDgwL2hscy81MjUvaW5kZXgubTN1OA

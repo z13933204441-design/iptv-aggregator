@@ -1044,6 +1044,10 @@ https://iptv-aggregator.pages.dev/p/aHR0cDovL2Rhc3NieS5xcWZmLnRvcDo5OS9saXZlL-i-
 #EXTINF:-1 group-title="体育",风云足球
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzE3My4yMDguMjEyLjEzMDo4MTgxLzcyMHAvZnl6cS5tM3U4
 #EXTINF:-1 group-title="影视",AMC电影台
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMi4xMTcuNzEuMTAzOjg1NTkvaHR0cC82MS4yMjIuNTMuMjUwOjgwOTIvdXBsb2FkLzExNS9BTUNfVFMtMTExMV8xLm0zdTg
+#EXTINF:-1 group-title="影视",AMC电影台 线路2
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzYxLjIyMi41My4yNTA6ODA5Mi91cGxvYWQvMTE1L0FNQ19UUy0xMTExXzEubTN1OA
+#EXTINF:-1 group-title="影视",AMC电影台 线路3
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzYxLjIyMS4yMTUuMjU6ODgwMC9obHMvNDMvaW5kZXgubTN1OA
 #EXTINF:-1 group-title="影视",CHC Action (1080p)
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzI3LjQxLjI1MS4xNzoxMDgwL2hscy81MjMvaW5kZXgubTN1OA

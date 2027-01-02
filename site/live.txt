@@ -527,6 +527,8 @@ RT Documentary（英语纪录）,https://rt-rtd.rttv.com/dvr/rtdoc/playlist_4500
 辽宁体育,http://dassby.qqff.top:99/live/辽宁体育/index.m3u8
 风云足球,http://173.208.212.130:8181/720p/fyzq.m3u8
 影视,#genre#
+AMC电影台,http://122.117.71.103:8559/http/61.222.53.250:8092/upload/115/AMC_TS-1111_1.m3u8
+AMC电影台,http://61.222.53.250:8092/upload/115/AMC_TS-1111_1.m3u8
 AMC电影台,http://61.221.215.25:8800/hls/43/index.m3u8
 CHC Action (1080p),http://27.41.251.17:1080/hls/523/index.m3u8
 CHC Home Theater (1080p),http://27.41.251.17:1080/hls/525/index.m3u8
