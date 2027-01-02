@@ -397,6 +397,11 @@ EXTRA_LINES = {
                  "http://push.cdn1.hls123.de:8080/streams/8nsrl4s4evv/index.m3u8",
                  "https://cdn4.skygo.mn/live/disk1/Lotus/HLSv3-FTA/Lotus.m3u8",
                  "https://cdn1.skygo.mn/live/disk1/Lotus/HLSv3-FTA/Lotus.m3u8"],
+    # 农林卫视备选：chinacert 域名线与 home.wwang 线海外测速超时、
+    # 安徽农大教育网线海外 503，国内宽带可能可播，末位备选
+    "农林卫视": ["https://live.chinacert.cftest5.cn/cnmg/live/956904896",
+                 "http://itv.ahau.edu.cn:81/nlws/sd/live.m3u8",
+                 "http://home.wwang.pw:35455/itv/1000000005000266003.m3u8?cdn=ystenlive"],
 }
 # 已证实会串台的入口（2027-01-02 复测曾重定向到 yss 延边卫视流），不再收录
 BLOCKED_URLS = {
@@ -441,6 +446,10 @@ BLOCKED_URLS = {
     "https://live.264788.xyz/channel/neimengguweishi?streamid=81a015dbecf3031d7d847b7a9b059f67&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
     "https://live.264788.xyz/channel/neimengguweishi?streamid=3e7340acf8869ac1c7dad1bb836dcd35&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
     "http://120.76.248.139/live/bfgd/4200000110.m3u8",
+    # 农林卫视 bfgd 线分片断连假活、咪咕中转线返回违规文本假线
+    # （2027-01-02 深测，ffprobe 三轮失败）
+    "http://120.76.248.139/live/bfgd/4200000122.m3u8",
+    "http://43.143.123.112:8168/migu/migu.php?uid=13600944913&ukey=123456&pid=956904896",
 }
 # 按频道拉黑的串台线模式（URL 含任一子串即对该频道剔除，但对正确频道保留）：
 # 山西/陕西拼音与缩写易混，2027-01-02 抓帧看台标核实：cmsrict G_SHANXI-HQ
@@ -462,6 +471,82 @@ CHANNEL_BLOCKED_PATTERNS = {
 # 故单独走代理；data.json 仍保留原始地址供测速/排查，live-proxy
 # 全量代理版不变。每日 04:00 自动更新保持。
 PROXY_CHANNELS = {"莲花卫视"}
+
+# 陕西广电官网公开直播目录（live.snrtv.com 页面加载的 stream.js）：
+# 频道地址以 AES-128-CBC 混淆下发（key/iv 取 sTV/sRadio 前 16 字符，
+# 官网播放器同法解码，无登录/付费/DRM），且地址带随机后缀、会整批
+# 换名。农林卫视无其他可用公开线，故每日聚合时现解目录刷新官方
+# 首线（见 PINNED_LINES 农林卫视说明）；解码失败保留静态兜底地址。
+# 纯 Python AES 解密保持零依赖（GitHub Actions 无需额外安装）。
+def _aes128_cbc_decrypt(key, iv, data):
+    def gf_mul(a, b):
+        r = 0
+        while b:
+            if b & 1:
+                r ^= a
+            a = ((a << 1) ^ 0x11B) & 0xFF if a & 0x80 else a << 1
+            b >>= 1
+        return r
+    sbox = []
+    for i in range(256):
+        inv = 0 if i == 0 else next(j for j in range(1, 256) if gf_mul(i, j) == 1)
+        s = inv
+        for rot in (1, 2, 3, 4):
+            s ^= ((inv << rot) | (inv >> (8 - rot))) & 0xFF
+        sbox.append((s ^ 0x63) & 0xFF)
+    inv_sbox = [0] * 256
+    for i, v in enumerate(sbox):
+        inv_sbox[v] = i
+    # 密钥扩展（AES-128，11 组轮密钥）
+    w = [list(key[i:i + 4]) for i in range(0, 16, 4)]
+    rcon = 1
+    for i in range(4, 44):
+        t = list(w[i - 1])
+        if i % 4 == 0:
+            t = [sbox[t[1]] ^ rcon, sbox[t[2]], sbox[t[3]], sbox[t[0]]]
+            rcon = gf_mul(rcon, 2)
+        w.append([w[i - 4][j] ^ t[j] for j in range(4)])
+    round_keys = [[b for col in w[r * 4:(r + 1) * 4] for b in col] for r in range(11)]
+    def decrypt_block(block):
+        s = [block[i] ^ round_keys[10][i] for i in range(16)]
+        for rnd in range(9, 0, -1):
+            # InvShiftRows + InvSubBytes（状态按列优先：s[col*4+row]）
+            s = [inv_sbox[s[((c - r) % 4) * 4 + r]] for c in range(4) for r in range(4)]
+            s = [s[i] ^ round_keys[rnd][i] for i in range(16)]
+            # InvMixColumns
+            out = [0] * 16
+            for c in range(4):
+                a = s[c * 4:(c + 1) * 4]
+                out[c * 4 + 0] = gf_mul(a[0], 14) ^ gf_mul(a[1], 11) ^ gf_mul(a[2], 13) ^ gf_mul(a[3], 9)
+                out[c * 4 + 1] = gf_mul(a[0], 9) ^ gf_mul(a[1], 14) ^ gf_mul(a[2], 11) ^ gf_mul(a[3], 13)
+                out[c * 4 + 2] = gf_mul(a[0], 13) ^ gf_mul(a[1], 9) ^ gf_mul(a[2], 14) ^ gf_mul(a[3], 11)
+                out[c * 4 + 3] = gf_mul(a[0], 11) ^ gf_mul(a[1], 13) ^ gf_mul(a[2], 9) ^ gf_mul(a[3], 14)
+            s = out
+        s = [inv_sbox[s[((c - r) % 4) * 4 + r]] for c in range(4) for r in range(4)]
+        return bytes(s[i] ^ round_keys[0][i] for i in range(16))
+    out, prev = b"", iv
+    for i in range(0, len(data) - 15, 16):
+        block = data[i:i + 16]
+        dec = decrypt_block(block)
+        out += bytes(dec[j] ^ prev[j] for j in range(16))
+        prev = block
+    return out
+
+def refresh_snrtv_pinned():
+    """现解陕西广电官网直播目录，刷新农林卫视官方首线（失败保留静态兜底）。"""
+    try:
+        text = fetch("http://toutiao.cnwest.com/static/v1/group/stream.js", timeout=15)
+        s_tv = re.search(r'sTV="([^"]+)"', text).group(1)
+        s_radio = re.search(r'sRadio="([^"]+)"', text).group(1)
+        plain = _aes128_cbc_decrypt(s_tv[:16].encode(), s_radio[:16].encode(),
+                                     base64.b64decode(s_tv[16:]))
+        directory = json.loads(plain.rstrip(b"\x00").decode("utf-8"))
+        url = directory["sxbc"]["nl"]["m3u8"]
+        if url.startswith("http") and "snrtv.com" in url:
+            PINNED_LINES["农林卫视"] = [url]
+            print(f"[官网目录] 农林卫视官方线已刷新：{url}")
+    except Exception as e:
+        print(f"[官网目录] 农林卫视官方线刷新失败，保留静态兜底：{e}")
 
 
 CHECK = os.environ.get("CHECK", "1") != "0"
@@ -846,6 +931,7 @@ def main():
     else:
         channels = OrderedDict((k, v) for k, v in channels.items() if v["group"] not in DROP_GROUPS)
     # 专属优选线置顶（豁免测速剔除，见 PINNED_LINES 说明）
+    refresh_snrtv_pinned()  # 农林卫视官方地址整批换名，每日现解官网目录
     for pin_name, pin_urls in PINNED_LINES.items():
         key = norm(pin_name) or pin_name
         if key not in channels:
