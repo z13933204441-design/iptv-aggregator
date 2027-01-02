@@ -198,9 +198,10 @@ CGTN阿语,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly8wNDcyLm9yZy9obHMvY2d0b
 宁夏卫视,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9obHMubmluZ3hpYWh1YW5naGV5dW4uY29tL2xpdmUvbnh3czFNLm0zdTg
 宁夏卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzExMi4xMjMuMjQzLjM3OjUwMDg1L3RzZmlsZS9saXZlLzAxMjVfMS5tM3U4P2tleT10eGlwdHYmcGxheWxpdmU9MCZhdXRoaWQ9MA
 宁夏卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvbnh3cy5tM3U4
-安徽卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvYWh3c2hkLm0zdTg
+安徽卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19BTkhVSS1IUS9HX0FOSFVJLUhRLm0zdTg
 安徽卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUvYWh3c2hkLm0zdTg
 安徽卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE3My4yMDguMjEyLjEzMDo4MTgxLzcyMHAvYWh3cy5tM3U4
+安徽卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2Fod3NoZC5tM3U4P2F1dGg9dGVzdHB1Yg
 山东卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvc2R3c2hkLm0zdTg
 山东卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19TSEFORE9ORy1IUS9HX1NIQU5ET05HLUhRLm0zdTg
 山东卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzIyMi45MC4yMS4zMDo5OTAxL2hscy8yNi9pbmRleC5tM3U4

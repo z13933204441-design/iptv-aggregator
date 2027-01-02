@@ -396,11 +396,13 @@ http://107.150.60.122/live/nxws.m3u8
 #EXTINF:-1 group-title="卫视",宁夏卫视 线路4
 https://hls.ningxiahuangheyun.com/live/nxws1M.m3u8
 #EXTINF:-1 group-title="卫视",安徽卫视
-http://107.150.60.122/live/ahwshd.m3u8
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_ANHUI-HQ/G_ANHUI-HQ.m3u8
 #EXTINF:-1 group-title="卫视",安徽卫视 线路2
 http://198.204.228.26/live/ahwshd.m3u8
 #EXTINF:-1 group-title="卫视",安徽卫视 线路3
 http://173.208.212.130:8181/720p/ahws.m3u8
+#EXTINF:-1 group-title="卫视",安徽卫视 线路4
+http://38.75.136.137:98/gslb/dsdqpub/ahwshd.m3u8?auth=testpub
 #EXTINF:-1 group-title="卫视",山东卫视
 http://107.150.60.122/live/sdwshd.m3u8
 #EXTINF:-1 group-title="卫视",山东卫视 线路2

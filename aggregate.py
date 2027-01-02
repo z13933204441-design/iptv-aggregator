@@ -437,6 +437,21 @@ PINNED_LINES = {
         "http://38.75.136.137:98/gslb/dsdqpub/btvkk.m3u8?auth=testpub",
         "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=btvkk",
     ],
+    # 安徽卫视（2027-01-02 没有声音修复）：原首线 107 线 ffprobe 音频为
+    # mp2（MPEG audio layer 2，192kb/s，音量实测正常），电视端
+    # ExoPlayer/MediaCodec 多不支持 mp2 解码，表现为有画面没声音；
+    # 63 线同为 mp2。cmsrict 猜测名逐个验证：G_ANHUI-HQ 为真实流
+    # （G_ANHUI/G_AHWS(-HQ) 均为空占位），国内 CDN 域名线 h264
+    # 1920x1080+aac 48kHz、分片吞吐 8.8~10.8Mbps、抓帧台标
+    # 「安徽卫视」无串台、音量实测正常，置顶；198/173/38 三线
+    # 均为 h264 1080p+aac 备选。mp2 的 107/63 线按频道拉黑
+    # （见 CHANNEL_BLOCKED_PATTERNS），防每日聚合排回前面。
+    "安徽卫视": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_ANHUI-HQ/G_ANHUI-HQ.m3u8",
+        "http://198.204.228.26/live/ahwshd.m3u8",
+        "http://173.208.212.130:8181/720p/ahws.m3u8",
+        "http://38.75.136.137:98/gslb/dsdqpub/ahwshd.m3u8?auth=testpub",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
@@ -541,6 +556,9 @@ CHANNEL_BLOCKED_PATTERNS = {
     # 阻止每日聚合把它当存活候选排到麒麟线前面（末位备选走 EXTRA_LINES，
     # 不经候选采集，不受此拉黑影响）
     "莲花卫视": ("skygo.mn",),
+    # 安徽卫视 mp2 音频线（电视端解不了没声音，2027-01-02 ffprobe
+    # 实测）：107 与 63 入口音频为 mp2，AAC 线见 PINNED_LINES 安徽卫视
+    "安徽卫视": ("107.150.60.122/live/ahwshd", "id=ahwshd"),
 }
 # 频道级单独代理（2027-01-02 用户要求）：直连版 live.txt/live.m3u 中
 # 这些频道的播放地址单独改写为 /p/<base64url> 代理地址（分片缓存、
