@@ -433,11 +433,11 @@ PINNED_LINES = {
     # cmsrict G_JINYING（无 -HQ 后缀为真实流，-HQ 等变体为空占位）
     # 国内 CDN 域名线 h264 720x576、两轮分片吞吐 8.7~9.0Mbps、
     # 抓帧台标「金鹰卡通」无串台、代理版实测 200，置顶。
+    # 2027-01-02 用户要求原 2 号线（https 直连）排首线，http 单独
+    # 代理线（见 PROXY_LINES）顺延第二，移动 OTT 备选末位不变。
     "金鹰卡通": [
-        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JINYING/G_JINYING.m3u8",
-        # https 版直连备选（2027-01-02 用户本地 http 不能播，首线单独
-        # 代理见 PROXY_LINES；https 直连服务器端实测 200 作第二线）
         "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JINYING/G_JINYING.m3u8",
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JINYING/G_JINYING.m3u8",
     ],
     # 北京卡酷少儿（2027-01-02 不能播放修复）：原仅 3 线，首线海外 IP
     # 107 线用户本地不能播，后两条 IPv6 未验证线。全上游候选深测：
@@ -580,11 +580,14 @@ PINNED_LINES = {
     # 1920x1080+mp2、播放列表实时，但分片极慢（代理实测约
     # 0.28Mbps），单独走代理作第三线（见 PROXY_LINES）；txiptv
     # 原线降末位。wwang 线海外超时作备选见 EXTRA_LINES。
+    # 2027-01-02 用户要求原 4 号线（txiptv 线）排首线并单独使用
+    # 代理访问（见 PROXY_LINES；IP 线经 Cloudflare 代理实测 403，
+    # 按用户要求设置，其余线顺延、wwang 备选末位不变）。
     "嘉佳卡通": [
+        "http://120.198.86.186:9901/tsfile/live/1053_1.m3u8?key=txiptv&playlive=1&authid=0",
         "http://112.25.48.68/live/program/live/jjkt/1300000/mnf.m3u8",
         "http://223.110.245.139/PLTV/4/224/3221227009/index.m3u8",
         "http://gmxw.7766.org:808/hls/8/index.m3u8",
-        "http://120.198.86.186:9901/tsfile/live/1053_1.m3u8?key=txiptv&playlive=1&authid=0",
     ],
     # 哈哈炫动（2027-01-02 不能播放修复）：原仅 1 条移动 IPv6 线
     # （2409:8087 字面地址，用户本地无 IPv6 路由播不了）。全部上游
@@ -836,6 +839,9 @@ PROXY_LINES = {
     # Cloudflare 代理会被拦）。
     "嘉佳卡通": {
         "http://gmxw.7766.org:808/hls/8/index.m3u8",
+        # 用户要求首线 txiptv 线单独代理（IP 字面地址经 Cloudflare
+        # 代理实测 403/error 1003，按要求设置，播放器失败自动切线）
+        "http://120.198.86.186:9901/tsfile/live/1053_1.m3u8?key=txiptv&playlive=1&authid=0",
     },
     # 华语影院斗鱼 3928 房间解析线为 FLV 流，须经代理现解析并转
     # HLS 才能在电视端播放（同功夫电影虎牙套路）；其余 bestzb/

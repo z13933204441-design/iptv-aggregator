@@ -1242,13 +1242,13 @@ http://home.wwang.pw:35455/itv/5000000011000031123.m3u8?cdn=bestzb
 #EXTINF:-1 group-title="少儿动漫",哈哈炫动 线路4
 http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226931/1.m3u8
 #EXTINF:-1 group-title="少儿动漫",嘉佳卡通
-http://112.25.48.68/live/program/live/jjkt/1300000/mnf.m3u8
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC4xOTguODYuMTg2Ojk5MDEvdHNmaWxlL2xpdmUvMTA1M18xLm0zdTg_a2V5PXR4aXB0diZwbGF5bGl2ZT0xJmF1dGhpZD0w
 #EXTINF:-1 group-title="少儿动漫",嘉佳卡通 线路2
-http://223.110.245.139/PLTV/4/224/3221227009/index.m3u8
+http://112.25.48.68/live/program/live/jjkt/1300000/mnf.m3u8
 #EXTINF:-1 group-title="少儿动漫",嘉佳卡通 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovL2dteHcuNzc2Ni5vcmc6ODA4L2hscy84L2luZGV4Lm0zdTg
+http://223.110.245.139/PLTV/4/224/3221227009/index.m3u8
 #EXTINF:-1 group-title="少儿动漫",嘉佳卡通 线路4
-http://120.198.86.186:9901/tsfile/live/1053_1.m3u8?key=txiptv&playlive=1&authid=0
+https://iptv-aggregator.pages.dev/p/aHR0cDovL2dteHcuNzc2Ni5vcmc6ODA4L2hscy84L2luZGV4Lm0zdTg
 #EXTINF:-1 group-title="少儿动漫",嘉佳卡通 线路5
 http://home.wwang.pw:35455/itv/1000000002000025964.m3u8?cdn=ystenlive
 #EXTINF:-1 group-title="少儿动漫",宝宝动画
@@ -1276,9 +1276,9 @@ http://[2409:8087:5e08:24::11]:6610/000000001000/2000000004000000059/index.m3u8
 #EXTINF:-1 group-title="少儿动漫",福州少儿
 http://live.zohi.tv/video/s10001-fztv-4/index.m3u8
 #EXTINF:-1 group-title="少儿动漫",金鹰卡通
-https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19KSU5ZSU5HL0dfSklOWUlORy5tM3U4
-#EXTINF:-1 group-title="少儿动漫",金鹰卡通 线路2
 https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JINYING/G_JINYING.m3u8
+#EXTINF:-1 group-title="少儿动漫",金鹰卡通 线路2
+https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19KSU5ZSU5HL0dfSklOWUlORy5tM3U4
 #EXTINF:-1 group-title="少儿动漫",金鹰卡通 线路3
 http://223.110.245.145/ott.js.chinamobile.com/PLTV/3/224/3221226303/index.m3u8
 #EXTINF:-1 group-title="少儿动漫",青春动漫
