@@ -103,7 +103,7 @@ def classify(name, hint):
         return "国际"
     return "其他"
 
-GROUP_ORDER = ["央视","卫视","港澳台","地方/专题","体育","影视","少儿动漫","新闻财经","综艺生活","其他"]
+GROUP_ORDER = ["央视","卫视","港澳台","地方/专题","体育","影视","少儿动漫","新闻财经","综艺生活","国际","其他"]
 
 
 CHECK = os.environ.get("CHECK", "1") != "0"
@@ -178,6 +178,9 @@ def check_channels(channels):
         scored = []
         for u in ch["urls"]:
             keep, ms, note = results[u]
+            if keep and ch.get("group") == "国际" and ms is None:
+                keep = False  # 国际频道只要能看的：IPv6 未验证线路不保留
+                note = "intl-unverified"
             if keep:
                 scored.append((ms if ms is not None else float("inf"), u))
                 if ms is None:
@@ -239,8 +242,7 @@ def main():
             if name.startswith("http") or "://" in name:
                 continue
             group = classify(name, hint)
-            if group == "国际":
-                continue  # 用户要求取消国际频道分组：聚合时直接剔除
+            # 国际分组恢复：只保留测速实测通过的频道（见 check_channels 严格过滤）
             seen_url.add(u)
             key = norm(name) or name
             if key not in channels:
@@ -256,6 +258,9 @@ def main():
     check_info = check_channels(channels) if CHECK else {"enabled": False, "note": "本次未测速过滤（CHECK=0）。"}
     if CHECK:
         channels = OrderedDict((k, v) for k, v in channels.items() if v["urls"])
+    else:
+        # 未测速时国际频道无法确认能看，整组剔除
+        channels = OrderedDict((k, v) for k, v in channels.items() if v["group"] != "国际")
     check_info["before_channels"] = pre_channels
     check_info["before_lines"] = pre_lines
 
