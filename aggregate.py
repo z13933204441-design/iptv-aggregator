@@ -630,6 +630,19 @@ PINNED_LINES = {
         "https://live.metshop.top/huya/11352941",
         "https://live.ottiptv.cc/huya/11352941",
     ],
+    # 林正英电影（2027-01-02 不能播放修复）：全部上游仅虎牙 11342421
+    # 房间解析线（myIPTV/zbds/junhong044 同一条 metshop 线；myIPTV
+    # IPv6 的直连 m3u8 IP 线海外超时），302 到 al.flv.huya.com 的
+    # FLV 流，电视端 ExoPlayer 不支持 FLV 故不能播放（同功夫电影）。
+    # 同一签名换 al.hls.huya.com + .m3u8 即 HLS（实测 720p
+    # h264+aac、抓帧为林正英电影、分片 200），签名短时过期不能
+    # 写死：整频道单独走代理（见 PROXY_CHANNELS），代理现解析
+    # FLV 重定向并转 HLS（见 functions/p/[[path]].js huyaFlvToHls）。
+    # 两条解析线置顶互为备选，PINNED 豁免测速剔除，每日保持。
+    "林正英电影": [
+        "https://live.metshop.top/huya/11342421",
+        "https://live.ottiptv.cc/huya/11342421",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
@@ -779,11 +792,11 @@ CHANNEL_BLOCKED_PATTERNS = {
 # 这些频道的播放地址单独改写为 /p/<base64url> 代理地址（分片缓存、
 # 防盗链处理，见 functions/p/[[path]].js），其他频道保持直连。
 # 莲花卫视首线麒麟线直连卡顿、代理版分片实测 11~13Mbps 且可缓存，
-# 故单独走代理。功夫电影为虎牙 FLV 解析线，须经代理现转 HLS
-# 才能在电视端播放（见 PINNED_LINES 功夫电影），整频道单独代理。
+# 故单独走代理。功夫电影/林正英电影为虎牙 FLV 解析线，须经代理
+# 现转 HLS 才能在电视端播放（见 PINNED_LINES），整频道单独代理。
 # data.json 仍保留原始地址供测速/排查，live-proxy
 # 全量代理版不变。每日 04:00 自动更新保持。
-PROXY_CHANNELS = {"莲花卫视", "功夫电影"}
+PROXY_CHANNELS = {"莲花卫视", "功夫电影", "林正英电影"}
 
 # 单线单独代理：直连版中仅指定频道的指定线路改写为代理地址，
 # 其余线路保持直连（IP 线经 Cloudflare 代理会被拦，不能整频道代理）。

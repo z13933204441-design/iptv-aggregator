@@ -1136,7 +1136,9 @@ http://[2409:8087:5e00:24::2d]:6610/000000001000/1/5000000011000288013/index.m3u
 #EXTINF:-1 group-title="影视",极限电影台
 http://bak.dou.ddns-ip.net/api.php?n=HKTV&id=GJSQxh&tk=aUcnTVRl3MU0
 #EXTINF:-1 group-title="影视",林正英电影
-https://live.metshop.top/huya/11342421
+https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlLm1ldHNob3AudG9wL2h1eWEvMTEzNDI0MjE
+#EXTINF:-1 group-title="影视",林正英电影 线路2
+https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlLm90dGlwdHYuY2MvaHV5YS8xMTM0MjQyMQ
 #EXTINF:-1 group-title="影视",欢笑剧场
 http://38.75.136.137:98/gslb/dsdqpub/hxjchd.m3u8?auth=testpub
 #EXTINF:-1 group-title="影视",欧美影院
