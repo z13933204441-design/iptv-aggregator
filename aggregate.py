@@ -834,6 +834,25 @@ PINNED_LINES = {
         "http://27.41.251.17:1080/hls/525/index.m3u8",
         "http://38.75.136.137:98/gslb/dsdqpub/chcjt.m3u8?auth=testpub",
     ],
+    # 凤凰中文（2027-01-03 不能播放修复）：每日更新后仅剩 txiptv
+    # 120.238 线（ffprobe 为 mpeg2video 720x576+mp2，电视端
+    # ExoPlayer/MediaCodec 多解不了）+移动 PLTV 备选，用户本地
+    # 不能播。全上游候选深测：phenix.php 404、jdshipin/kkitv/
+    # kylintv/xiangz/wouu/125.210/txiptv 221.7 均超时或断连，
+    # cmsrict 各猜测名均为空占位，107/38 gslb fhzw 入口未配置，
+    # ifeng 官方仅 _audio 纯音频线（master 的 tv1/tv2 变体 404）。
+    # myIPTV 收录的凤凰官方 fengshows FLV 线（0701pcc72.flv，
+    # pcc=中文/pin=资讯/phk=香港）同路径换 .m3u8 即 HLS：
+    # 实测 h264 1280x720+aac、播放列表实时、分片吞吐约
+    # 2.7~3Mbps（码率约 0.93Mbps），置顶先试；域名版
+    # qctv.fengshows.cn 直连 403，故用 IP 主机版。IP 线经代理
+    # 被拦，故不单独代理。原 txiptv 线降第二保画面，移动 PLTV
+    # 线末位备选（见 EXTRA_LINES）。PINNED 豁免测速剔除，
+    # 每日 04:00 自动更新保持。
+    "凤凰中文": [
+        "http://43.152.224.209/qctv.fengshows.cn/live/0701pcc72.m3u8",
+        "http://120.238.84.45:9901/tsfile/live/1007_1.m3u8?key=txiptv&playlive=1&authid=0",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，

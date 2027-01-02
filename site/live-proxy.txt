@@ -259,6 +259,7 @@ TVB星河,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9jZG4zLmluZGV2cy5pbi9zdH
 中视菁采,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE2Ny44OC42Mi40Mzo2NDAwOS8wLnRz
 八大戏剧台,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYxLjIyMS4yMTUuMjU6ODgwMC9obHMvMzkvaW5kZXgubTN1OA
 公视高清,https://iptv-aggregator.pages.dev/p/aHR0cDovLzIxMS43Mi4xNzQuOTU6ODExNi8wLnRz
+凤凰中文,https://iptv-aggregator.pages.dev/p/aHR0cDovLzQzLjE1Mi4yMjQuMjA5L3FjdHYuZmVuZ3Nob3dzLmNuL2xpdmUvMDcwMXBjYzcyLm0zdTg
 凤凰中文,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC4yMzguODQuNDU6OTkwMS90c2ZpbGUvbGl2ZS8xMDA3XzEubTN1OD9rZXk9dHhpcHR2JnBsYXlsaXZlPTEmYXV0aGlkPTA
 凤凰中文,https://iptv-aggregator.pages.dev/p/aHR0cDovLzIyMy4xMTAuMjQ1LjEzOS9vdHQuanMuY2hpbmFtb2JpbGUuY29tL1BMVFYvMy8yMjQvMzIyMTIyNjkyMi9pbmRleC5tM3U4
 凤凰资讯,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE4My4yMzYuMTYxLjExNTo4OTYwL2xpdmUxMTcxLm0zdTg
