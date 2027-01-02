@@ -110,6 +110,8 @@ CHANNEL_ALIASES = {
     # 写法并存、lyws 缩写线即海南卫视，合并候选避免拆条目。注意 hnws
     # 缩写是湖南/河南卫视，与海南无关，勿混。
     "旅游卫视": "海南卫视",
+    # 莲花卫视（澳门莲花）上游写法并存：澳门莲花/Lotus TV 合并候选
+    "澳门莲花": "莲花卫视", "澳门莲花卫视": "莲花卫视", "Lotus TV": "莲花卫视",
 }
 # 候选池扩容频道：上游候选多但失效/假线比例高，默认 cap 6 会把可用线挤在池外
 WIDE_CAP_NAMES = {"凤凰中文", "凤凰资讯", "凤凰香港", "凤凰电影"}
@@ -288,6 +290,21 @@ PINNED_LINES = {
         "http://107.150.60.122/live/lnwshd.m3u8",
         "http://38.75.136.137:98/gslb/dsdqpub/lnwshd.m3u8?auth=testpub",
     ],
+    # 莲花卫视/澳门莲花（2027-01-02 不能播放修复）：原仅 1 线 jdshipin
+    # amlh.php，实测返回 invalid domain JSON 假线（已拉黑）。全上游候选
+    # 深测：官方 live-hls.macaulotustv.com 域名线 CDN 返回 invalid domain
+    # 403（域名未授权，末位备选见 EXTRA_LINES）；cmsrict 各猜测名均为空
+    # 播放列表占位；107 lhwshd 未配置频道（偶发重定向为其他流，串台风险
+    # 不用）；hls123 线断连。skygo Lotus 线播放列表实时更新（720p 两档）
+    # 但分片在海外/代理节点 403 地区限制，国内宽带可能可播，置顶先试；
+    # 麒麟 kylintv 线抓帧台标 LOTUS MACAU 无串台、h264 1280x760 分片
+    # 吞吐约 12Mbps，但播放列表冻结在 2026-12-31（延迟循环、播约两分钟
+    # 可能停滞），作备选。均为域名线，代理版可走。
+    "莲花卫视": [
+        "https://cdn4.skygo.mn/live/disk1/Lotus/HLSv3-FTA/Lotus.m3u8",
+        "https://h5cdn3.kylintv.tv/live/lotustv_iphone.m3u8",
+        "https://cdn1.skygo.mn/live/disk1/Lotus/HLSv3-FTA/Lotus.m3u8",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
@@ -304,6 +321,10 @@ EXTRA_LINES = {
     "宁夏卫视": ["https://hls.ningxiahuangheyun.com/live/nxws1M.m3u8"],
     # 厦门移动 OTT 线：海外测速超时，国内宽带可能可播，末位备选
     "厦门卫视": ["http://223.110.245.159/ott.js.chinamobile.com/PLTV/3/224/3221226996/index.m3u8"],
+    # 莲花卫视官方域名线（CDN 现返回 invalid domain 403）与 hls123 线
+    # （断连）：末位备选，官方恢复授权后自动可播
+    "莲花卫视": ["http://live-hls.macaulotustv.com/lotustv/macaulotustv.m3u8",
+                 "http://push.cdn1.hls123.de:8080/streams/8nsrl4s4evv/index.m3u8"],
 }
 # 已证实会串台的入口（2027-01-02 复测曾重定向到 yss 延边卫视流），不再收录
 BLOCKED_URLS = {
@@ -341,6 +362,8 @@ BLOCKED_URLS = {
     "http://120.76.248.139/live/bfgd/4200000102.m3u8",
     # 海南卫视 bfgd 线：播放列表活、分片主机断连假活（2027-01-02 深测）
     "http://120.76.248.139/live/bfgd/4200000473.m3u8",
+    # 莲花卫视 jdshipin 线：返回 invalid domain JSON 假线（2027-01-02 实测）
+    "http://php.jdshipin.com:8880/amlh.php",
 }
 # 按频道拉黑的串台线模式（URL 含任一子串即对该频道剔除，但对正确频道保留）：
 # 山西/陕西拼音与缩写易混，2027-01-02 抓帧看台标核实：cmsrict G_SHANXI-HQ
