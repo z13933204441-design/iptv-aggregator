@@ -362,7 +362,13 @@ http://192.151.150.154/live/lywshd.m3u8
 #EXTINF:-1 group-title="卫视",海南卫视 线路4
 http://45.192.97.170:8880/play/265889.m3u8
 #EXTINF:-1 group-title="卫视",海峡卫视
+https://cdn16.123.rr.kg/163189/hxws
+#EXTINF:-1 group-title="卫视",海峡卫视
 http://r.jdshipin.com/WtYt3
+#EXTINF:-1 group-title="卫视",海峡卫视
+https://live.chinacert.cftest5.cn/cnmg/live/849119120
+#EXTINF:-1 group-title="卫视",海峡卫视
+https://7612-5516-affc-d88b.kylintv.tv/live/fjstv_iphone.m3u8
 #EXTINF:-1 group-title="卫视",深圳卫视
 http://38.75.136.137:98/gslb/dsdqpub/szwshd.m3u8?auth=testpub
 #EXTINF:-1 group-title="卫视",深圳卫视 线路2
@@ -395,8 +401,6 @@ http://120.76.248.139/live/bfgd/4200000119.m3u8
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gswshd
 #EXTINF:-1 group-title="卫视",甘肃卫视 线路4
 https://live.gstv.com.cn/live/oxfhvoy.m3u8
-#EXTINF:-1 group-title="卫视",福建海峡卫视
-https://cdn16.123.rr.kg/163189/hxws
 #EXTINF:-1 group-title="卫视",莲花卫视
 https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9oNWNkbjMua3lsaW50di50di9saXZlL2xvdHVzdHZfaXBob25lLm0zdTg
 #EXTINF:-1 group-title="卫视",莲花卫视 线路2

@@ -221,6 +221,10 @@ CHANNEL_ALIASES = {
     # 避免拆条目（2027-01-02 不能播放修复）
     "CHC Home Theater": "CHC家庭影院", "家庭影院": "CHC家庭影院",
     "CHC家庭影院HD": "CHC家庭影院",
+    # 海峡卫视上游写法并存（福建海峡卫视，Guovin 收录 rr.kg/kylintv
+    # 等线），此前拆成两个条目、海峡卫视只剩 jdshipin 一条版权占位
+    # 线，合并候选避免拆条目（2027-01-03 不能播放修复）
+    "福建海峡卫视": "海峡卫视",
 }
 # 候选池扩容频道：上游候选多但失效/假线比例高，默认 cap 6 会把可用线挤在池外
 WIDE_CAP_NAMES = {"凤凰中文", "凤凰资讯", "凤凰香港", "凤凰电影", "金鹰卡通"}
@@ -645,6 +649,25 @@ PINNED_LINES = {
         "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_XINJIANG/G_XINJIANG.m3u8",
         "http://119.62.24.75:50085/tsfile/live/1001_1.m3u8?key=txiptv&playlive=0&authid=0",
     ],
+    # 海峡卫视（2027-01-03 不能播放修复）：每日更新后仅剩 jdshipin
+    # 一条，302 到福建台官方 live1-fuyun.fjtv.net/haixiapd 带签名
+    # 列表，但分片为 /forbid/ 占位，抓帧为「因版权问题暂时无法
+    # 观看」垫片（官方版权时段/地区限制），用户本地不能播；官方
+    # 直连无签名 302 到 127.0.0.1 防盗链，代理同样救不了。福建
+    # 海峡卫视条目（已别名合并）的 rr.kg 线抓帧台标「海峡卫视」
+    # 真节目 h264 1920x1080（音频 mp2，电视端可能没声音），播放
+    # 列表 PDT 实时，置顶先试；海外节点分片吞吐仅约 0.22Mbps、
+    # 代理同样慢，国内宽带需实测，故不单独代理。jdshipin 官方线
+    # 第二（版权时段外可能恢复真节目）。其余候选：8.138 为
+    # aad.mp4 广告假线已拉黑（见 CHANNEL_BLOCKED_PATTERNS），
+    # cmsrict G_HAIXIA/G_HXWS 等均为空占位，107/38/63 hxwshd
+    # 入口未配置频道，38.64 modn 404，061899 403，miguvideo
+    # 403，italkbb 为网页非流；chinacert/kylintv 国内可能可播
+    # 作末位备选见 EXTRA_LINES。
+    "海峡卫视": [
+        "https://cdn16.123.rr.kg/163189/hxws",
+        "http://r.jdshipin.com/WtYt3",
+    ],
     # 亚洲影院（2027-01-02 不能播放修复）：百视通轮播频道，全部上游
     # 仅 myIPTV IPv6 一条移动 OTT 线（2409:8087 字面地址，用户本地
     # 无 IPv6 路由播不了，代理实测 1003）。cmsrict 各猜测名
@@ -868,6 +891,10 @@ EXTRA_LINES = {
     # 新疆卫视移动 PLTV 域名线（BurningC4 收录）：海外测速超时，国内
     # 宽带可能可播，末位备选
     "新疆卫视": ["http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225635/index.m3u8"],
+    # 海峡卫视备选：chinacert 线海外超时、kylintv fjstv 线海外
+    # DNS 失败，国内宽带可能可播，末位备选（置顶见 PINNED_LINES）
+    "海峡卫视": ["https://live.chinacert.cftest5.cn/cnmg/live/849119120",
+                 "https://7612-5516-affc-d88b.kylintv.tv/live/fjstv_iphone.m3u8"],
     # 嘉佳卡通 wwang 线（myIPTV IPv6 收录）：海外测速超时，国内宽带
     # 可能可播，末位备选
     "嘉佳卡通": ["http://home.wwang.pw:35455/itv/1000000002000025964.m3u8?cdn=ystenlive"],
@@ -991,6 +1018,11 @@ CHANNEL_BLOCKED_PATTERNS = {
     # 广告节目。防每日聚合把假线排回前面（炫动卡通别名同拉黑）。
     "哈哈炫动": ("G_XUANDONG", "061899"),
     "炫动卡通": ("G_XUANDONG", "061899"),
+    # 海峡卫视广告假线（2027-01-03 实测）：8.138 hxws 列表指向
+    # aad.mp4 广告，防每日聚合排回前面；真节目线见 PINNED_LINES
+    # 海峡卫视（rr.kg+jdshipin 官方）。福建海峡卫视别名同拉黑。
+    "海峡卫视": ("8.138.7.223/tv/hxws",),
+    "福建海峡卫视": ("8.138.7.223/tv/hxws",),
 }
 # 频道级单独代理（2027-01-02 用户要求）：直连版 live.txt/live.m3u 中
 # 这些频道的播放地址单独改写为 /p/<base64url> 代理地址（分片缓存、
