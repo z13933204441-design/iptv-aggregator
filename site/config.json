@@ -10,6 +10,15 @@
       "ua": "Mozilla/5.0",
       "epg": "",
       "logo": ""
+    },
+    {
+      "name": "直播(代理)",
+      "type": 0,
+      "url": "https://iptv-aggregator.pages.dev/live-proxy.txt",
+      "playerType": 1,
+      "ua": "Mozilla/5.0",
+      "epg": "",
+      "logo": ""
     }
   ],
   "sites": [

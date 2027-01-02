@@ -16,8 +16,12 @@ small{color:#9aa3b2}
 <div><span class='tag'>央视 86</span><span class='tag'>卫视 45</span><span class='tag'>戏曲 3</span><span class='tag'>港澳台 51</span><span class='tag'>地方/专题 102</span><span class='tag'>体育 11</span><span class='tag'>影视 62</span><span class='tag'>少儿动漫 15</span><span class='tag'>新闻财经 207</span><span class='tag'>综艺生活 36</span><span class='tag'>国际 346</span><span class='tag'>其他 259</span></div>
 <div class="box"><b>订阅地址（影视仓 / TVBox 用 txt，播放器用 m3u）</b><br><br>
 txt：<span id="txt"></span> <button onclick="copy('txt')">复制</button><br><br>
-m3u：<span id="m3u"></span> <button onclick="copy('m3u')">复制</button>
-<p><small>影视仓添加：设置 → 直播地址 → 粘贴 txt 订阅地址 → 确认，返回直播页即可。</small></p></div>
+m3u：<span id="m3u"></span> <button onclick="copy('m3u')">复制</button><br><br>
+代理版 txt：<span id="ptxt"></span> <button onclick="copy('ptxt')">复制</button><br><br>
+代理版 m3u：<span id="pm3u"></span> <button onclick="copy('pm3u')">复制</button>
+<p><small>影视仓添加：设置 → 直播地址 → 粘贴 txt 订阅地址 → 确认，返回直播页即可。
+代理版播放地址经本站 /p/ 代理（Range 拖动、m3u8 广告过滤、分片缓存、防盗链），
+直连慢/被防盗链拦的频道可试代理版；默认直连版更快更稳，优先用直连。</small></p></div>
 <div class="box"><b>🎬 影视源接口（影视仓 / TVBox 配置地址，直播+点播一键导入）</b><br><br>
 配置：<span id="cfg"></span> <button onclick="copy('cfg')">复制</button><br><br>
 点播接口：<span id="vod"></span> <button onclick="copy('vod')">复制</button><br><br>
@@ -33,6 +37,8 @@ m3u：<span id="m3u"></span> <button onclick="copy('m3u')">复制</button>
 var base=location.href.replace(/index\.html.*$/,'').replace(/\/$/,'');
 document.getElementById('txt').textContent=base+'/live.txt';
 document.getElementById('m3u').textContent=base+'/live.m3u';
+document.getElementById('ptxt').textContent=base+'/live-proxy.txt';
+document.getElementById('pm3u').textContent=base+'/live-proxy.m3u';
 document.getElementById('cfg').textContent=base+'/config.json';
 document.getElementById('vod').textContent=base+'/api/vod';
 document.getElementById('live').textContent=base+'/live.txt';

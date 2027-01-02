@@ -64,3 +64,15 @@ IPv6 线路在测速节点无法验证时保留并排在最后。测速在服务
   Function 按序拼接；更新时删旧分片、重新切分推送（分片数变化时注意清理多余旧分片）。
 - 更新分片后必须同步改 `functions/download/[[path]].js` 里的 PART_COUNT 为实际分片数。
 - `site/download/version.json` 供 App「检查更新」读取（versionCode/versionName/url/notes），每次发布新版本必须同步更新，否则 App 会误判最新版。
+
+## 播放地址代理（/p/）
+- 代理版订阅：https://iptv-aggregator.pages.dev/live-proxy.txt （m3u 同站 /live-proxy.m3u），
+  由 aggregate.py 每日与直连版同步生成；默认 live.txt/live.m3u 保持直连。
+- 单条代理地址格式：`https://iptv-aggregator.pages.dev/p/<base64url(原始播放地址)>`
+  （无自有 IP 服务器，用 Cloudflare Pages 域名等效实现原 IP:8901/p/ 方案）。
+- 实现在 `functions/p/[[path]].js`：Range 请求透传（支持拖动）、m3u8 分片/子列表
+  地址改写为代理地址、广告分片保守过滤（广告域名/路径标记、CUE-OUT 段）、
+  ts/m4s 分片 Cache API 缓存（X-Cache 头）、防盗链（补播放器 UA/Referer，403 换组合重试）、CORS。
+- 安全：仅 http/https，拒绝内网/回环/云元数据地址防 SSRF，重定向逐跳校验。
+- 限制：Cloudflare 免费档带宽/CPU 有限，全量代理会增加延迟与单点风险，故只作
+  备选订阅；个别源按 IP/地区拦截时代理也可能被拦。config.json 已含「直播(代理)」入口。

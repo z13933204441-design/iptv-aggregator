@@ -2,7 +2,7 @@
 """IPTV 公开直播源聚合：抓取公开免费 m3u/txt -> 去重 -> 分组 -> 输出 live.m3u/live.txt/index.html
 仅聚合公开可获取的免费/公共源，不破解、不抓取付费加密频道。版权归原播出方，仅供个人学习。
 零依赖，python3 aggregate.py 即可重复运行刷新。"""
-import json, os, re, shutil, ssl, statistics, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import base64, json, os, re, shutil, ssl, statistics, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from collections import OrderedDict
 from datetime import datetime, timezone, timedelta
@@ -409,6 +409,7 @@ def main():
             for c in chs:
                 for u in c["urls"]:
                     f.write(f'{c["name"]},{u}\n')
+    write_proxy_files(groups)
     data = {"updated": now, "total_channels": total, "total_lines": lines, "check": check_info,
             "groups": {g: len(v) for g, v in groups.items()},
             "sources": [{"name": a, "url": b, "parsed": c, "note": d} for a, b, c, d in report],
@@ -424,6 +425,30 @@ def main():
         print(f"  {g}: {len(v)}")
     return 0
 
+PROXY_BASE = "https://iptv-aggregator.pages.dev/p/"
+
+def proxy_url(u):
+    return PROXY_BASE + base64.urlsafe_b64encode(u.encode()).decode().rstrip("=")
+
+def write_proxy_files(groups):
+    """代理版订阅 live-proxy.txt/live-proxy.m3u：播放地址经 /p/<base64url> 代理
+    （Range 透传、m3u8 广告过滤、分片缓存、防盗链，见 functions/p/[[path]].js）。
+    默认 live.txt/live.m3u 保持直连，避免全量代理的带宽/延迟与单点风险。"""
+    with open(SITE / "live-proxy.m3u", "w", encoding="utf-8") as f:
+        f.write('#EXTM3U x-tvg-url="https://iptv-org.github.io/epg/guides/cn.xml"\n')
+        for g, chs in groups.items():
+            for c in chs:
+                for i, u in enumerate(c["urls"]):
+                    suffix = "" if i == 0 else f" 线路{i+1}"
+                    f.write(f'#EXTINF:-1 group-title="{g}",{c["name"]}{suffix}\n{proxy_url(u)}\n')
+    with open(SITE / "live-proxy.txt", "w", encoding="utf-8") as f:
+        for g, chs in groups.items():
+            f.write(f"{g},#genre#\n")
+            for c in chs:
+                for u in c["urls"]:
+                    f.write(f'{c["name"]},{proxy_url(u)}\n')
+    print("代理版订阅已写：site/live-proxy.txt、site/live-proxy.m3u")
+
 def write_vod_files():
     """影视源接口静态文件：TVBox/影视仓配置 config.json + 自有影片 custom.json。
     点播接口本身在 functions/api/vod.js（Cloudflare Pages Functions，workflow 不动）。
@@ -434,6 +459,9 @@ def write_vod_files():
         "wallpaper": "",
         "lives": [{
             "name": "直播", "type": 0, "url": f"{base_url}/live.txt",
+            "playerType": 1, "ua": "Mozilla/5.0", "epg": "", "logo": "",
+        }, {
+            "name": "直播(代理)", "type": 0, "url": f"{base_url}/live-proxy.txt",
             "playerType": 1, "ua": "Mozilla/5.0", "epg": "", "logo": "",
         }],
         "sites": [{
