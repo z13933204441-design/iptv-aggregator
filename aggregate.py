@@ -131,6 +131,9 @@ CHANNEL_ALIASES = {
     # 功夫电影上游写法并存（电影功夫片同为虎牙 11352941 房间），
     # 合并候选避免拆条目（2027-01-02 不能播放修复）
     "电影功夫片": "功夫电影",
+    # 华语影院上游写法并存（华语影视同为斗鱼 3928 房间解析线），
+    # 合并候选避免拆条目（2027-01-02 二次修复）
+    "华语影视": "华语影院",
 }
 # 候选池扩容频道：上游候选多但失效/假线比例高，默认 cap 6 会把可用线挤在池外
 WIDE_CAP_NAMES = {"凤凰中文", "凤凰资讯", "凤凰香港", "凤凰电影", "金鹰卡通"}
@@ -543,18 +546,25 @@ PINNED_LINES = {
         "http://gslbserv.itv.cmvideo.cn/5841816227539527643/1.m3u8?channel-id=wasusyt&Contentid=5841816227539527643&livemode=1&stbId=3",
         "http://39.134.136.161:6610/000000001000/5841816227539527643/index.m3u8?channel-id=wasusyt&Contentid=5841816227539527643&livemode=1&stbId=3",
     ],
-    # 华语影院（2027-01-02 不能播放修复）：百视通轮播频道，全部上游
-    # 仅 myIPTV IPv6 一条移动 OTT 线（2409:8087 字面地址，用户本地
-    # 无 IPv6 路由播不了，代理实测 403）。cmsrict 各猜测名
-    # （G_HUAYU/G_HYY 等）均为空播放列表占位，107/38 gslb 无此频道
-    # 入口。改用同一 Contentid 的移动域名线 gslbserv.itv.cmvideo.cn
-    # （fanmingming itv 同格式收录，IPv4 可达）：海外节点 403 地区
-    # 限制、代理同样 403，故不单独代理，国内宽带应可播，置顶；
-    # 同 Contentid 的移动 IPv4 主机线作第二备选，原 IPv6 线保留末位。
-    # Contentid 与上游华语影院条目一致，无串台。
+    # 华语影院（2027-01-02 二次修复，用户反馈移动域名线本地仍不能播）：
+    # 百视通轮播频道，全部上游仅 myIPTV IPv6 一条移动 OTT 线；同
+    # Contentid 的移动域名线 gslbserv.itv.cmvideo.cn 海外 403、用户
+    # 本地实测也不能播，cmsrict 各猜测名均为空占位，107/38/63/192/
+    # 198 gslb 的 hyyy/hshyyy 等入口均未配置频道。深查上游另有
+    # 斗鱼「华语影院」房间 3928 解析线（myIPTV 以华语影视/小鬼华语
+    # 影院收录）：302 到 douyucdn FLV 流，电视端不支持 FLV；同一
+    # 签名扩展名换 .m3u8 即 HLS（实测 1920x1080 h264+aac、抓帧为
+    # 华语影视剧轮播带斗鱼水印），签名短时过期须经代理现解析现转
+    # （见 PROXY_LINES 与 functions/p/[[path]].js douyuFlvToHls），
+    # 两条解析线置顶互为备选。第三线为同 Contentid 的 bestzb
+    # 国内 itv 线（哈哈炫动同格式，海外超时、国内可能可播），
+    # 第四线保留原移动域名线；移动 IPv4 主机线与原 IPv6 线作末位
+    # 备选见 EXTRA_LINES。PINNED 豁免测速剔除，每日保持此顺序。
     "华语影院": [
+        "https://live.ottiptv.cc/douyu/3928",
+        "http://www.goodiptv.club/douyu/3928",
+        "http://111.22.153.159:35455/itv/5000000011000288005.m3u8?cdn=bestzb",
         "http://gslbserv.itv.cmvideo.cn/5000000011000288005/1.m3u8?channel-id=bestzb&Contentid=5000000011000288005&livemode=1&stbId=3",
-        "http://39.134.136.161:6610/000000001000/5000000011000288005/index.m3u8?channel-id=bestzb&Contentid=5000000011000288005&livemode=1&stbId=3",
     ],
     # 嘉佳卡通（2027-01-02 不能播放修复）：原仅 1 线 txiptv 120.198
     # （播放列表活、序列实时，但分片下载 20s 未下完、音频 mp2 电视端
@@ -664,6 +674,10 @@ EXTRA_LINES = {
     "嘉佳卡通": ["http://home.wwang.pw:35455/itv/1000000002000025964.m3u8?cdn=ystenlive"],
     # 哈哈炫动原移动 IPv6 线：本地有 IPv6 路由时可播，末位备选
     "哈哈炫动": ["http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226931/1.m3u8"],
+    # 华语影院备选：同 Contentid 移动 IPv4 主机线（海外超时）与原
+    # IPv6 线，末位备选（置顶斗鱼解析线见 PINNED_LINES 华语影院）
+    "华语影院": ["http://39.134.136.161:6610/000000001000/5000000011000288005/index.m3u8?channel-id=bestzb&Contentid=5000000011000288005&livemode=1&stbId=3",
+                 "http://[2409:8087:5e00:24::2d]:6610/000000001000/1/5000000011000288005/index.m3u8?channel-id=bestzb&Contentid=5000000011000288005&livemode=1&stbId=YanG-1989"],
 }
 # 已证实会串台的入口（2027-01-02 复测曾重定向到 yss 延边卫视流），不再收录
 BLOCKED_URLS = {
@@ -789,6 +803,13 @@ PROXY_LINES = {
     # Cloudflare 代理会被拦）。
     "嘉佳卡通": {
         "http://gmxw.7766.org:808/hls/8/index.m3u8",
+    },
+    # 华语影院斗鱼 3928 房间解析线为 FLV 流，须经代理现解析并转
+    # HLS 才能在电视端播放（同功夫电影虎牙套路）；其余 bestzb/
+    # 移动 IP 线保持直连（IP 线经 Cloudflare 代理会被拦）。
+    "华语影院": {
+        "https://live.ottiptv.cc/douyu/3928",
+        "http://www.goodiptv.club/douyu/3928",
     },
 }
 

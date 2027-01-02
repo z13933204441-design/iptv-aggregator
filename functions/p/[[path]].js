@@ -144,8 +144,17 @@ function rewritePlaylist(text, baseUrl, proxyBase) {
 // h264+aac、分片 200）。签名约 1~2 分钟过期，必须在代理请求时
 // 现解析现转换（播放器每次拉列表都经代理重新签名），不能写死地址。
 function huyaFlvToHls(u) {
-  if (!/\.flv\.huya\.com$/i.test(u.hostname)) return u;
   if (!/\.flv$/i.test(u.pathname)) return u;
+  // 斗鱼 FLV 转 HLS（2027-01-02 华语影院二次修复）：斗鱼影视房间
+  // 解析服务（live.ottiptv.cc/douyu/<id> 等）302 到 douyucdn 的
+  // FLV 流，同一签名扩展名换 .m3u8 即 HLS 播放列表（实测
+  // 1920x1080 h264+aac、分片 200），主机不变。
+  if (/douyucdn/i.test(u.hostname)) {
+    const out = new URL(u.toString());
+    out.pathname = u.pathname.replace(/\.flv$/i, ".m3u8");
+    return out;
+  }
+  if (!/\.flv\.huya\.com$/i.test(u.hostname)) return u;
   const out = new URL(u.toString());
   out.protocol = "http:";
   out.hostname = u.hostname.replace(/\.flv\.huya\.com$/i, ".hls.huya.com");
