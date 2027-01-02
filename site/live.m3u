@@ -1096,7 +1096,11 @@ http://107.150.60.122/live/hsyzyy.m3u8
 #EXTINF:-1 group-title="影视",亚洲影院 线路4
 http://[2409:8087:5e00:24::2d]:6610/000000001000/1/5841816227539527643/index.m3u8?channel-id=wasusyt&Contentid=5841816227539527643&livemode=1&stbId=YanG-1989
 #EXTINF:-1 group-title="影视",功夫电影
-https://live.metshop.top/huya/11352941
+https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlLm1ldHNob3AudG9wL2h1eWEvMTEzNTI5NDE
+#EXTINF:-1 group-title="影视",功夫电影 线路2
+https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlLm90dGlwdHYuY2MvaHV5YS8xMTM1Mjk0MQ
+#EXTINF:-1 group-title="影视",功夫电影 线路3
+https://iptv-aggregator.pages.dev/p/aHR0cDovL2xpdmUubWV0c2hvcC50b3AvaHV5YS8xMTM1Mjk0MT9jZG49YWxpY2Ru
 #EXTINF:-1 group-title="影视",北京影视
 http://[2409:8087:1:20:20::2a]/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226433/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EygquRbh9L0wUPRY53fsZWw%7E_eNUbgU9sJGUcVVduOMKhafLvQUgE_zlz_7pvDimJNO62IynDcU1yYDL1b4Xte8T%2CEND
 #EXTINF:-1 group-title="影视",华语影院
@@ -1151,8 +1155,6 @@ http://[2409:8087:5e00:24::2d]:6610/000000001000/1/5000000011000288010/index.m3u
 http://live.metshop.top/huya/880261?cdn=alicdn
 #EXTINF:-1 group-title="影视",电影刘德华
 http://live.metshop.top/huya/11342424?cdn=alicdn
-#EXTINF:-1 group-title="影视",电影功夫片
-http://live.metshop.top/huya/11352941?cdn=alicdn
 #EXTINF:-1 group-title="影视",电影动作电影
 http://live.metshop.top/huya/11602077?cdn=alicdn
 #EXTINF:-1 group-title="影视",电影周星星

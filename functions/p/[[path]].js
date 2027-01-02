@@ -137,6 +137,22 @@ function rewritePlaylist(text, baseUrl, proxyBase) {
   return { text: out.join("\n") + "\n", filtered };
 }
 
+// 虎牙 FLV 转 HLS（2027-01-02 功夫电影修复）：虎牙影视房间解析服务
+// （live.metshop.top/huya/<id> 等）302 到 al.flv.huya.com 的 FLV 流，
+// 电视端 ExoPlayer 不支持 FLV 表现为不能播放；同一签名把主机换成
+// al.hls.huya.com、扩展名换 .m3u8 即为 HLS 播放列表（实测 720p
+// h264+aac、分片 200）。签名约 1~2 分钟过期，必须在代理请求时
+// 现解析现转换（播放器每次拉列表都经代理重新签名），不能写死地址。
+function huyaFlvToHls(u) {
+  if (!/\.flv\.huya\.com$/i.test(u.hostname)) return u;
+  if (!/\.flv$/i.test(u.pathname)) return u;
+  const out = new URL(u.toString());
+  out.protocol = "http:";
+  out.hostname = u.hostname.replace(/\.flv\.huya\.com$/i, ".hls.huya.com");
+  out.pathname = u.pathname.replace(/\.flv$/i, ".m3u8");
+  return out;
+}
+
 async function fetchUpstream(target, request, ua, referer) {
   const headers = new Headers();
   headers.set("User-Agent", ua);
@@ -147,7 +163,7 @@ async function fetchUpstream(target, request, ua, referer) {
     const v = request.headers.get(h);
     if (v) headers.set(h, v);
   }
-  let url = target;
+  let url = huyaFlvToHls(target);
   for (let hop = 0; hop <= 5; hop++) {
     const res = await fetch(url.toString(), {
       method: request.method === "HEAD" ? "HEAD" : "GET",
@@ -160,7 +176,7 @@ async function fetchUpstream(target, request, ua, referer) {
       if (!loc) return { res, finalUrl: url };
       const next = validateTarget(new URL(loc, url).toString());
       if (!next) return { res: new Response("blocked redirect", { status: 403 }), finalUrl: url };
-      url = next;
+      url = huyaFlvToHls(next); // 虎牙 FLV 重定向现转 HLS（见上）
       continue;
     }
     return { res, finalUrl: url };

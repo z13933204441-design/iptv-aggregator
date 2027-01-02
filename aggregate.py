@@ -128,6 +128,9 @@ CHANNEL_ALIASES = {
     # NewTV 古装剧场上游写法并存（古装剧场/NewTV古装剧场），合并候选
     # 避免拆条目（2027-01-02 不能播放修复）
     "古装剧场": "NewTV 古装剧场", "NewTV古装剧场": "NewTV 古装剧场",
+    # 功夫电影上游写法并存（电影功夫片同为虎牙 11352941 房间），
+    # 合并候选避免拆条目（2027-01-02 不能播放修复）
+    "电影功夫片": "功夫电影",
 }
 # 候选池扩容频道：上游候选多但失效/假线比例高，默认 cap 6 会把可用线挤在池外
 WIDE_CAP_NAMES = {"凤凰中文", "凤凰资讯", "凤凰香港", "凤凰电影", "金鹰卡通"}
@@ -601,6 +604,21 @@ PINNED_LINES = {
         "http://39.134.65.73/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225663/index.m3u8",
         "http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225663/index.m3u8",
     ],
+    # 功夫电影（2027-01-02 不能播放修复）：全部上游仅虎牙 11352941
+    # 房间解析线（metshop/ottiptv/jdshipin 等同后端），302 到
+    # al.flv.huya.com 的 FLV 流，电视端 ExoPlayer 不支持 FLV 故
+    # 不能播放；中华功夫 cdnstv 线 404、中国功夫移动线海外超时
+    # 且为另一频道，不混用。同一签名换 al.hls.huya.com + .m3u8
+    # 即 HLS（实测 720p h264+aac、抓帧为功夫电影、分片 200），
+    # 但签名约 1~2 分钟过期不能写死：整频道单独走代理
+    # （见 PROXY_CHANNELS），代理请求时现解析 FLV 重定向并转
+    # HLS（见 functions/p/[[path]].js huyaFlvToHls），分片经
+    # 代理改写。两条解析线置顶互为备选，PINNED 豁免测速剔除，
+    # 每日 04:00 自动更新保持。
+    "功夫电影": [
+        "https://live.metshop.top/huya/11352941",
+        "https://live.ottiptv.cc/huya/11352941",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
@@ -746,9 +764,11 @@ CHANNEL_BLOCKED_PATTERNS = {
 # 这些频道的播放地址单独改写为 /p/<base64url> 代理地址（分片缓存、
 # 防盗链处理，见 functions/p/[[path]].js），其他频道保持直连。
 # 莲花卫视首线麒麟线直连卡顿、代理版分片实测 11~13Mbps 且可缓存，
-# 故单独走代理。data.json 仍保留原始地址供测速/排查，live-proxy
+# 故单独走代理。功夫电影为虎牙 FLV 解析线，须经代理现转 HLS
+# 才能在电视端播放（见 PINNED_LINES 功夫电影），整频道单独代理。
+# data.json 仍保留原始地址供测速/排查，live-proxy
 # 全量代理版不变。每日 04:00 自动更新保持。
-PROXY_CHANNELS = {"莲花卫视"}
+PROXY_CHANNELS = {"莲花卫视", "功夫电影"}
 
 # 单线单独代理：直连版中仅指定频道的指定线路改写为代理地址，
 # 其余线路保持直连（IP 线经 Cloudflare 代理会被拦，不能整频道代理）。
