@@ -421,6 +421,9 @@ PINNED_LINES = {
     # 抓帧台标「金鹰卡通」无串台、代理版实测 200，置顶。
     "金鹰卡通": [
         "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JINYING/G_JINYING.m3u8",
+        # https 版直连备选（2027-01-02 用户本地 http 不能播，首线单独
+        # 代理见 PROXY_LINES；https 直连服务器端实测 200 作第二线）
+        "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JINYING/G_JINYING.m3u8",
     ],
     # 北京卡酷少儿（2027-01-02 不能播放修复）：原仅 3 线，首线海外 IP
     # 107 线用户本地不能播，后两条 IPv6 未验证线。全上游候选深测：
