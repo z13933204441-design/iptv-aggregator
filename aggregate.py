@@ -228,14 +228,15 @@ PINNED_LINES = {
         "http://112.123.243.37:50085/tsfile/live/0125_1.m3u8?key=txiptv&playlive=0&authid=0",
         "http://107.150.60.122/live/nxws.m3u8",
     ],
-    # 康巴卫视（2027-01-02 不能播放修复）：原仅 1 条移动 IPv6 未验证线，
-    # 用户本地不能播。全上游仅 5 条候选深测：四川台官方域名
-    # scgctvshow.sctv.com 已无 A 记录（死域名、代理 1016，已拉黑），
-    # home.wwang 超时，cmsrict 猜测名为空播放列表假线，海外 107/192
-    # kangba 入口返回未配置/串台延边流不用。仅剩两条国内移动 OTT
-    # IPv4 线（iptv-org/myIPTV 收录），海外测速节点超时被误剔，
-    # 国内宽带可能可播，置顶先试；原 IPv6 线保留作备选自动切换。
+    # 康巴卫视（2027-01-02 二次修复）：移动 OTT 线置顶后用户本地仍不能播。
+    # 扩大公开源（CCSH/IPTV）新候选逐条深测：110.185 线实测 200 约
+    # 0.55s、真实 TS 分片、ffprobe h264 1920x1080+aac，置顶；
+    # cmsrict G_KANGBA 为空播放列表占位、121.199 官方签名线 sign error
+    # （签名过期）、ottrrs 域名版与移动线均超时，四川台官方旧域名
+    # scgctvshow.sctv.com 死域名已拉黑。移动线与原 IPv6 线保留备选。
+    # 注：首线为 IP 直连，代理版会被 Cloudflare 拦，直连版优先。
     "康巴卫视": [
+        "http://110.185.237.164:8888/hls/30/index.m3u8",
         "http://223.110.245.139/PLTV/4/224/3221227008/index.m3u8",
         "http://39.134.65.65/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225660/index.m3u8",
     ],
