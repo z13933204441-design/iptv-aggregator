@@ -175,8 +175,9 @@ CGTN阿语,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly8wNDcyLm9yZy9obHMvY2d0b
 吉林卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19KSUxJTi1IUS9HX0pJTElOLUhRLm0zdTg
 吉林卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1qbHdzaGQ
 吉林卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvamx3c2hkLm0zdTg
-四川卫视,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlLjI2NDc4OC54eXovY2hhbm5lbC9zaWNodWFud2Vpc2hpNGs_c3RyZWFtaWQ9MjFiZTU5MDFlZTgxNTU5YzgyN2RjODRlNDZmMjY0NTImbGl2ZWtleT0wMVdnT1I0MXJyaU1tTWt6TnNkMFVvYXhKUndldFpkeEl2dFZr
+四川卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3Njd3NoZC5tM3U4P2F1dGg9dGVzdHB1Yg
 四川卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvc2N3c2hkLm0zdTg
+四川卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1zY3dzaGQ
 大湾区卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvbmZ3cy5tM3U4
 大湾区卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL25md3MubTN1OD9hdXRoPXRlc3RwdWI
 大湾区卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUvbmZ3cy5tM3U4

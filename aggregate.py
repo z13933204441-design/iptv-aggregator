@@ -335,6 +335,20 @@ def check_channels(channels):
     with ThreadPoolExecutor(max_workers=CHECK_WORKERS) as ex:
         for url, res in zip(urls, ex.map(probe, urls)):
             results[url] = res
+    # 卫视专属优选（四川卫视卡顿优化）：首轮存活线二次复测 + 分片吞吐实测。
+    # 首字节快不等于不卡：4K 线码率高、个别线分片吞吐只有 0.1Mbps，都会卡顿。
+    sat_urls = [u for ch in channels.values() if ch.get("group") == "卫视"
+                for u in ch["urls"] if results[u][0] and results[u][1] is not None]
+    sat_retest, sat_mbps = {}, {}
+    if sat_urls:
+        print(f"[卫视优选] {len(sat_urls)} 条存活线二次复测 + 分片吞吐 ...")
+        with ThreadPoolExecutor(max_workers=30) as ex:
+            for url, res in zip(sat_urls, ex.map(_probe_once, sat_urls)):
+                sat_retest[url] = res
+        # 分片吞吐并发须低：30 并发会自相拥堵把所有线测成低吞吐（实测教训）
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            for url, mbps in zip(sat_urls, ex.map(segment_mbps, sat_urls)):
+                sat_mbps[url] = mbps
     kept_ms, unverified, removed = [], 0, 0
     categories = {}
     for ch in channels.values():
@@ -344,10 +358,27 @@ def check_channels(channels):
             if keep and ch.get("group") == "国际" and ms is None:
                 keep, cat = False, "dead"
             categories[cat] = categories.get(cat, 0) + 1
+            if keep and ch.get("group") == "卫视" and u in sat_retest:
+                keep2, ms2, cat2, _ = sat_retest[u]
+                if not keep2:
+                    keep = False  # 二次复测失败 = 不稳定线，剔除（如 264788 4K 线时好时坏）
+                elif ms2 is not None:
+                    ms = max(ms, ms2)  # 两轮取慢者排序，防单轮偶然快
             if keep:
                 # 纯音频排最后（广播类频道除外不特别处理，仅排序靠后）
                 penalty = 1e9 if cat == "audio_only" else 0
-                scored.append(((ms if ms is not None else float("inf")) + penalty, u, info))
+                if ch.get("group") == "卫视" and ms is not None:
+                    mbps = sat_mbps.get(u)
+                    if mbps is not None:
+                        # 吞吐惩罚与缺口成正比：全线低吞吐时仍优先相对高者
+                        penalty += max(0.0, 3.0 - mbps) * 3000
+                    if "4k" in u.lower() or "8k" in u.lower():
+                        penalty += 1500  # 4K 高码率老盒子易卡，有 1080 线时优先 1080
+                    host = urllib.parse.urlparse(u).hostname or ""
+                    if not re.match(r"^\d+\.\d+\.\d+\.\d+$", host) and ":" not in host:
+                        penalty -= 100  # 域名线小幅优先（便于代理、防 IP 变更）
+                scored.append(((ms if ms is not None else float("inf")) + penalty, u,
+                               {**info, "_ms": ms, "_mbps": sat_mbps.get(u)}))
                 if ms is None:
                     unverified += 1
                 else:
@@ -381,7 +412,9 @@ def check_channels(channels):
                     break
         scored = sorted(picked[:4], key=lambda x: x[0])
         ch["urls"] = [u for _, u, _ in scored[:4]]
-        ch["latency_ms"] = [None if ms >= 1e9 else round(ms) for ms, _, _ in scored[:4]]
+        ch["latency_ms"] = [None if i.get("_ms") is None else round(i["_ms"]) for _, _, i in scored[:4]]
+        if ch.get("group") == "卫视":
+            ch["segment_mbps"] = [i.get("_mbps") for _, _, i in scored[:4]]
         heights = [i["max_height"] for _, _, i in scored[:4] if i.get("max_height")]
         bws = [i["bandwidth_kbps"] for _, _, i in scored[:4] if i.get("bandwidth_kbps")]
         flags = []
@@ -489,7 +522,8 @@ def main():
             key = norm(name) or name
             if key not in channels:
                 channels[key] = {"name": name.strip(), "group": group, "urls": []}
-            cap = 24 if name.strip() in WIDE_CAP_NAMES else (14 if group == "卫视" else (6 if CHECK else 4))
+            # 卫视候选池 30：前排源失效线多，14 会把后排源的快线挤在池外（四川卫视实测）
+            cap = 24 if name.strip() in WIDE_CAP_NAMES else (30 if group == "卫视" else (6 if CHECK else 4))
             if len(channels[key]["urls"]) < cap:
                 channels[key]["urls"].append(u)
                 added += 1
@@ -556,6 +590,7 @@ def main():
             "sources": [{"name": a, "url": b, "parsed": c, "note": d} for a, b, c, d in report],
             "channels": [{"name": c["name"], "group": g, "urls": c["urls"],
                           "latency_ms": c.get("latency_ms", []),
+                          "segment_mbps": c.get("segment_mbps", []),
                           "quality": c.get("quality", {})}
                          for g, chs in groups.items() for c in chs]}
     (SITE / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
