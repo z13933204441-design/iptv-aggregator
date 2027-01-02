@@ -30,8 +30,12 @@ http://107.150.60.122/live/cctv4hd.m3u8
 #EXTINF:-1 group-title="央视",CCTV-4 中文国际 线路3
 http://173.208.212.130:8181/1080p/cctv4.m3u8
 #EXTINF:-1 group-title="央视",CCTV-5 体育
-http://107.150.60.122/live/cctv5hd.m3u8
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5-HQ/G_CCTV-5-HQ.m3u8
 #EXTINF:-1 group-title="央视",CCTV-5 体育 线路2
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5-HQ/G_CCTV-5-HQ.m3u8
+#EXTINF:-1 group-title="央视",CCTV-5 体育 线路3
+http://107.150.60.122/live/cctv5hd.m3u8
+#EXTINF:-1 group-title="央视",CCTV-5 体育 线路4
 http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226469/1.m3u8?
 #EXTINF:-1 group-title="央视",CCTV-5+ 体育赛事
 http://120.76.248.139/live/bfgd/4200000246.m3u8
@@ -40,33 +44,37 @@ http://120.198.84.146:9901/tsfile/live/1005_1.m3u8
 #EXTINF:-1 group-title="央视",CCTV-5+ 体育赛事 线路3
 http://38.75.136.137:98/gslb/dsdqbv/cctv5p.m3u8?auth=test20251009
 #EXTINF:-1 group-title="央视",CCTV-6 电影
-http://74.91.26.218:82/live/cctv6hd.m3u8
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-6-HQ/G_CCTV-6-HQ.m3u8
 #EXTINF:-1 group-title="央视",CCTV-6 电影 线路2
-http://69.30.245.50/live/cctv6.m3u8
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-6-HQ/G_CCTV-6-HQ.m3u8
 #EXTINF:-1 group-title="央视",CCTV-6 电影 线路3
-http://198.204.228.26/live/cctv6hd.m3u8
+http://74.91.26.218:82/live/cctv6hd.m3u8
 #EXTINF:-1 group-title="央视",CCTV-6 电影 线路4
-http://198.204.240.250:82/live/cctv6.m3u8
+http://69.30.245.50/live/cctv6.m3u8
 #EXTINF:-1 group-title="央视",CCTV-7 国防军事
-http://107.150.60.122/live/cctv7hd.m3u8
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-7-HQ/G_CCTV-7-HQ.m3u8
 #EXTINF:-1 group-title="央视",CCTV-7 国防军事 线路2
-http://69.30.245.50/live/cctv7.m3u8
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-7-HQ/G_CCTV-7-HQ.m3u8
 #EXTINF:-1 group-title="央视",CCTV-7 国防军事 线路3
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv7hd
+http://107.150.60.122/live/cctv7hd.m3u8
 #EXTINF:-1 group-title="央视",CCTV-7 国防军事 线路4
-http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226946/1.m3u8?
+http://69.30.245.50/live/cctv7.m3u8
 #EXTINF:-1 group-title="央视",CCTV-8 电视剧
-http://69.30.245.50/live/cctv8.m3u8
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-8-HQ/G_CCTV-8-HQ.m3u8
 #EXTINF:-1 group-title="央视",CCTV-8 电视剧 线路2
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-8-HQ/G_CCTV-8-HQ.m3u8
+#EXTINF:-1 group-title="央视",CCTV-8 电视剧 线路3
+http://69.30.245.50/live/cctv8.m3u8
+#EXTINF:-1 group-title="央视",CCTV-8 电视剧 线路4
 http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226485/1.m3u8?
 #EXTINF:-1 group-title="央视",CCTV-9 纪录
-http://107.150.60.122/live/cctv9hd.m3u8
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-9-HQ/G_CCTV-9-HQ.m3u8
 #EXTINF:-1 group-title="央视",CCTV-9 纪录 线路2
-http://74.91.26.218:82/live/cctv9hd.m3u8
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-9-HQ/G_CCTV-9-HQ.m3u8
 #EXTINF:-1 group-title="央视",CCTV-9 纪录 线路3
-http://192.151.150.154/live/cctv9hd.m3u8
+http://107.150.60.122/live/cctv9hd.m3u8
 #EXTINF:-1 group-title="央视",CCTV-9 纪录 线路4
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv9hd
+http://74.91.26.218:82/live/cctv9hd.m3u8
 #EXTINF:-1 group-title="央视",CCTV-10 科教
 http://69.30.245.50/live/cctv10.m3u8
 #EXTINF:-1 group-title="央视",CCTV-10 科教 线路2
