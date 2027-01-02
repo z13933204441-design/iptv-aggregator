@@ -112,6 +112,8 @@ CHANNEL_ALIASES = {
     "旅游卫视": "海南卫视",
     # 莲花卫视（澳门莲花）上游写法并存：澳门莲花/Lotus TV 合并候选
     "澳门莲花": "莲花卫视", "澳门莲花卫视": "莲花卫视", "Lotus TV": "莲花卫视",
+    # 农林卫视全称陕西农林卫视，上游两种写法并存，合并候选避免拆条目
+    "陕西农林卫视": "农林卫视",
 }
 # 候选池扩容频道：上游候选多但失效/假线比例高，默认 cap 6 会把可用线挤在池外
 WIDE_CAP_NAMES = {"凤凰中文", "凤凰资讯", "凤凰香港", "凤凰电影"}
@@ -330,19 +332,17 @@ PINNED_LINES = {
         "http://107.150.60.122/live/nmgws.m3u8",
         "http://38.75.136.137:98/gslb/dsdqpub/nmgws.m3u8?auth=testpub",
     ],
-    # 四川卫视（2027-01-02 再次卡顿修复）：此前优化后 3 条均为海外 IP 线
-    # （38/107/63，服务器端分片吞吐 14~18Mbps 但用户本地仍卡）。cmsrict
-    # 猜测名逐个验证：G_SICHUAN-HQ 为真实流（其余 G_SICHUAN/G_SCWS(-HQ)/
-    # G_SICHUANWS(-HQ)/G_SC(-HQ) 均为空播放列表占位），国内 CDN 域名线
-    # h264 1920x1080+aac、分片吞吐约 11Mbps、抓帧台标「四川卫视」无串台，
-    # 置顶；原 3 条 IP 线保留备选。注：cmsrict 线经 Cloudflare 代理实测
-    # 403/530（http/https 均失败），代理版首线可能播不了会自动切 IP 备选，
+    # 四川卫视（2027-01-02 不能播放再修复）：cmsrict G_SICHUAN-HQ 置顶后
+    # 用户本地不能播。逐条复测：4 线直连播放列表均 200（cmsrict 683ms、
+    # 38 线 398ms、107 线 647ms、63 线 692ms）；代理版 IP 线 403（Cloudflare
+    # 拦 IP 字面地址），cmsrict 代理偶发 200 多为 530/IncompleteRead 不可靠，
+    # 单独代理也救不了。故 IP 线提前（38 首线）、cmsrict 降末位备选，
     # 直连版优先。
     "四川卫视": [
-        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SICHUAN-HQ/G_SICHUAN-HQ.m3u8",
         "http://38.75.136.137:98/gslb/dsdqpub/scwshd.m3u8?auth=testpub",
         "http://107.150.60.122/live/scwshd.m3u8",
         "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=scwshd",
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SICHUAN-HQ/G_SICHUAN-HQ.m3u8",
     ],
     # 天津卫视（2027-01-02 用户指定顺序）：原顺序 8.138 线、107 线、
     # cmsrict G_TIANJIN-HQ 国内 CDN 域名线（第三条）；用户反馈第三条
@@ -352,6 +352,22 @@ PINNED_LINES = {
         "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_TIANJIN-HQ/G_TIANJIN-HQ.m3u8",
         "http://8.138.7.223/so/tool/live/20261205082241_00018.m3u8",
         "http://107.150.60.122/live/tjwshd.m3u8",
+    ],
+    # 农林卫视（2027-01-02 不能播放修复）：原仅 2 线，首线 120.76 bfgd
+    # 播放列表活但分片主机 httplive.slave.bfgd.com.cn 断连 EOF（ffprobe
+    # 三轮均失败，假活线，已拉黑），次线咪咕中转 migu.php 返回
+    # 「此ID违规」文本假线（已拉黑）。全部上游仅 4 条候选（另两条
+    # home.wwang/chinacert 海外超时，作末位备选见 EXTRA_LINES）；
+    # cmsrict 各猜测名（G_NONGLIN/G_NLWS 等）均为空播放列表占位，
+    # 107/192/38/63 的 nlws 入口均未配置频道，45.192 线不可达，
+    # 8.138 跳广告 mp4，移动 OTT 线海外超时。改用陕西广电官方
+    # stream.snrtv.com 域名线置顶：ffprobe 实测 h264 720x404+aac、
+    # 抓帧台标「农林卫视」无串台、播放列表实时更新。官方地址带
+    # 随机后缀且会整批换名（旧名失效），故每日聚合时由
+    # refresh_snrtv_pinned() 现解官网公开直播目录刷新首线，
+    # 下方静态地址仅作解码失败时的兜底。
+    "农林卫视": [
+        "http://stream.snrtv.com/sxbc-nl-cwBCT3.m3u8",
     ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
