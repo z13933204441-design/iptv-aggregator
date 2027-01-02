@@ -375,11 +375,11 @@ http://198.204.228.26/live/nfws.m3u8
 #EXTINF:-1 group-title="卫视",大湾区卫视 线路4
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=nfws
 #EXTINF:-1 group-title="卫视",天津卫视
-http://8.138.7.223/so/tool/live/20261205082241_00018.m3u8
-#EXTINF:-1 group-title="卫视",天津卫视 线路2
-http://107.150.60.122/live/tjwshd.m3u8
-#EXTINF:-1 group-title="卫视",天津卫视 线路3
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_TIANJIN-HQ/G_TIANJIN-HQ.m3u8
+#EXTINF:-1 group-title="卫视",天津卫视 线路2
+http://8.138.7.223/so/tool/live/20261205082241_00018.m3u8
+#EXTINF:-1 group-title="卫视",天津卫视 线路3
+http://107.150.60.122/live/tjwshd.m3u8
 #EXTINF:-1 group-title="卫视",宁夏卫视
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_NINGXIA/G_NINGXIA.m3u8
 #EXTINF:-1 group-title="卫视",宁夏卫视 线路2

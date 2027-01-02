@@ -344,6 +344,15 @@ PINNED_LINES = {
         "http://107.150.60.122/live/scwshd.m3u8",
         "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=scwshd",
     ],
+    # 天津卫视（2027-01-02 用户指定顺序）：原顺序 8.138 线、107 线、
+    # cmsrict G_TIANJIN-HQ 国内 CDN 域名线（第三条）；用户反馈第三条
+    # 能播放，要求排到首线，其余顺延。PINNED 置顶豁免测速剔除，
+    # 每日 04:00 自动更新保持此顺序。
+    "天津卫视": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_TIANJIN-HQ/G_TIANJIN-HQ.m3u8",
+        "http://8.138.7.223/so/tool/live/20261205082241_00018.m3u8",
+        "http://107.150.60.122/live/tjwshd.m3u8",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
