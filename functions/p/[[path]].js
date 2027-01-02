@@ -213,7 +213,8 @@ export async function onRequest(context) {
   let res, finalUrl;
   for (let i = 0; i < attempts.length; i++) {
     ({ res, finalUrl } = await fetchUpstream(target, request, attempts[i].ua, attempts[i].referer));
-    if (![401, 403].includes(res.status) || i === attempts.length - 1) break;
+    // 防盗链/源站抖动：401/403/404/5xx 换 UA/Referer 组合重试（实测同分片首访 404、重试 200）
+    if (![401, 403, 404, 500, 502, 503].includes(res.status) || i === attempts.length - 1) break;
     try { await res.body?.cancel(); } catch {}
   }
 

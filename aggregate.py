@@ -434,18 +434,24 @@ def write_proxy_files(groups):
     """代理版订阅 live-proxy.txt/live-proxy.m3u：播放地址经 /p/<base64url> 代理
     （Range 透传、m3u8 广告过滤、分片缓存、防盗链，见 functions/p/[[path]].js）。
     默认 live.txt/live.m3u 保持直连，避免全量代理的带宽/延迟与单点风险。"""
+    def ordered(urls):
+        # Cloudflare fetch 不能直连 IP 字面地址（error 1003），代理版域名线路排前优先试
+        def is_ip(u):
+            h = urllib.parse.urlparse(u).hostname or ""
+            return bool(re.match(r"^\d+\.\d+\.\d+\.\d+$", h)) or ":" in h
+        return sorted(urls, key=is_ip)
     with open(SITE / "live-proxy.m3u", "w", encoding="utf-8") as f:
         f.write('#EXTM3U x-tvg-url="https://iptv-org.github.io/epg/guides/cn.xml"\n')
         for g, chs in groups.items():
             for c in chs:
-                for i, u in enumerate(c["urls"]):
+                for i, u in enumerate(ordered(c["urls"])):
                     suffix = "" if i == 0 else f" 线路{i+1}"
                     f.write(f'#EXTINF:-1 group-title="{g}",{c["name"]}{suffix}\n{proxy_url(u)}\n')
     with open(SITE / "live-proxy.txt", "w", encoding="utf-8") as f:
         for g, chs in groups.items():
             f.write(f"{g},#genre#\n")
             for c in chs:
-                for u in c["urls"]:
+                for u in ordered(c["urls"]):
                     f.write(f'{c["name"]},{proxy_url(u)}\n')
     print("代理版订阅已写：site/live-proxy.txt、site/live-proxy.m3u")
 
