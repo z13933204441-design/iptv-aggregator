@@ -213,9 +213,11 @@ PINNED_LINES = {
     # 上游互标串台，已剔除并按频道拉黑（见 CHANNEL_BLOCKED_PATTERNS）。
     # 补 192 线为第四线：抓帧台标山东卫视、h264 1080p+aac；63 线
     # （id=sdwshd）虽为真山东但音频 mp2 电视端解不了，一并按频道拉黑。
+    # 山东卫视调序（2027-01-02 用户要求）：原 2 号线 cmsrict 国内 CDN 线
+    # 排首线，其余顺延（107/38/192）。
     "山东卫视": [
-        "http://107.150.60.122/live/sdwshd.m3u8",
         "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANDONG-HQ/G_SHANDONG-HQ.m3u8",
+        "http://107.150.60.122/live/sdwshd.m3u8",
         "http://38.75.136.137:98/gslb/dsdqpub/sdwshd.m3u8?auth=testpub",
         "http://192.151.150.154/live/sdwshd.m3u8",
     ],
@@ -626,7 +628,7 @@ CHANNEL_BLOCKED_PATTERNS = {
     "西藏卫视": ("38.75.136.137:98/gslb/dsdqpub/xzws", "198.204.228.26/live/xzws"),
     # 山东卫视串台线（2027-01-02 抓帧实测）：222.90 线台标为 BRTV
     # 北京卫视；63 线 id=sdwshd 音频 mp2 电视端没声音。真山东 AAC 线
-    # 见 PINNED_LINES 山东卫视（107/cmsrict/38/192）。
+    # 见 PINNED_LINES 山东卫视（cmsrict/107/38/192）。
     "山东卫视": ("222.90.21.30:9901/hls/26", "id=sdwshd"),
 }
 # 频道级单独代理（2027-01-02 用户要求）：直连版 live.txt/live.m3u 中
