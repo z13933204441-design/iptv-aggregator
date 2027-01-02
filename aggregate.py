@@ -650,9 +650,15 @@ PROXY_CHANNELS = {"莲花卫视"}
 # 单线单独代理：直连版中仅指定频道的指定线路改写为代理地址，
 # 其余线路保持直连（IP 线经 Cloudflare 代理会被拦，不能整频道代理）。
 # 四川卫视 cmsrict 线直连用户本地不能播，代理实测可播，故单独代理。
+# 金鹰卡通 cmsrict 线服务器端直连 200，但用户本地不能播（2027-01-02
+# 反馈）；代理播放列表/分片实测 200/206，故首线单独代理，移动 OTT
+# IP 备选线保持直连（IP 线经代理 403）。
 PROXY_LINES = {
     "四川卫视": {
         "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SICHUAN-HQ/G_SICHUAN-HQ.m3u8",
+    },
+    "金鹰卡通": {
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JINYING/G_JINYING.m3u8",
     },
 }
 
