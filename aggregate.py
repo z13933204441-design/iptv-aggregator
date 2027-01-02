@@ -479,12 +479,12 @@ PINNED_LINES = {
     # ffprobe 音频均为 mp2，电视端 ExoPlayer/MediaCodec 多不支持解码
     # （同安徽/西藏卫视），有画面没声音，已按频道拉黑 jlwshd 入口
     # （见 CHANNEL_BLOCKED_PATTERNS）。cmsrict G_JILIN-HQ 国内 CDN 线
-    # h264 1920x1080+aac 48kHz、抓帧台标「吉林卫视」无串台，http 版
-    # 置顶（代理兼容性更好）、https 版第二备选。PINNED 豁免测速剔除，
-    # 每日 04:00 自动更新保持此顺序。
+    # h264 1920x1080+aac 48kHz、抓帧台标「吉林卫视」无串台。用户
+    # 2027-01-02 指定 2 号线（https 版）排首线，http 版顺延第二。
+    # PINNED 豁免测速剔除，每日 04:00 自动更新保持此顺序。
     "吉林卫视": [
-        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JILIN-HQ/G_JILIN-HQ.m3u8",
         "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JILIN-HQ/G_JILIN-HQ.m3u8",
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JILIN-HQ/G_JILIN-HQ.m3u8",
     ],
     # 深圳卫视（2027-01-02 用户指定顺序）：原顺序 bfgd 线、38 线；
     # 用户要求 2 号线（38 线）排首线，其余顺延。PINNED 置顶豁免
