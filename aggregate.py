@@ -499,6 +499,19 @@ PINNED_LINES = {
         "https://stream1.freetv.fun/xing-kong-wei-shi-12.m3u8",
         "http://38.75.136.137:98/gslb/dsdqpub/xkwshd.m3u8?auth=testpub",
     ],
+    # 广西卫视（2027-01-02 广告修复）：原 4 线中 38/107/173 同为海外
+    # gslb 后端（gxwshd 入口，抓帧台标广西卫视），用户本地反馈播广告
+    # （同天津卫视，疑按国内 IP 插播贴片），三线全部剔除并按频道
+    # 拉黑 gxwshd（见 CHANNEL_BLOCKED_PATTERNS）；120.76 bfgd 线为
+    # 分片主机假活模式一并拉黑。cmsrict G_GUANGXI-HQ 为真实流（其余
+    # G_GUANGXI/G_GXWS(-HQ) 等均为空播放列表占位）：国内 CDN 域名线
+    # h264 1920x1080+aac、抓帧台标「广西卫视」、播放列表带实时 PDT、
+    # 分片吞吐约 9.5Mbps，置顶；移动 OTT 域名线海外超时、国内可能
+    # 可播，末位备选见 EXTRA_LINES。liangtv 线分片解码乱码（疑加密）
+    # 按频道拉黑，061899 403、zby TLS 失败均不可用。
+    "广西卫视": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUANGXI-HQ/G_GUANGXI-HQ.m3u8",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
@@ -535,6 +548,9 @@ EXTRA_LINES = {
     # 天津卫视移动 OTT 线（iptv-org 收录）：海外测速断连，国内宽带
     # 可能可播，末位备选
     "天津卫视": ["http://223.110.245.155/ott.js.chinamobile.com/PLTV/3/224/3221227382/index.m3u8"],
+    # 广西卫视移动 OTT 域名线（BurningC4 收录）：海外测速超时，国内
+    # 宽带可能可播，末位备选
+    "广西卫视": ["http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226549/index.m3u8"],
 }
 # 已证实会串台的入口（2027-01-02 复测曾重定向到 yss 延边卫视流），不再收录
 BLOCKED_URLS = {
@@ -589,6 +605,8 @@ BLOCKED_URLS = {
     "http://tvbox6.icu/tv/mgtv.php?id=287",
     # 星空卫视 8.138 线：302 跳 aad.mp4 广告假线（2027-01-02 实测）
     "http://8.138.7.223/tv/xkws.m3u8",
+    # 广西卫视 bfgd 线：播放列表活、分片主机假活模式（2027-01-02）
+    "http://120.76.248.139/live/bfgd/4200000116.m3u8",
 }
 # 按频道拉黑的串台线模式（URL 含任一子串即对该频道剔除，但对正确频道保留）：
 # 山西/陕西拼音与缩写易混，2027-01-02 抓帧看台标核实：cmsrict G_SHANXI-HQ
@@ -616,6 +634,10 @@ CHANNEL_BLOCKED_PATTERNS = {
     # 北京卫视；63 线 id=sdwshd 音频 mp2 电视端没声音。真山东 AAC 线
     # 见 PINNED_LINES 山东卫视（cmsrict/107/38/192）。
     "山东卫视": ("222.90.21.30:9901/hls/26", "id=sdwshd"),
+    # 广西卫视广告线（2027-01-02 用户本地反馈播广告）：38/107/173/63/
+    # 192/198 同后端 gxwshd 入口全部剔除，防每日聚合排回前面；liangtv
+    # 线分片解码乱码疑加密一并剔除。真节目线见 PINNED_LINES 广西卫视
+    "广西卫视": ("gxwshd", "hlscdn.liangtv.cn"),
 }
 # 频道级单独代理（2027-01-02 用户要求）：直连版 live.txt/live.m3u 中
 # 这些频道的播放地址单独改写为 /p/<base64url> 代理地址（分片缓存、

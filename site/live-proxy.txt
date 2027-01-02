@@ -206,10 +206,8 @@ CGTN阿语,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly8wNDcyLm9yZy9obHMvY2d0b
 广东卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2dkd3NoZC5tM3U4P2F1dGg9dGVzdHB1Yg
 广东卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvZ2R3c2hkLm0zdTg
 广东卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1nZHdzaGQ
-广西卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2d4d3NoZC5tM3U4P2F1dGg9dGVzdHB1Yg
-广西卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvZ3h3c2hkLm0zdTg
-广西卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC43Ni4yNDguMTM5L2xpdmUvYmZnZC80MjAwMDAwMTE2Lm0zdTg
-广西卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE3My4yMDguMjEyLjEzMDo4MTgxLzEwODBwL2d4d3NoZC5tM3U4
+广西卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19HVUFOR1hJLUhRL0dfR1VBTkdYSS1IUS5tM3U4
+广西卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL290dHJycy5obC5jaGluYW1vYmlsZS5jb20vUExUVi84ODg4ODg4OC8yMjQvMzIyMTIyNjU0OS9pbmRleC5tM3U4
 康巴卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzExMC4xODUuMjM3LjE2NDo4ODg4L2hscy8zMC9pbmRleC5tM3U4
 康巴卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzIyMy4xMTAuMjQ1LjEzOS9QTFRWLzQvMjI0LzMyMjEyMjcwMDgvaW5kZXgubTN1OA
 康巴卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM5LjEzNC42NS42NS9vdHRycnMuaGwuY2hpbmFtb2JpbGUuY29tL1BMVFYvODg4ODg4ODgvMjI0LzMyMjEyMjU2NjAvaW5kZXgubTN1OA
