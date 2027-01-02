@@ -125,6 +125,9 @@ CHANNEL_ALIASES = {
     "BRTV Kaku Childrens Channel": "北京卡酷少儿",
     # 哈哈炫动上游写法并存（炫动卡通），合并候选（2027-01-02 修复）
     "炫动卡通": "哈哈炫动",
+    # NewTV 古装剧场上游写法并存（古装剧场/NewTV古装剧场），合并候选
+    # 避免拆条目（2027-01-02 不能播放修复）
+    "古装剧场": "NewTV 古装剧场", "NewTV古装剧场": "NewTV 古装剧场",
 }
 # 候选池扩容频道：上游候选多但失效/假线比例高，默认 cap 6 会把可用线挤在池外
 WIDE_CAP_NAMES = {"凤凰中文", "凤凰资讯", "凤凰香港", "凤凰电影", "金鹰卡通"}
@@ -517,6 +520,25 @@ PINNED_LINES = {
     "广西卫视": [
         "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUANGXI-HQ/G_GUANGXI-HQ.m3u8",
     ],
+    # 亚洲影院（2027-01-02 不能播放修复）：百视通轮播频道，全部上游
+    # 仅 myIPTV IPv6 一条移动 OTT 线（2409:8087 字面地址，用户本地
+    # 无 IPv6 路由播不了，代理实测 1003）。cmsrict 各猜测名
+    # （G_YAZHOU/G_YZYY/G_ASIA 等）均为空播放列表占位，107/38/63
+    # gslb 的 yzyy/yazhou 等入口未配置频道，8.138 跳广告 mp4 假线。
+    # 改用同一 Contentid 的移动域名线 gslbserv.itv.cmvideo.cn
+    # （同华语影院修复格式，IPv4 可达）：海外节点重定向
+    # cache.ott.wasulive 后 403 Edge IP Restricted、代理同样 403，
+    # 故不单独代理，国内宽带应可播，置顶；同 Contentid 的移动
+    # IPv4 主机线第二（海外超时），原 IPv6 线保留末位。
+    # 第三备选 hsyzyy 线（QingYan 公开列表标注亚洲影院）海外实测
+    # h264 720p、分片 8.7~15.8Mbps 可播，但抓帧台标「经典影艺」
+    # 且音频 mp2（电视端可能没声音），仅作保底。bfgd 4200000289
+    # 线播放列表活、分片假活，已拉黑（见 BLOCKED_URLS）。
+    "亚洲影院": [
+        "http://gslbserv.itv.cmvideo.cn/5841816227539527643/1.m3u8?channel-id=wasusyt&Contentid=5841816227539527643&livemode=1&stbId=3",
+        "http://39.134.136.161:6610/000000001000/5841816227539527643/index.m3u8?channel-id=wasusyt&Contentid=5841816227539527643&livemode=1&stbId=3",
+        "http://107.150.60.122/live/hsyzyy.m3u8",
+    ],
     # 华语影院（2027-01-02 不能播放修复）：百视通轮播频道，全部上游
     # 仅 myIPTV IPv6 一条移动 OTT 线（2409:8087 字面地址，用户本地
     # 无 IPv6 路由播不了，代理实测 403）。cmsrict 各猜测名
@@ -564,6 +586,20 @@ PINNED_LINES = {
         "http://111.22.153.159:35455/itv/5000000011000031123.m3u8?cdn=bestzb",
         "http://223.110.245.139/PLTV/4/224/3221226388/index.m3u8",
         "http://home.wwang.pw:35455/itv/5000000011000031123.m3u8?cdn=bestzb",
+    ],
+    # NewTV 古装剧场（2027-01-02 不能播放修复）：原仅 1 条移动 IPv6 线
+    # （用户本地不能播、海外节点断连）。全部上游仅另有同名移动 PLTV
+    # 线（myIPTV 以「古装剧场」收录，已加别名合并）；cmsrict 各猜测名
+    # （G_GUZHUANG/G_GZJC 等）均为空播放列表占位，catvod 线跳 backup
+    # 假线。改用同一 Contentid 的移动域名线 gslbserv.itv.cmvideo.cn
+    # （与上游条目 Contentid 一致，无串台）：海外节点 403 地区限制、
+    # 代理同样 403，故不单独代理，国内宽带应可播，置顶；移动 PLTV
+    # IPv4 线与域名线海外超时（国内可能可播）作第二/三备选，原 IPv6
+    # 线保留末位。
+    "NewTV 古装剧场": [
+        "http://gslbserv.itv.cmvideo.cn/2000000003000000024/1.m3u8?channel-id=hnbblive&Contentid=2000000003000000024&livemode=1&stbId=3",
+        "http://39.134.65.73/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225663/index.m3u8",
+        "http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225663/index.m3u8",
     ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
@@ -665,6 +701,8 @@ BLOCKED_URLS = {
     "http://8.138.7.223/tv/xkws.m3u8",
     # 广西卫视 bfgd 线：播放列表活、分片主机假活模式（2027-01-02）
     "http://120.76.248.139/live/bfgd/4200000116.m3u8",
+    # 亚洲影院 bfgd 线：播放列表活、分片主机假活（2027-01-02 深测）
+    "http://120.76.248.139/live/bfgd/4200000289.m3u8",
     # 嘉佳卡通 8.138 线：302 跳 add.mp4 广告假线（2027-01-02 实测）
     "http://8.138.7.223/tv/jjkt.m3u8",
 }
