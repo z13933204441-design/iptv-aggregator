@@ -30,6 +30,12 @@ SOURCES = [
     ("BurningC4 Chinese-IPTV", "https://raw.githubusercontent.com/BurningC4/Chinese-IPTV/master/TV-IPV4.m3u"),
     # 2027-01-02 收录 YueChan GNTV（实测 160 线可播率 93%、中位约 0.7s）
     ("YueChan GNTV", "https://raw.githubusercontent.com/YueChan/Live/refs/heads/main/GNTV.m3u"),
+    # 2027-01-02 用户 13 条清单逐条检测后收录（抽样可播、公开仓库、无成人/付费破解标记）
+    ("jincg99 tvbox", "https://raw.githubusercontent.com/jincg99/tvbox/main/live.txt"),
+    ("iptv-org 新闻", "https://iptv-org.github.io/iptv/categories/news.m3u"),
+    ("iptv-org cn streams", "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/cn.m3u"),
+    # fanmingming 官网源本节点拉取曾截断（仅解析 15 条），加 GitHub 镜像补全（同源去重）
+    ("fanmingming IPv6 GitHub", "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u"),
 ]
 
 def fetch(url, timeout=25):
