@@ -134,6 +134,9 @@ CHANNEL_ALIASES = {
     # 华语影院上游写法并存（华语影视同为斗鱼 3928 房间解析线），
     # 合并候选避免拆条目（2027-01-02 二次修复）
     "华语影视": "华语影院",
+    # 北京影视上游写法并存（BRTV影视，myIPTV 收录官方 btime 签名线），
+    # 合并候选避免拆条目（2027-01-02 不能播放修复）
+    "BRTV影视": "北京影视",
 }
 # 候选池扩容频道：上游候选多但失效/假线比例高，默认 cap 6 会把可用线挤在池外
 WIDE_CAP_NAMES = {"凤凰中文", "凤凰资讯", "凤凰香港", "凤凰电影", "金鹰卡通"}
@@ -643,6 +646,20 @@ PINNED_LINES = {
         "https://live.metshop.top/huya/11342421",
         "https://live.ottiptv.cc/huya/11342421",
     ],
+    # 北京影视（2027-01-02 不能播放修复，用户称北京电影）：原仅 1 条
+    # 移动 IPv6 线，用户本地无 IPv6 路由播不了。全部上游仅另有
+    # BRTV影视官方 btime 签名线（已过期 403，已加别名合并、测速
+    # 会剔除）；cmsrict 各猜测名均为空占位，107/38 入口未配置
+    # 频道。改用国内线置顶：北邮教育网 btv4（iptv-org 收录同系
+    # btv1/5/8、btv4 为北京影视）、安徽农大教育网 btv4hd、同
+    # PLTV ID 的移动域名线 otttv.bj.chinamobile.com。三线海外
+    # 节点均超时无法验证画面，国内宽带可能可播；原 IPv6 线保留
+    # 其后，移动 ottrrs 域名线末位备选（见 EXTRA_LINES）。
+    "北京影视": [
+        "http://ivi.bupt.edu.cn/hls/btv4.m3u8",
+        "http://iptv.huuc.edu.cn/hls/btv4hd.m3u8",
+        "http://otttv.bj.chinamobile.com/PLTV/88888888/224/3221226433/1.m3u8",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
@@ -691,6 +708,9 @@ EXTRA_LINES = {
     # IPv6 线，末位备选（置顶斗鱼解析线见 PINNED_LINES 华语影院）
     "华语影院": ["http://39.134.136.161:6610/000000001000/5000000011000288005/index.m3u8?channel-id=bestzb&Contentid=5000000011000288005&livemode=1&stbId=3",
                  "http://[2409:8087:5e00:24::2d]:6610/000000001000/1/5000000011000288005/index.m3u8?channel-id=bestzb&Contentid=5000000011000288005&livemode=1&stbId=YanG-1989"],
+    # 北京影视移动 ottrrs 域名线（同 PLTV ID）：海外超时，国内
+    # 宽带可能可播，末位备选
+    "北京影视": ["http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226433/index.m3u8"],
 }
 # 已证实会串台的入口（2027-01-02 复测曾重定向到 yss 延边卫视流），不再收录
 BLOCKED_URLS = {

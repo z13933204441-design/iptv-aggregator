@@ -556,7 +556,11 @@ NewTV 海外剧场,http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com
 功夫电影,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlLm1ldHNob3AudG9wL2h1eWEvMTEzNTI5NDE
 功夫电影,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlLm90dGlwdHYuY2MvaHV5YS8xMTM1Mjk0MQ
 功夫电影,https://iptv-aggregator.pages.dev/p/aHR0cDovL2xpdmUubWV0c2hvcC50b3AvaHV5YS8xMTM1Mjk0MT9jZG49YWxpY2Ru
+北京影视,http://ivi.bupt.edu.cn/hls/btv4.m3u8
+北京影视,http://iptv.huuc.edu.cn/hls/btv4hd.m3u8
+北京影视,http://otttv.bj.chinamobile.com/PLTV/88888888/224/3221226433/1.m3u8
 北京影视,http://[2409:8087:1:20:20::2a]/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226433/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EygquRbh9L0wUPRY53fsZWw%7E_eNUbgU9sJGUcVVduOMKhafLvQUgE_zlz_7pvDimJNO62IynDcU1yYDL1b4Xte8T%2CEND
+北京影视,http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226433/index.m3u8
 华语影院,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlLm90dGlwdHYuY2MvZG91eXUvMzkyOA
 华语影院,https://iptv-aggregator.pages.dev/p/aHR0cDovL3d3dy5nb29kaXB0di5jbHViL2RvdXl1LzM5Mjg
 华语影院,http://111.22.153.159:35455/itv/5000000011000288005.m3u8?cdn=bestzb

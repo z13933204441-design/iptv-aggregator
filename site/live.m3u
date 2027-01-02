@@ -1102,7 +1102,15 @@ https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlLm90dGlwdHYuY2MvaHV5YS8xMTM1
 #EXTINF:-1 group-title="影视",功夫电影 线路3
 https://iptv-aggregator.pages.dev/p/aHR0cDovL2xpdmUubWV0c2hvcC50b3AvaHV5YS8xMTM1Mjk0MT9jZG49YWxpY2Ru
 #EXTINF:-1 group-title="影视",北京影视
+http://ivi.bupt.edu.cn/hls/btv4.m3u8
+#EXTINF:-1 group-title="影视",北京影视 线路2
+http://iptv.huuc.edu.cn/hls/btv4hd.m3u8
+#EXTINF:-1 group-title="影视",北京影视 线路3
+http://otttv.bj.chinamobile.com/PLTV/88888888/224/3221226433/1.m3u8
+#EXTINF:-1 group-title="影视",北京影视 线路4
 http://[2409:8087:1:20:20::2a]/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226433/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EygquRbh9L0wUPRY53fsZWw%7E_eNUbgU9sJGUcVVduOMKhafLvQUgE_zlz_7pvDimJNO62IynDcU1yYDL1b4Xte8T%2CEND
+#EXTINF:-1 group-title="影视",北京影视 线路5
+http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226433/index.m3u8
 #EXTINF:-1 group-title="影视",华语影院
 https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlLm90dGlwdHYuY2MvZG91eXUvMzkyOA
 #EXTINF:-1 group-title="影视",华语影院 线路2
