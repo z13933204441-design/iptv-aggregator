@@ -332,17 +332,20 @@ PINNED_LINES = {
         "http://107.150.60.122/live/nmgws.m3u8",
         "http://38.75.136.137:98/gslb/dsdqpub/nmgws.m3u8?auth=testpub",
     ],
-    # 四川卫视（2027-01-02 不能播放再修复）：cmsrict G_SICHUAN-HQ 置顶后
-    # 用户本地不能播。逐条复测：4 线直连播放列表均 200（cmsrict 683ms、
-    # 38 线 398ms、107 线 647ms、63 线 692ms）；代理版 IP 线 403（Cloudflare
-    # 拦 IP 字面地址），cmsrict 代理偶发 200 多为 530/IncompleteRead 不可靠，
-    # 单独代理也救不了。故 IP 线提前（38 首线）、cmsrict 降末位备选，
-    # 直连版优先。
+    # 四川卫视（2027-01-02 三次修复）：cmsrict 置顶、38 海外 IP 置顶后
+    # 用户本地均不能播。全部上游候选两轮深测（播放列表+分片）：38/107/63
+    # 海外线服务器端均 200 且分片 3~14Mbps，问题在本地宽带到海外后端；
+    # 183.129 国内线抓帧为华数「本频道已停播」测试卡不用，huuc/dzxw
+    # 域名线超时/断连，移动 OTT 等国内 IP 线海外超时无法验证。改用
+    # YueChan 源国内 txiptv 线（120.238，1080p h264、播放列表约 1s、
+    # 分片海外测 1.2~1.5Mbps，国内宽带应更快）置顶首试；cmsrict
+    # 域名线第二且单独走代理（见 PROXY_LINES，代理播放列表/分片实测
+    # 200，偶发 530）；107/63 海外线备选，38 线移除。
     "四川卫视": [
-        "http://38.75.136.137:98/gslb/dsdqpub/scwshd.m3u8?auth=testpub",
+        "http://120.238.84.45:9901/tsfile/live/1058_1.m3u8?key=txiptv&playlive=1&authid=0",
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SICHUAN-HQ/G_SICHUAN-HQ.m3u8",
         "http://107.150.60.122/live/scwshd.m3u8",
         "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=scwshd",
-        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SICHUAN-HQ/G_SICHUAN-HQ.m3u8",
     ],
     # 天津卫视（2027-01-02 卡顿修复）：cmsrict G_TIANJIN-HQ 置顶后用户
     # 反馈卡顿。深测：cmsrict 分片 4MB/10s（约 3.2Mbps 码率）、吞吐
@@ -498,6 +501,15 @@ CHANNEL_BLOCKED_PATTERNS = {
 # 故单独走代理；data.json 仍保留原始地址供测速/排查，live-proxy
 # 全量代理版不变。每日 04:00 自动更新保持。
 PROXY_CHANNELS = {"莲花卫视"}
+
+# 单线单独代理：直连版中仅指定频道的指定线路改写为代理地址，
+# 其余线路保持直连（IP 线经 Cloudflare 代理会被拦，不能整频道代理）。
+# 四川卫视 cmsrict 线直连用户本地不能播，代理实测可播，故单独代理。
+PROXY_LINES = {
+    "四川卫视": {
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SICHUAN-HQ/G_SICHUAN-HQ.m3u8",
+    },
+}
 
 # 陕西广电官网公开直播目录（live.snrtv.com 页面加载的 stream.js）：
 # 频道地址以 AES-128-CBC 混淆下发（key/iv 取 sTV/sRadio 前 16 字符，
@@ -998,14 +1010,14 @@ def main():
                 for i, u in enumerate(c["urls"]):
                     suffix = "" if i == 0 else f" 线路{i+1}"
                     # 频道级单独代理（见 PROXY_CHANNELS）
-                    out_u = proxy_url(u) if c["name"] in PROXY_CHANNELS else u
+                    out_u = proxy_url(u) if c["name"] in PROXY_CHANNELS or u in PROXY_LINES.get(c["name"], ()) else u
                     f.write(f'#EXTINF:-1 group-title="{g}",{c["name"]}{suffix}\n{out_u}\n')
     with open(SITE / "live.txt", "w", encoding="utf-8") as f:
         for g, chs in groups.items():
             f.write(f"{g},#genre#\n")
             for c in chs:
                 for u in c["urls"]:
-                    out_u = proxy_url(u) if c["name"] in PROXY_CHANNELS else u
+                    out_u = proxy_url(u) if c["name"] in PROXY_CHANNELS or u in PROXY_LINES.get(c["name"], ()) else u
                     f.write(f'{c["name"]},{out_u}\n')
     write_proxy_files(groups)
     data = {"updated": now, "total_channels": total, "total_lines": lines, "check": check_info,

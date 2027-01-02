@@ -365,11 +365,13 @@ https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJk
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvamx3c2hkLm0zdTg
 #EXTINF:-1 group-title="卫视",四川卫视
 https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19TSUNIVUFOLUhRL0dfU0lDSFVBTi1IUS5tM3U4
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3Njd3NoZC5tM3U4P2F1dGg9dGVzdHB1Yg,四川卫视 线路2
 #EXTINF:-1 group-title="卫视",四川卫视 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvc2N3c2hkLm0zdTg,四川卫视 线路3
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC4yMzguODQuNDU6OTkwMS90c2ZpbGUvbGl2ZS8xMDU4XzEubTN1OD9rZXk9dHhpcHR2JnBsYXlsaXZlPTEmYXV0aGlkPTA
 #EXTINF:-1 group-title="卫视",四川卫视 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1zY3dzaGQ,四川卫视 线路4
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvc2N3c2hkLm0zdTg
+#EXTINF:-1 group-title="卫视",四川卫视 线路4
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1zY3dzaGQ
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3Njd3NoZC5tM3U4P2F1dGg9dGVzdHB1Yg,四川卫视 线路2
 #EXTINF:-1 group-title="卫视",大湾区卫视
 
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL25md3MubTN1OD9hdXRoPXRlc3RwdWI
