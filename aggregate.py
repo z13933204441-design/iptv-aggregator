@@ -161,17 +161,17 @@ GROUP_ORDER = ["央视","卫视","戏曲","港澳台","地方/专题","体育","
 
 # 频道专属优选线（置顶、豁免测速剔除）：测速节点在海外，国内官方域名线常被
 # 地区限制 403 误剔，但用户国内宽带可播；置顶后播放器先试官方线，失败自动切备选。
-# 三沙卫视：2027-01-02 二次修复。官方 srs.ssws.tv 置顶版用户反馈仍不能播：
-# 官方线海外/代理均 403，用户本地亦未播通，置顶只会拖慢切线。全部上游深查
-# （含 jincg99/iptv-org 新源）仅 8 条候选，实测能播的只有 3 条海外 IP 入口
-# （同一后端 204.12.242.162、1080p 分片正常）；hnntv 官方域名线 403/404、
-# 8.138 线为广告 mp4 假线、nn.7x9d 404、home.wwang 超时，均不可用。
-# 故实测 IP 线置顶先播，官方域名线降为末位备选（见 EXTRA_LINES）。
+# 三沙卫视：2027-01-02 用户要求单独使用代理访问（见 PROXY_CHANNELS）。
+# 域名线置顶先经代理试：安徽农大教育网线、官方 srs.ssws.tv、海南台
+# live2.hnntv.cn。本节点复测代理仍 503/403（地区限制），cmsrict 各猜测名
+# 为空占位、pi.0472 断连、livessws 404、epg.pw 为 no_signal 占位，均无
+# 代理实测可播域名线；代理出口随用户所在机房不同，国内机房可能放行。
+# 3 条海外 IP 真流（1080p）作末位备选见 EXTRA_LINES（IP 线经代理被拦）。
 PINNED_LINES = {
     "三沙卫视": [
-        "http://107.150.60.122/live/ssws.m3u8",
-        "http://38.75.136.137:98/gslb/dsdqpub/ssws.m3u8?auth=testpub",
-        "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ssws",
+        "http://itv.ahau.edu.cn:81/ssws/sd/live.m3u8",
+        "https://srs.ssws.tv/video/sstv-10/index.m3u8",
+        "https://live2.hnntv.cn/srs/tv/ssws.m3u8",
     ],
     # 人间卫视（2027-01-02 卡顿优化）：全部上游只有台湾源站 bltvhd/bltv1 一个
     # 720p 约 2.5Mbps 流，IP 与 streamlock 域名同源。原排序 IP 线首字节略快
@@ -439,14 +439,12 @@ PINNED_LINES = {
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
 # 作末位备选不影响首选；实测线全挂时播放器自动切到它。
 EXTRA_LINES = {
-    # 三沙卫视三次修复（2027-01-02）：IP 线置顶后用户本地仍不能播，扩大
-    # 公开源深查：cmsrict 各猜测名均为空占位、pi.0472 断连、epg.pw 超时、
-    # 45.192 线不可达；IP 线抓帧台标确为三沙卫视 1080p 真流，问题在用户
-    # 宽带到海外后端不通。新增安徽农大教育网域名线（海外/代理 503，
-    # 国内教育网/宽带可能可播）作首备选，官方线仍末位。
-    "三沙卫视": ["http://itv.ahau.edu.cn:81/ssws/sd/live.m3u8",
-                 "https://srs.ssws.tv/video/sstv-10/index.m3u8",
-                 "https://live2.hnntv.cn/srs/tv/ssws.m3u8"],
+    # 三沙卫视末位备选（2027-01-02 单独代理）：3 条海外 IP 入口为同一
+    # 后端 1080p 真流（抓帧台标确为三沙卫视），但用户宽带直连不通、
+    # IP 线经 Cloudflare 代理被拦，仅作域名代理线全挂时的末位兜底。
+    "三沙卫视": ["http://107.150.60.122/live/ssws.m3u8",
+                 "http://38.75.136.137:98/gslb/dsdqpub/ssws.m3u8?auth=testpub",
+                 "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ssws"],
     "凤凰中文": ["http://223.110.245.139/ott.js.chinamobile.com/PLTV/3/224/3221226922/index.m3u8"],
     "凤凰资讯": ["http://223.110.245.167/ott.js.chinamobile.com/PLTV/3/224/3221226923/index.m3u8"],
     "凤凰香港": ["https://epg.pw/stream/5f16dc7fc8aaaed3205516c63e4a8c24bca9dbba1181684244729cf574505b0e.m3u8",
@@ -545,9 +543,10 @@ CHANNEL_BLOCKED_PATTERNS = {
 # 这些频道的播放地址单独改写为 /p/<base64url> 代理地址（分片缓存、
 # 防盗链处理，见 functions/p/[[path]].js），其他频道保持直连。
 # 莲花卫视首线麒麟线直连卡顿、代理版分片实测 11~13Mbps 且可缓存，
-# 故单独走代理；data.json 仍保留原始地址供测速/排查，live-proxy
-# 全量代理版不变。每日 04:00 自动更新保持。
-PROXY_CHANNELS = {"莲花卫视"}
+# 故单独走代理；三沙卫视 2027-01-02 用户要求单独代理访问，域名线
+# 置顶（见 PINNED_LINES 三沙说明）。data.json 仍保留原始地址供
+# 测速/排查，live-proxy 全量代理版不变。每日 04:00 自动更新保持。
+PROXY_CHANNELS = {"莲花卫视", "三沙卫视"}
 
 # 单线单独代理：直连版中仅指定频道的指定线路改写为代理地址，
 # 其余线路保持直连（IP 线经 Cloudflare 代理会被拦，不能整频道代理）。
