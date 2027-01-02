@@ -182,10 +182,6 @@ CCTV-17 农业农村,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-17-H
 海南卫视,http://107.150.60.122/live/lywshd.m3u8
 海南卫视,http://192.151.150.154/live/lywshd.m3u8
 海南卫视,http://45.192.97.170:8880/play/265889.m3u8
-海峡卫视,https://cdn16.123.rr.kg/163189/hxws
-海峡卫视,http://r.jdshipin.com/WtYt3
-海峡卫视,https://live.chinacert.cftest5.cn/cnmg/live/849119120
-海峡卫视,https://7612-5516-affc-d88b.kylintv.tv/live/fjstv_iphone.m3u8
 深圳卫视,http://38.75.136.137:98/gslb/dsdqpub/szwshd.m3u8?auth=testpub
 深圳卫视,http://120.76.248.139/live/bfgd/4200000100.m3u8
 深圳卫视,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=szwshd
