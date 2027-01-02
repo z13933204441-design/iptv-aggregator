@@ -49,3 +49,16 @@ IPv6 线路在测速节点无法验证时保留并排在最后。测速在服务
 ```
 `url` 需为可直连的 mp4/m3u8 直链；只放自有版权或已获授权的内容。
 `enabled: false` 的条目不展示（仓库里有一条示例）。
+
+## 无为电视固定下载页
+- 下载页：https://iptv-aggregator.pages.dev/download/ （`site/download/index.html`）
+- 安装包：`site/download/wuwei-tv.apk`（英文名，避免下载丢 .apk 后缀）
+- 以后每次发布无为电视新版本：把最新 APK 覆盖到 `site/download/wuwei-tv.apk`，
+  并同步更新下载页的版本号/更新日期/大小，推送后 Cloudflare 自动部署。
+- `aggregate.py` 每日只重写 live.txt/live.m3u/index.html/data.json/config.json/custom.json，
+  不删除 `site/download/`；workflow `git add site/` 会保留该目录。
+- 注意：推送通道只支持文本，APK 实际以 base64 存在 `site/download/wuwei-tv.apk.b64`，
+  由 `functions/download/[[path]].js` 解码下发为 `/download/wuwei-tv.apk`。
+  更新新版本时重新生成 .b64（`base64 -w 76 wuwei-tv.apk > wuwei-tv.apk.b64`）一并推送。
+- 分片：.b64 按 700KB 切为 wuwei-tv.apk.b64.part00… 逐个推送（单次推送体积受限，整包会 413），
+  Function 按序拼接；更新时删旧分片、重新切分推送（分片数变化时注意清理多余旧分片）。
