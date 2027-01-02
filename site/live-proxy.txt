@@ -190,9 +190,10 @@ CGTN阿语,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly8wNDcyLm9yZy9obHMvY2d0b
 大湾区卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvbmZ3cy5tM3U4
 大湾区卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUvbmZ3cy5tM3U4
 大湾区卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1uZndz
-天津卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19USUFOSklOLUhRL0dfVElBTkpJTi1IUS5tM3U4
-天津卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzguMTM4LjcuMjIzL3NvL3Rvb2wvbGl2ZS8yMDI2MTIwNTA4MjI0MV8wMDAxOC5tM3U4
+天津卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3Rqd3NoZC5tM3U4P2F1dGg9dGVzdHB1Yg
 天津卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvdGp3c2hkLm0zdTg
+天津卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD10andzaGQ
+天津卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19USUFOSklOLUhRL0dfVElBTkpJTi1IUS5tM3U4
 宁夏卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19OSU5HWElBL0dfTklOR1hJQS5tM3U4
 宁夏卫视,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9obHMubmluZ3hpYWh1YW5naGV5dW4uY29tL2xpdmUvbnh3czFNLm0zdTg
 宁夏卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzExMi4xMjMuMjQzLjM3OjUwMDg1L3RzZmlsZS9saXZlLzAxMjVfMS5tM3U4P2tleT10eGlwdHYmcGxheWxpdmU9MCZhdXRoaWQ9MA

@@ -344,14 +344,18 @@ PINNED_LINES = {
         "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=scwshd",
         "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SICHUAN-HQ/G_SICHUAN-HQ.m3u8",
     ],
-    # 天津卫视（2027-01-02 用户指定顺序）：原顺序 8.138 线、107 线、
-    # cmsrict G_TIANJIN-HQ 国内 CDN 域名线（第三条）；用户反馈第三条
-    # 能播放，要求排到首线，其余顺延。PINNED 置顶豁免测速剔除，
-    # 每日 04:00 自动更新保持此顺序。
+    # 天津卫视（2027-01-02 卡顿修复）：cmsrict G_TIANJIN-HQ 置顶后用户
+    # 反馈卡顿。深测：cmsrict 分片 4MB/10s（约 3.2Mbps 码率）、吞吐
+    # 3.1~9.5Mbps 波动贴着码率，是卡顿源；代理版实测 530/IncompleteRead
+    # 不可靠，单独代理救不了。38/107/63 三线同后端 1080p、分片吞吐
+    # 14~18Mbps 稳定（38 线抓帧台标「天津」无串台），提前置顶；
+    # cmsrict 降末位备选（本地能播保底）；8.138 线 IncompleteRead
+    # 时好时坏已剔除。每日 04:00 自动更新保持此顺序，直连版优先。
     "天津卫视": [
-        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_TIANJIN-HQ/G_TIANJIN-HQ.m3u8",
-        "http://8.138.7.223/so/tool/live/20261205082241_00018.m3u8",
+        "http://38.75.136.137:98/gslb/dsdqpub/tjwshd.m3u8?auth=testpub",
         "http://107.150.60.122/live/tjwshd.m3u8",
+        "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=tjwshd",
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_TIANJIN-HQ/G_TIANJIN-HQ.m3u8",
     ],
     # 农林卫视（2027-01-02 不能播放修复）：原仅 2 线，首线 120.76 bfgd
     # 播放列表活但分片主机 httplive.slave.bfgd.com.cn 断连 EOF（ffprobe
