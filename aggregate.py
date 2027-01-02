@@ -572,7 +572,16 @@ PINNED_LINES = {
     # 且音频 mp2（电视端可能没声音）。2027-01-02 用户要求原 3 号线
     # （hsyzyy）排首线，移动域名线/IPv4 主机线顺延备选。bfgd
     # 4200000289 线播放列表活、分片假活，已拉黑（见 BLOCKED_URLS）。
+    # 2027-01-02 二次修复：用户反馈 107 线首线本地仍不能播放。
+    # 全上游重搜（myIPTV/zbds/junhong/jincg99/Guovin/QingYan/mavin）
+    # 仅新增 QingYan 国内优选收录的同后端另一主机
+    # 192.187.124.34:81 hsyzyy 线：海外实测播放列表 200、ffprobe
+    # h264 720p+mp2（同 107 线节目，电视端可能没声音），置顶首试；
+    # 107 线顺延第二，移动域名线/IPv4 主机线/IPv6 线备选不变。
+    # 两条 hsyzyy 均为 IP 线，经 Cloudflare 代理实测 403，故不单独
+    # 代理；斗鱼/虎牙无亚洲影院房间解析线。
     "亚洲影院": [
+        "http://192.187.124.34:81/live/hsyzyy.m3u8",
         "http://107.150.60.122/live/hsyzyy.m3u8",
         "http://gslbserv.itv.cmvideo.cn/5841816227539527643/1.m3u8?channel-id=wasusyt&Contentid=5841816227539527643&livemode=1&stbId=3",
         "http://39.134.136.161:6610/000000001000/5841816227539527643/index.m3u8?channel-id=wasusyt&Contentid=5841816227539527643&livemode=1&stbId=3",
