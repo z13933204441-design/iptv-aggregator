@@ -439,6 +439,13 @@ CHANNEL_BLOCKED_PATTERNS = {
     # 不经候选采集，不受此拉黑影响）
     "莲花卫视": ("skygo.mn",),
 }
+# 频道级单独代理（2027-01-02 用户要求）：直连版 live.txt/live.m3u 中
+# 这些频道的播放地址单独改写为 /p/<base64url> 代理地址（分片缓存、
+# 防盗链处理，见 functions/p/[[path]].js），其他频道保持直连。
+# 莲花卫视首线麒麟线直连卡顿、代理版分片实测 11~13Mbps 且可缓存，
+# 故单独走代理；data.json 仍保留原始地址供测速/排查，live-proxy
+# 全量代理版不变。每日 04:00 自动更新保持。
+PROXY_CHANNELS = {"莲花卫视"}
 
 
 CHECK = os.environ.get("CHECK", "1") != "0"
@@ -861,13 +868,16 @@ def main():
             for c in chs:
                 for i, u in enumerate(c["urls"]):
                     suffix = "" if i == 0 else f" 线路{i+1}"
-                    f.write(f'#EXTINF:-1 group-title="{g}",{c["name"]}{suffix}\n{u}\n')
+                    # 频道级单独代理（见 PROXY_CHANNELS）
+                    out_u = proxy_url(u) if c["name"] in PROXY_CHANNELS else u
+                    f.write(f'#EXTINF:-1 group-title="{g}",{c["name"]}{suffix}\n{out_u}\n')
     with open(SITE / "live.txt", "w", encoding="utf-8") as f:
         for g, chs in groups.items():
             f.write(f"{g},#genre#\n")
             for c in chs:
                 for u in c["urls"]:
-                    f.write(f'{c["name"]},{u}\n')
+                    out_u = proxy_url(u) if c["name"] in PROXY_CHANNELS else u
+                    f.write(f'{c["name"]},{out_u}\n')
     write_proxy_files(groups)
     data = {"updated": now, "total_channels": total, "total_lines": lines, "check": check_info,
             "groups": {g: len(v) for g, v in groups.items()},

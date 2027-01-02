@@ -513,15 +513,15 @@ http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gswshd
 #EXTINF:-1 group-title="卫视",甘肃卫视 线路4
 https://live.gstv.com.cn/live/oxfhvoy.m3u8
 #EXTINF:-1 group-title="卫视",莲花卫视
-https://h5cdn3.kylintv.tv/live/lotustv_iphone.m3u8
+https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9oNWNkbjMua3lsaW50di50di9saXZlL2xvdHVzdHZfaXBob25lLm0zdTg
 #EXTINF:-1 group-title="卫视",莲花卫视 线路2
-http://live-hls.macaulotustv.com/lotustv/macaulotustv.m3u8
+https://iptv-aggregator.pages.dev/p/aHR0cDovL2xpdmUtaGxzLm1hY2F1bG90dXN0di5jb20vbG90dXN0di9tYWNhdWxvdHVzdHYubTN1OA
 #EXTINF:-1 group-title="卫视",莲花卫视 线路3
-http://push.cdn1.hls123.de:8080/streams/8nsrl4s4evv/index.m3u8
+https://iptv-aggregator.pages.dev/p/aHR0cDovL3B1c2guY2RuMS5obHMxMjMuZGU6ODA4MC9zdHJlYW1zLzhuc3JsNHM0ZXZ2L2luZGV4Lm0zdTg
 #EXTINF:-1 group-title="卫视",莲花卫视 线路4
-https://cdn4.skygo.mn/live/disk1/Lotus/HLSv3-FTA/Lotus.m3u8
+https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9jZG40LnNreWdvLm1uL2xpdmUvZGlzazEvTG90dXMvSExTdjMtRlRBL0xvdHVzLm0zdTg
 #EXTINF:-1 group-title="卫视",莲花卫视 线路5
-https://cdn1.skygo.mn/live/disk1/Lotus/HLSv3-FTA/Lotus.m3u8
+https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9jZG4xLnNreWdvLm1uL2xpdmUvZGlzazEvTG90dXMvSExTdjMtRlRBL0xvdHVzLm0zdTg
 #EXTINF:-1 group-title="卫视",西藏卫视
 https://live.264788.xyz/channel/xizangweishi?streamid=4b4e8ea919f1cfd5e43deed1d1675251&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
 #EXTINF:-1 group-title="卫视",西藏卫视 线路2
