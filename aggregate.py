@@ -359,18 +359,19 @@ PINNED_LINES = {
         "http://107.150.60.122/live/scwshd.m3u8",
         "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=scwshd",
     ],
-    # 天津卫视（2027-01-02 卡顿修复）：cmsrict G_TIANJIN-HQ 置顶后用户
-    # 反馈卡顿。深测：cmsrict 分片 4MB/10s（约 3.2Mbps 码率）、吞吐
-    # 3.1~9.5Mbps 波动贴着码率，是卡顿源；代理版实测 530/IncompleteRead
-    # 不可靠，单独代理救不了。38/107/63 三线同后端 1080p、分片吞吐
-    # 14~18Mbps 稳定（38 线抓帧台标「天津」无串台），提前置顶；
-    # cmsrict 降末位备选（本地能播保底）；8.138 线 IncompleteRead
-    # 时好时坏已剔除。每日 04:00 自动更新保持此顺序，直连版优先。
+    # 天津卫视（2027-01-02 广告修复）：38/107/63 三线同为海外 gslb
+    # 后端（tjwshd 入口），卡顿修复时置顶后用户本地反馈播广告/贴片
+    # 循环（服务器节点抓帧为真节目，疑按国内 IP 插播广告），三线
+    # 全部剔除并按频道拉黑 tjwshd（见 CHANNEL_BLOCKED_PATTERNS），
+    # 防每日聚合排回。改回 cmsrict G_TIANJIN-HQ 国内 CDN 域名线
+    # 置顶：用户此前确认能播放，抓帧台标「天津」真节目《群英会》、
+    # h264 1920x1080+aac、播放列表带实时 PDT、分片吞吐复测约
+    # 9Mbps（码率约 3.3Mbps）；第二线 txiptv 国内线（112.123，
+    # h264 1080p+mp2、抓帧同为天津真节目），移动 OTT 线末位备选
+    # 见 EXTRA_LINES。每日 04:00 自动更新保持此顺序，直连版优先。
     "天津卫视": [
-        "http://38.75.136.137:98/gslb/dsdqpub/tjwshd.m3u8?auth=testpub",
-        "http://107.150.60.122/live/tjwshd.m3u8",
-        "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=tjwshd",
         "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_TIANJIN-HQ/G_TIANJIN-HQ.m3u8",
+        "http://112.123.243.37:50085/tsfile/live/0128_1.m3u8?key=txiptv&playlive=0&authid=0",
     ],
     # 农林卫视（2027-01-02 不能播放修复）：原仅 2 线，首线 120.76 bfgd
     # 播放列表活但分片主机 httplive.slave.bfgd.com.cn 断连 EOF（ffprobe
@@ -468,6 +469,15 @@ PINNED_LINES = {
         "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gswshd",
         "https://live.gstv.com.cn/live/oxfhvoy.m3u8",
     ],
+    # 西藏卫视（2027-01-02 用户指定顺序）：原顺序 264788 线、bfgd 线、
+    # 112 txiptv 线、38 线；用户要求 4 号线（38 线）排首线，其余顺延。
+    # PINNED 置顶豁免测速剔除，每日 04:00 自动更新保持此顺序。
+    "西藏卫视": [
+        "http://38.75.136.137:98/gslb/dsdqpub/xzws.m3u8?auth=testpub",
+        "https://live.264788.xyz/channel/xizangweishi?streamid=4b4e8ea919f1cfd5e43deed1d1675251&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+        "http://120.76.248.139/live/bfgd/4200000121.m3u8",
+        "http://112.27.5.218:9901/tsfile/live/0111_1.m3u8?key=txiptv&playlive=1&authid=0",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
@@ -507,6 +517,9 @@ EXTRA_LINES = {
     # 可能可播，末位备选
     "北京卡酷少儿": ["http://221.120.140.115:8000/play/a01f",
                      "http://rrs01.hw.gmcc.net:8088/PLTV/81/224/3221226677/1.m3u8"],
+    # 天津卫视移动 OTT 线（iptv-org 收录）：海外测速断连，国内宽带
+    # 可能可播，末位备选
+    "天津卫视": ["http://223.110.245.155/ott.js.chinamobile.com/PLTV/3/224/3221227382/index.m3u8"],
 }
 # 已证实会串台的入口（2027-01-02 复测曾重定向到 yss 延边卫视流），不再收录
 BLOCKED_URLS = {
@@ -575,6 +588,10 @@ CHANNEL_BLOCKED_PATTERNS = {
     # 安徽卫视 mp2 音频线（电视端解不了没声音，2027-01-02 ffprobe
     # 实测）：107 与 63 入口音频为 mp2，AAC 线见 PINNED_LINES 安徽卫视
     "安徽卫视": ("107.150.60.122/live/ahwshd", "id=ahwshd"),
+    # 天津卫视广告线（2027-01-02 用户本地反馈播广告/贴片循环）：
+    # 38/107/63 同后端 tjwshd 入口全部剔除，防每日聚合排回前面；
+    # 真节目线见 PINNED_LINES 天津卫视（cmsrict+txiptv）
+    "天津卫视": ("tjwshd",),
 }
 # 频道级单独代理（2027-01-02 用户要求）：直连版 live.txt/live.m3u 中
 # 这些频道的播放地址单独改写为 /p/<base64url> 代理地址（分片缓存、

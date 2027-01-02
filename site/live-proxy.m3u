@@ -382,11 +382,9 @@ https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJk
 #EXTINF:-1 group-title="卫视",天津卫视
 https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19USUFOSklOLUhRL0dfVElBTkpJTi1IUS5tM3U4
 #EXTINF:-1 group-title="卫视",天津卫视 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3Rqd3NoZC5tM3U4P2F1dGg9dGVzdHB1Yg
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzExMi4xMjMuMjQzLjM3OjUwMDg1L3RzZmlsZS9saXZlLzAxMjhfMS5tM3U4P2tleT10eGlwdHYmcGxheWxpdmU9MCZhdXRoaWQ9MA
 #EXTINF:-1 group-title="卫视",天津卫视 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvdGp3c2hkLm0zdTg
-#EXTINF:-1 group-title="卫视",天津卫视 线路4
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD10andzaGQ
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzIyMy4xMTAuMjQ1LjE1NS9vdHQuanMuY2hpbmFtb2JpbGUuY29tL1BMVFYvMy8yMjQvMzIyMTIyNzM4Mi9pbmRleC5tM3U4
 #EXTINF:-1 group-title="卫视",宁夏卫视
 https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19OSU5HWElBL0dfTklOR1hJQS5tM3U4
 #EXTINF:-1 group-title="卫视",宁夏卫视 线路2
@@ -532,13 +530,13 @@ https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9jZG40LnNreWdvLm1uL2xpdmUvZGlzazEv
 #EXTINF:-1 group-title="卫视",莲花卫视 线路5
 https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9jZG4xLnNreWdvLm1uL2xpdmUvZGlzazEvTG90dXMvSExTdjMtRlRBL0xvdHVzLm0zdTg
 #EXTINF:-1 group-title="卫视",西藏卫视
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlLjI2NDc4OC54eXovY2hhbm5lbC94aXphbmd3ZWlzaGk_c3RyZWFtaWQ9NGI0ZThlYTkxOWYxY2ZkNWU0M2RlZWQxZDE2NzUyNTEmbGl2ZWtleT0wMVdnT1I0MXJyaU1tTWt6TnNkMFVvYXhKUndldFpkeEl2dFZr
-#EXTINF:-1 group-title="卫视",西藏卫视 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC43Ni4yNDguMTM5L2xpdmUvYmZnZC80MjAwMDAwMTIxLm0zdTg
-#EXTINF:-1 group-title="卫视",西藏卫视 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzExMi4yNy41LjIxODo5OTAxL3RzZmlsZS9saXZlLzAxMTFfMS5tM3U4P2tleT10eGlwdHYmcGxheWxpdmU9MSZhdXRoaWQ9MA
-#EXTINF:-1 group-title="卫视",西藏卫视 线路4
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3h6d3MubTN1OD9hdXRoPXRlc3RwdWI
+#EXTINF:-1 group-title="卫视",西藏卫视 线路2
+https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlLjI2NDc4OC54eXovY2hhbm5lbC94aXphbmd3ZWlzaGk_c3RyZWFtaWQ9NGI0ZThlYTkxOWYxY2ZkNWU0M2RlZWQxZDE2NzUyNTEmbGl2ZWtleT0wMVdnT1I0MXJyaU1tTWt6TnNkMFVvYXhKUndldFpkeEl2dFZr
+#EXTINF:-1 group-title="卫视",西藏卫视 线路3
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC43Ni4yNDguMTM5L2xpdmUvYmZnZC80MjAwMDAwMTIxLm0zdTg
+#EXTINF:-1 group-title="卫视",西藏卫视 线路4
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzExMi4yNy41LjIxODo5OTAxL3RzZmlsZS9saXZlLzAxMTFfMS5tM3U4P2tleT10eGlwdHYmcGxheWxpdmU9MSZhdXRoaWQ9MA
 #EXTINF:-1 group-title="卫视",贵州卫视
 https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlLjI2NDc4OC54eXovY2hhbm5lbC9ndWl6aG91d2Vpc2hpP3N0cmVhbWlkPTA5MWJkNTllYTAzMTk4OTgzOWMyMzQ1OWJiOGNjOWQ0JmxpdmVrZXk9MDFXZ09SNDFycmlNbU1rek5zZDBVb2F4SlJ3ZXRaZHhJdnRWaw
 #EXTINF:-1 group-title="卫视",贵州卫视 线路2
