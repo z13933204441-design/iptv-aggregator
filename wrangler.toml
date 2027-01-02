@@ -2,3 +2,8 @@ name = "iptv-aggregator"
 compatibility_date = "2026-01-01"
 # Cloudflare Pages 静态部署：输出目录 site/
 pages_build_output_dir = "site"
+
+# 无为电视登录/会员 AUTH_KV（KV 命名空间 wuwei-auth）
+[[kv_namespaces]]
+binding = "AUTH_KV"
+id = "f6a0c2a34e56452fa1bb2d880b99f2f1"

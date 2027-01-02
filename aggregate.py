@@ -24,6 +24,10 @@ SOURCES = [
     ("myIPTV IPv6", "https://raw.githubusercontent.com/suxuang/myIPTV/refs/heads/main/ipv6.m3u"),
     ("zbds IPv4", "https://live.zbds.top/tv/iptv4.txt"),
     ("junhong044 tvbox", "https://cdn.jsdelivr.net/gh/junhong044/tvbox-ysc-config@main/output/live.txt"),
+    # 2027-01-02 整合新增可用公开源（实测 200；fanmingming IPv4 已 404 不加）
+    ("Guovin IPv6", "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv6/result.m3u"),
+    ("hujingguang ChinaIPTV", "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"),
+    ("BurningC4 Chinese-IPTV", "https://raw.githubusercontent.com/BurningC4/Chinese-IPTV/master/TV-IPV4.m3u"),
 ]
 
 def fetch(url, timeout=25):
@@ -79,8 +83,15 @@ SAT = ["湖南卫视","浙江卫视","江苏卫视","东方卫视","北京卫视
        "西藏卫视","内蒙古卫视","广西卫视","云南卫视","贵州卫视","海南卫视","东南卫视",
        "江西卫视","兵团卫视","延边卫视","三沙卫视","厦门卫视","康巴卫视","安多卫视"]
 
+OPERA = re.compile(
+    r"戏曲|梨园|豫剧|越剧|京剧|黄梅戏|秦腔|曲艺|评剧|晋剧|川剧|昆曲|粤剧|潮剧|"
+    r"梆子|二人转|蒲剧|吕剧|花鼓戏|湘剧|汉剧|祁剧|赣剧|婺剧|绍剧|淮剧|扬剧|"
+    r"锡剧|沪剧|闽剧|歌仔戏|高甲戏|采茶戏|二人台|七彩戏剧|CCTV-?11(?!\d)", re.I)
+
 def classify(name, hint):
     n, h = name, (hint or "")
+    if OPERA.search(n):
+        return "戏曲"
     if CCTV.search(n):
         return "央视"
     if any(s in n for s in SAT) or "卫视" in n:
@@ -95,7 +106,7 @@ def classify(name, hint):
         return "少儿动漫"
     if re.search(r"新闻|资讯|NEWS|CNN|BBC|半岛|今日|财经", n, re.I):
         return "新闻财经"
-    if re.search(r"音乐|MTV|演唱|戏曲|梨园|曲艺|综艺|娱乐|生活|美食|旅游|时尚|健康|养生", n, re.I):
+    if re.search(r"音乐|MTV|演唱|综艺|娱乐|生活|美食|旅游|时尚|健康|养生", n, re.I):
         return "综艺生活"
     if re.search(r"省|市|县|区|地方|都市|民生|公共|综合|科教|教育|农业|农村|法治|军事|国防|纪实|纪录|探索|地理|历史|文化|人文", n):
         return "地方/专题"
@@ -103,7 +114,7 @@ def classify(name, hint):
         return "国际"
     return "其他"
 
-GROUP_ORDER = ["央视","卫视","港澳台","地方/专题","体育","影视","少儿动漫","新闻财经","综艺生活","国际","其他"]
+GROUP_ORDER = ["央视","卫视","戏曲","港澳台","地方/专题","体育","影视","少儿动漫","新闻财经","综艺生活","国际","其他"]
 
 
 CHECK = os.environ.get("CHECK", "1") != "0"
@@ -241,6 +252,11 @@ def main():
                 continue
             if name.startswith("http") or "://" in name:
                 continue
+            # 戏曲频道名归一：CCTV11 各种写法合并为一条，梨园频道并入梨园
+            if re.search(r"CCTV-?11(?!\d)", name, re.I):
+                name = "CCTV-11 戏曲"
+            elif name.strip() == "梨园频道":
+                name = "梨园"
             group = classify(name, hint)
             # 国际分组恢复：只保留测速实测通过的频道（见 check_channels 严格过滤）
             seen_url.add(u)
