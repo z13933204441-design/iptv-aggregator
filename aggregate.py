@@ -118,6 +118,11 @@ CHANNEL_ALIASES = {
     # Cartoon 此前被 classify 判「国际」整组剔除，中文名候选又多为死线，
     # 导致频道缺失；别名归一后归少儿动漫组（classify 含金鹰卡通）。
     "Golden Eagle Cartoon": "金鹰卡通",
+    # 北京卡酷少儿上游写法并存（卡酷少儿/卡酷动画/BRTV卡酷少儿/英文名），
+    # 合并候选避免拆条目（2027-01-02 不能播放修复）
+    "卡酷少儿": "北京卡酷少儿", "卡酷动画": "北京卡酷少儿",
+    "BRTV卡酷少儿": "北京卡酷少儿",
+    "BRTV Kaku Childrens Channel": "北京卡酷少儿",
 }
 # 候选池扩容频道：上游候选多但失效/假线比例高，默认 cap 6 会把可用线挤在池外
 WIDE_CAP_NAMES = {"凤凰中文", "凤凰资讯", "凤凰香港", "凤凰电影", "金鹰卡通"}
@@ -412,6 +417,23 @@ PINNED_LINES = {
     "金鹰卡通": [
         "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JINYING/G_JINYING.m3u8",
     ],
+    # 北京卡酷少儿（2027-01-02 不能播放修复）：原仅 3 线，首线海外 IP
+    # 107 线用户本地不能播，后两条 IPv6 未验证线。全上游候选深测：
+    # zby TLS 握手失败、rrs01.hw.gmcc/home.wwang/ottrrs 域名线海外
+    # 超时（国内可能可播，作末位备选见 EXTRA_LINES）、brtvcloud
+    # 官方域名线 403、咪咕 token 线不收。cmsrict G_KAKU（无 -HQ 后缀
+    # 为真实流，G_KAKU-HQ/G_BTVKK 等变体均为空占位）国内 CDN 域名线
+    # h264 720x576、分片吞吐约 5.4Mbps、抓帧台标「BRTV KAKU少儿」
+    # 无串台、代理版实测 200，置顶；107/38/63 海外 IP 线（1080p
+    # 分片实测正常）备选。221.120 国内 IP 线为无扩展名 TS 流
+    # （mpeg2 720x576、抓帧台标同为卡酷少儿），电视端默认按 HLS
+    # 处理可能识别失败，作末位备选见 EXTRA_LINES。
+    "北京卡酷少儿": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_KAKU/G_KAKU.m3u8",
+        "http://107.150.60.122/live/btvkk.m3u8",
+        "http://38.75.136.137:98/gslb/dsdqpub/btvkk.m3u8?auth=testpub",
+        "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=btvkk",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
@@ -448,6 +470,11 @@ EXTRA_LINES = {
     # 金鹰卡通移动 OTT 线（iptv-org 收录）：海外测速超时，国内宽带
     # 可能可播，末位备选
     "金鹰卡通": ["http://223.110.245.145/ott.js.chinamobile.com/PLTV/3/224/3221226303/index.m3u8"],
+    # 北京卡酷少儿备选：221.120 国内 IP 无扩展名 TS 线与移动域名线
+    # （rrs01.hw.gmcc/ottrrs.hl.chinamobile）海外超时，国内宽带
+    # 可能可播，末位备选
+    "北京卡酷少儿": ["http://221.120.140.115:8000/play/a01f",
+                     "http://rrs01.hw.gmcc.net:8088/PLTV/81/224/3221226677/1.m3u8"],
 }
 # 已证实会串台的入口（2027-01-02 复测曾重定向到 yss 延边卫视流），不再收录
 BLOCKED_URLS = {
