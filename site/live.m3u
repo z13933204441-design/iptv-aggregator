@@ -290,11 +290,13 @@ https://srs.ssws.tv/video/sstv-10/index.m3u8
 #EXTINF:-1 group-title="卫视",三沙卫视 线路5
 https://live2.hnntv.cn/srs/tv/ssws.m3u8
 #EXTINF:-1 group-title="卫视",东南卫视
-http://120.76.248.139/live/bfgd/4200000483.m3u8
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGNAN-HQ/G_DONGNAN-HQ.m3u8
 #EXTINF:-1 group-title="卫视",东南卫视 线路2
-http://107.150.60.122/live/dnwshd.m3u8
+http://live.zohi.tv/video/s10001-fztv-3/index.m3u8
 #EXTINF:-1 group-title="卫视",东南卫视 线路3
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dnwshd
+http://107.150.60.122/live/dnwshd.m3u8
+#EXTINF:-1 group-title="卫视",东南卫视 线路4
+http://38.75.136.137:98/gslb/dsdqpub/dnwshd.m3u8?auth=testpub
 #EXTINF:-1 group-title="卫视",东方卫视
 http://107.150.60.122/live/dfwshd.m3u8
 #EXTINF:-1 group-title="卫视",东方卫视 线路2

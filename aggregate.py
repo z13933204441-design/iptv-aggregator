@@ -184,6 +184,16 @@ PINNED_LINES = {
         "http://107.150.60.122/live/sdwshd.m3u8",
         "http://222.90.21.30:9901/hls/26/index.m3u8",
     ],
+    # 东南卫视（2027-01-02 不能播放修复）：原首线 120.76 bfgd 播放列表活着
+    # 但分片主机 httplive.slave.bfgd.com.cn 超时/吞吐仅 1.4Mbps（假活线，
+    # 已拉黑），其余为海外 IP 线用户本地不能播。全上游 20 条候选两轮深测
+    # （分片吞吐+ffprobe）：cmsrict 域名线 1080p h264（国内 CDN、可走代理）
+    # 置顶，zohi.tv 福建官方域名线 1080p、107 线吞吐 10~15Mbps 备选。
+    "东南卫视": [
+        "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGNAN-HQ/G_DONGNAN-HQ.m3u8",
+        "http://live.zohi.tv/video/s10001-fztv-3/index.m3u8",
+        "http://107.150.60.122/live/dnwshd.m3u8",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
@@ -212,6 +222,8 @@ BLOCKED_URLS = {
     "https://live.264788.xyz/channel/shanxiweishi?streamid=eeb7d60ca6e0db131ea7a092a3cd28d2&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
     # 山东卫视 bfgd 线：播放列表活、分片主机超时假活（2027-01-02 深测）
     "http://120.76.248.139/live/bfgd/4200000099.m3u8",
+    # 东南卫视 bfgd 线：同上假活（2027-01-02 深测分片超时）
+    "http://120.76.248.139/live/bfgd/4200000483.m3u8",
 }
 
 
