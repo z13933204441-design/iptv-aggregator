@@ -471,6 +471,17 @@ PINNED_LINES = {
         "http://173.208.212.130:8181/720p/ahws.m3u8",
         "http://38.75.136.137:98/gslb/dsdqpub/ahwshd.m3u8?auth=testpub",
     ],
+    # 吉林卫视（2027-01-02 没有声音修复）：原首线 63 线与 107/38 线
+    # ffprobe 音频均为 mp2，电视端 ExoPlayer/MediaCodec 多不支持解码
+    # （同安徽/西藏卫视），有画面没声音，已按频道拉黑 jlwshd 入口
+    # （见 CHANNEL_BLOCKED_PATTERNS）。cmsrict G_JILIN-HQ 国内 CDN 线
+    # h264 1920x1080+aac 48kHz、抓帧台标「吉林卫视」无串台，http 版
+    # 置顶（代理兼容性更好）、https 版第二备选。PINNED 豁免测速剔除，
+    # 每日 04:00 自动更新保持此顺序。
+    "吉林卫视": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JILIN-HQ/G_JILIN-HQ.m3u8",
+        "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JILIN-HQ/G_JILIN-HQ.m3u8",
+    ],
     # 深圳卫视（2027-01-02 用户指定顺序）：原顺序 bfgd 线、38 线；
     # 用户要求 2 号线（38 线）排首线，其余顺延。PINNED 置顶豁免
     # 测速剔除，每日 04:00 自动更新保持此顺序。
@@ -802,6 +813,10 @@ CHANNEL_BLOCKED_PATTERNS = {
     # 安徽卫视 mp2 音频线（电视端解不了没声音，2027-01-02 ffprobe
     # 实测）：107 与 63 入口音频为 mp2，AAC 线见 PINNED_LINES 安徽卫视
     "安徽卫视": ("107.150.60.122/live/ahwshd", "id=ahwshd"),
+    # 吉林卫视 mp2 音频线（电视端解不了没声音，2027-01-02 ffprobe
+    # 实测）：63/107/38 的 jlwshd 入口音频均为 mp2，AAC 线见
+    # PINNED_LINES 吉林卫视（cmsrict G_JILIN-HQ）
+    "吉林卫视": ("jlwshd",),
     # 天津卫视广告线（2027-01-02 用户本地反馈播广告/贴片循环）：
     # 38/107/63 同后端 tjwshd 入口全部剔除，防每日聚合排回前面；
     # 真节目线见 PINNED_LINES 天津卫视（cmsrict+txiptv）
