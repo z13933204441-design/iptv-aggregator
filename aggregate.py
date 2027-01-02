@@ -533,14 +533,15 @@ PINNED_LINES = {
     # cache.ott.wasulive 后 403 Edge IP Restricted、代理同样 403，
     # 故不单独代理，国内宽带应可播，置顶；同 Contentid 的移动
     # IPv4 主机线第二（海外超时），原 IPv6 线保留末位。
-    # 第三备选 hsyzyy 线（QingYan 公开列表标注亚洲影院）海外实测
+    # hsyzyy 线（QingYan 公开列表标注亚洲影院）海外实测
     # h264 720p、分片 8.7~15.8Mbps 可播，但抓帧台标「经典影艺」
-    # 且音频 mp2（电视端可能没声音），仅作保底。bfgd 4200000289
-    # 线播放列表活、分片假活，已拉黑（见 BLOCKED_URLS）。
+    # 且音频 mp2（电视端可能没声音）。2027-01-02 用户要求原 3 号线
+    # （hsyzyy）排首线，移动域名线/IPv4 主机线顺延备选。bfgd
+    # 4200000289 线播放列表活、分片假活，已拉黑（见 BLOCKED_URLS）。
     "亚洲影院": [
+        "http://107.150.60.122/live/hsyzyy.m3u8",
         "http://gslbserv.itv.cmvideo.cn/5841816227539527643/1.m3u8?channel-id=wasusyt&Contentid=5841816227539527643&livemode=1&stbId=3",
         "http://39.134.136.161:6610/000000001000/5841816227539527643/index.m3u8?channel-id=wasusyt&Contentid=5841816227539527643&livemode=1&stbId=3",
-        "http://107.150.60.122/live/hsyzyy.m3u8",
     ],
     # 华语影院（2027-01-02 不能播放修复）：百视通轮播频道，全部上游
     # 仅 myIPTV IPv6 一条移动 OTT 线（2409:8087 字面地址，用户本地
