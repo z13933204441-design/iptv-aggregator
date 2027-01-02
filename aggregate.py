@@ -2,7 +2,7 @@
 """IPTV 公开直播源聚合：抓取公开免费 m3u/txt -> 去重 -> 分组 -> 输出 live.m3u/live.txt/index.html
 仅聚合公开可获取的免费/公共源，不破解、不抓取付费加密频道。版权归原播出方，仅供个人学习。
 零依赖，python3 aggregate.py 即可重复运行刷新。"""
-import json, os, re, ssl, statistics, sys, time, urllib.error, urllib.parse, urllib.request
+import json, os, re, shutil, ssl, statistics, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from collections import OrderedDict
 from datetime import datetime, timezone, timedelta
@@ -130,14 +130,42 @@ def is_ipv6_url(url):
         return False
     return ":" in host
 
+GEOBLOCK_STATUSES = {403, 451, 426}  # 借鉴 IPTVChecker: 地区限制类状态码
+DRM_MARKERS = ("com.widevine.alpha", "playready", "9a04f079-9840-4286-ab92-e65be0885f95",
+               "com.apple.streamingkeydelivery", "fairplay", "sample-aes")
+AUDIO_CODECS = ("mp4a", "ac-3", "ec-3", "opus", "vorbis", "mp3")
+VIDEO_CODECS = ("avc", "hev", "hvc", "vp9", "vp09", "av01", "mp4v")
+
+def analyze_playlist(data):
+    """解析 m3u8 内容: DRM 标记 / 纯音频 / 最高分辨率与码率(借鉴 IPTVChecker 判定)。"""
+    text = data.decode("utf-8", "ignore")
+    low = text.lower()
+    info = {"drm": None, "audio_only": False, "max_height": None, "bandwidth_kbps": None}
+    if any(m in low for m in DRM_MARKERS):
+        info["drm"] = next(m for m in DRM_MARKERS if m in low)
+    heights = [int(h) for h in re.findall(r"RESOLUTION=\d+x(\d+)", text)]
+    if heights:
+        info["max_height"] = max(heights)
+    bws = [int(b) for b in re.findall(r"(?:AVERAGE-)?BANDWIDTH=(\d+)", text)]
+    if bws:
+        info["bandwidth_kbps"] = max(bws) // 1000
+    codecs = re.findall(r'CODECS="([^"]+)"', text)
+    if codecs and all(any(c.strip().lower().startswith(a) for a in AUDIO_CODECS)
+                      and not any(v in c.lower() for v in VIDEO_CODECS)
+                      for c in codecs for c in [c]):
+        info["audio_only"] = True
+    if "#EXT-X-MEDIA:" in text and "TYPE=AUDIO" in text and "#EXT-X-STREAM-INF" not in text:
+        info["audio_only"] = True
+    return info
+
 def _probe_once(url):
-    """轻量探测一条线路，返回 (保留?, 耗时ms或None, 说明)。
-    GET 只读少量字节即断开；200/206 且首字节不慢才保留。
-    IPv6 字面地址探测失败不剔除（测速节点可能无 IPv6），标记未验证排最后。"""
+    """轻量探测一条线路，返回 (保留?, 耗时ms或None, 分类, 播放列表信息)。
+    分类: alive/dead/geoblocked/drm/fake/slow/audio_only/ipv6-unverified。"""
     start = time.monotonic()
+    empty = {}
     try:
         headers = dict(UA)
-        headers["Range"] = "bytes=0-8191"
+        headers["Range"] = "bytes=0-16383"
         safe = urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~")
         req = urllib.request.Request(safe, headers=headers)
         ctx = ssl.create_default_context()
@@ -145,44 +173,51 @@ def _probe_once(url):
             status = r.status
             data = b""
             try:
-                data = (r.read1(8192) if hasattr(r, 'read1') else r.read(8192)) or b""
+                data = (r.read1(16384) if hasattr(r, 'read1') else r.read(16384)) or b""
             except Exception:
-                pass  # 已拿到响应头，读流中断不算失效
-            # 内容校验：200 但返回网页/假 mp4/m3u8 无播放列表标记 = 不能播，剔除
+                pass
+            ms = (time.monotonic() - start) * 1000
             low = data[:2048].lower()
             path = urllib.parse.urlparse(url).path.lower()
             if b"<html" in low or b"<!doctype" in low:
-                return (False, (time.monotonic()-start)*1000, "invalid html")
+                return (False, ms, "fake", empty)
             if path.endswith(".mp4"):
-                return (False, (time.monotonic()-start)*1000, "invalid mp4")
+                return (False, ms, "fake", empty)
             if ".m3u8" in path and data and b"#EXT" not in data:
-                return (False, (time.monotonic()-start)*1000, "invalid playlist")
-            ms = (time.monotonic() - start) * 1000
+                return (False, ms, "fake", empty)
+            info = analyze_playlist(data) if b"#EXT" in data else empty
+            if info.get("drm"):
+                return (False, ms, "drm", info)  # DRM 加密流普通播放器播不了
             if status in (200, 206):
                 if ms > CHECK_SLOW_MS:
-                    return (False, ms, f"slow {ms:.0f}ms")
-                return (True, ms, f"{status}")
-            return (False, ms, f"http {status}")
+                    return (False, ms, "slow", info)
+                if info.get("audio_only"):
+                    return (True, ms, "audio_only", info)  # 保留但排最后并标记
+                return (True, ms, "alive", info)
+            if status in GEOBLOCK_STATUSES:
+                return (False, ms, "geoblocked", info)
+            return (False, ms, "dead", info)
     except urllib.error.HTTPError as e:
         ms = (time.monotonic() - start) * 1000
         if is_ipv6_url(url):
-            return (True, None, f"ipv6-unverified http {e.code}")
-        return (False, ms, f"http {e.code}")
+            return (True, None, "ipv6-unverified", empty)
+        if e.code in GEOBLOCK_STATUSES:
+            return (False, ms, "geoblocked", empty)
+        return (False, ms, "dead", empty)
     except Exception as e:
         ms = (time.monotonic() - start) * 1000
         if is_ipv6_url(url):
-            return (True, None, f"ipv6-unverified {type(e).__name__}")
-        return (False, ms, type(e).__name__)
+            return (True, None, "ipv6-unverified", empty)
+        return (False, ms, "dead", empty)
 
 
 def probe(url):
-    keep, ms, note = _probe_once(url)
-    # 超时/连接类失败重试一次，避免瞬时抖动误杀（HTTP 状态码不重试）
-    if not keep and not note.startswith(("http","slow","invalid")):
-        keep2, ms2, note2 = _probe_once(url)
+    keep, ms, cat, info = _probe_once(url)
+    if not keep and cat == "dead":
+        keep2, ms2, cat2, info2 = _probe_once(url)
         if keep2:
-            return keep2, ms2, note2
-    return keep, ms, note
+            return keep2, ms2, cat2, info2
+    return keep, ms, cat, info
 
 def check_channels(channels):
     """并发测速：剔除失效/慢线路，同频道按耗时升序（未验证 IPv6 最后），每频道最多 4 条。"""
@@ -194,23 +229,24 @@ def check_channels(channels):
         for url, res in zip(urls, ex.map(probe, urls)):
             results[url] = res
     kept_ms, unverified, removed = [], 0, 0
-    fail_stats = {}
+    categories = {}
     for ch in channels.values():
         scored = []
         for u in ch["urls"]:
-            keep, ms, note = results[u]
+            keep, ms, cat, info = results[u]
             if keep and ch.get("group") == "国际" and ms is None:
-                keep = False  # 国际频道只要能看的：IPv6 未验证线路不保留
-                note = "intl-unverified"
+                keep, cat = False, "dead"
+            categories[cat] = categories.get(cat, 0) + 1
             if keep:
-                scored.append((ms if ms is not None else float("inf"), u))
+                # 纯音频排最后（广播类频道除外不特别处理，仅排序靠后）
+                penalty = 1e9 if cat == "audio_only" else 0
+                scored.append(((ms if ms is not None else float("inf")) + penalty, u, info))
                 if ms is None:
                     unverified += 1
                 else:
                     kept_ms.append(ms)
             else:
                 removed += 1
-                fail_stats[note.split()[0]] = fail_stats.get(note.split()[0], 0) + 1
         scored.sort(key=lambda x: x[0])
         if ch.get("group") == "卫视":
             verified = [x for x in scored if x[0] != float("inf")]
@@ -219,8 +255,17 @@ def check_channels(channels):
             fast = [x for x in scored if x[0] <= 2500]
             if len(fast) >= 2:
                 scored = fast  # 有足够快线时剔除首字节>2.5s 慢线
-        ch["urls"] = [u for _, u in scored[:4]]
-        ch["latency_ms"] = [None if ms == float("inf") else round(ms) for ms, _ in scored[:4]]
+        ch["urls"] = [u for _, u, _ in scored[:4]]
+        ch["latency_ms"] = [None if ms >= 1e9 else round(ms) for ms, _, _ in scored[:4]]
+        heights = [i["max_height"] for _, _, i in scored[:4] if i.get("max_height")]
+        bws = [i["bandwidth_kbps"] for _, _, i in scored[:4] if i.get("bandwidth_kbps")]
+        flags = []
+        if any(i.get("audio_only") for _, _, i in scored[:4]):
+            flags.append("audio_only")
+        if re.search(r"高清|超清|蓝光|FHD|UHD|4K|1080", ch["name"], re.I) and heights and max(heights) < 720:
+            flags.append("hd_mismatch")  # 名称标高清但播放列表最高不足720p
+        ch["quality"] = {"max_height": max(heights) if heights else None,
+                         "bandwidth_kbps": max(bws) if bws else None, "flags": flags}
     elapsed = time.monotonic() - t0
     info = {
         "enabled": True,
@@ -232,12 +277,47 @@ def check_channels(channels):
         "elapsed_sec": round(elapsed, 1),
         "timeout_sec": CHECK_TIMEOUT,
         "slow_threshold_ms": CHECK_SLOW_MS,
-        "fail_reasons": fail_stats,
-        "note": "服务器节点测速过滤：失效与首字节过慢线路已剔除，同频道快线在前；IPv6 线路测速节点无法验证时保留排后。测速结果与本地宽带可能有差异。",
+        "categories": categories,
+        "note": "服务器节点测速过滤：失效/地区限制(403等)/DRM加密/假线(网页mp4)与首字节过慢线路已剔除，同频道快线在前，纯音频排后；IPv6 线路测速节点无法验证时保留排后。测速结果与本地宽带可能有差异。",
     }
     print(f"[测速] 完成：剔除 {removed} 条，IPv6 未验证保留 {unverified} 条，"
-          f"保留线路中位响应 {info['median_ms']}ms，耗时 {elapsed:.1f}s")
+          f"保留线路中位响应 {info['median_ms']}ms，耗时 {elapsed:.1f}s，分类 {categories}")
     return info
+
+FFPROBE_SAMPLE = int(os.environ.get("FFPROBE_SAMPLE", "12"))
+
+def ffprobe_sample(channels):
+    """抽样 ffprobe 实测画质（限卫视/央视首线，借鉴 IPTVChecker 的 ffmpeg 实测）。
+    无 ffprobe（如部分 Actions 环境）自动跳过；并发6、单条超时6s，时长可控。"""
+    if not FFPROBE_SAMPLE or not shutil.which("ffprobe"):
+        return {"enabled": False, "note": "ffprobe 不可用或 FFPROBE_SAMPLE=0，跳过实测画质抽样。"}
+    targets = [c for c in channels.values() if c.get("group") in ("卫视", "央视") and c["urls"]][:FFPROBE_SAMPLE]
+    def one(ch):
+        try:
+            out = subprocess.run(
+                ["ffprobe", "-v", "quiet", "-select_streams", "v:0",
+                 "-show_entries", "stream=codec_name,width,height",
+                 "-of", "json", "-rw_timeout", "5000000", ch["urls"][0]],
+                capture_output=True, text=True, timeout=8)
+            st = (json.loads(out.stdout or "{}").get("streams") or [{}])[0]
+            return ch["name"], st
+        except Exception:
+            return ch["name"], {}
+    probed = {}
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for name, st in ex.map(one, targets):
+            if st.get("height"):
+                probed[name] = {"codec": st.get("codec_name"), "width": st.get("width"), "height": st.get("height")}
+    for ch in channels.values():
+        if ch["name"] in probed:
+            ch.setdefault("quality", {"max_height": None, "bandwidth_kbps": None, "flags": []})
+            ch["quality"]["probe"] = probed[ch["name"]]
+            if re.search(r"高清|超清|蓝光|FHD|UHD|4K|1080", ch["name"], re.I) and probed[ch["name"]]["height"] < 720 \
+               and "hd_mismatch" not in ch["quality"]["flags"]:
+                ch["quality"]["flags"].append("hd_mismatch")
+    print(f"[ffprobe] 抽样 {len(targets)} 个卫视/央视，实测到画质 {len(probed)} 个")
+    return {"enabled": True, "sampled": len(targets), "probed": len(probed),
+            "results": probed, "note": "卫视/央视首线抽样 ffprobe 实测分辨率/编码。"}
 
 def render_html(d):
     stats = "".join(f"<span class='tag'>{g} {n}</span>" for g, n in d["groups"].items())
@@ -295,6 +375,7 @@ def main():
     else:
         # 未测速时国际频道无法确认能看，整组剔除
         channels = OrderedDict((k, v) for k, v in channels.items() if v["group"] != "国际")
+    check_info["ffprobe"] = ffprobe_sample(channels) if CHECK else {"enabled": False}
     check_info["before_channels"] = pre_channels
     check_info["before_lines"] = pre_lines
 
@@ -324,7 +405,8 @@ def main():
             "groups": {g: len(v) for g, v in groups.items()},
             "sources": [{"name": a, "url": b, "parsed": c, "note": d} for a, b, c, d in report],
             "channels": [{"name": c["name"], "group": g, "urls": c["urls"],
-                          "latency_ms": c.get("latency_ms", [])}
+                          "latency_ms": c.get("latency_ms", []),
+                          "quality": c.get("quality", {})}
                          for g, chs in groups.items() for c in chs]}
     (SITE / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     (SITE / "index.html").write_text(render_html(data), encoding="utf-8")
