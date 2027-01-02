@@ -86,6 +86,81 @@ def norm(name):
     return n
 
 CCTV = re.compile(r"CCTV|央视|CGTN", re.I)
+
+# 央视只收录 1~17 套中文节目（2027-01-03 用户要求）：央视组只保留
+# CCTV-1..17 中文（含 CCTV-5+），共 18 个规范频道；CGTN 全部外语频道、
+# CCTV-4 America/Asia/Europe 等海外版、CCTV4K/8K、CCTV+、风云/剧场等
+# 央视付费数字频道一律剔除。同一套的写法变体（CCTV-1/CCTV-1 HD (1080p)/
+# CCTV-1综合/CCTV1综合等）合并为一个规范名共享候选池，不再拆成多条目；
+# CCTV-11 戏曲归央视组按套号排序（戏曲组保留其他戏曲频道）。
+CCTV_CANONICAL = {
+    "1": "CCTV-1 综合", "2": "CCTV-2 财经", "3": "CCTV-3 综艺",
+    "4": "CCTV-4 中文国际", "5": "CCTV-5 体育", "5+": "CCTV-5+ 体育赛事",
+    "6": "CCTV-6 电影", "7": "CCTV-7 国防军事", "8": "CCTV-8 电视剧",
+    "9": "CCTV-9 纪录", "10": "CCTV-10 科教", "11": "CCTV-11 戏曲",
+    "12": "CCTV-12 社会与法", "13": "CCTV-13 新闻", "14": "CCTV-14 少儿",
+    "15": "CCTV-15 音乐", "16": "CCTV-16 奥林匹克", "17": "CCTV-17 农业农村",
+}
+CCTV_ORDER = {name: i for i, name in enumerate(CCTV_CANONICAL.values())}
+# 每套允许的中文后缀（规范名后缀及常见简称）；带英文后缀（America 等
+# 海外版/外语版）或陌生后缀的一律不收
+CCTV_SUFFIXES = {
+    "1": {"", "综合"}, "2": {"", "财经"}, "3": {"", "综艺"},
+    "4": {"", "中文国际", "中文", "国际"}, "5": {"", "体育"},
+    "5+": {"", "体育赛事", "体育", "赛事"}, "6": {"", "电影"},
+    "7": {"", "国防军事", "军事"}, "8": {"", "电视剧"},
+    "9": {"", "纪录", "纪录片"}, "10": {"", "科教"}, "11": {"", "戏曲"},
+    "12": {"", "社会与法"}, "13": {"", "新闻"}, "14": {"", "少儿"},
+    "15": {"", "音乐"}, "16": {"", "奥林匹克", "奥运"},
+    "17": {"", "农业农村", "农业"},
+}
+# 央视付费数字频道（无 CCTV 数字套号的写法），不属于 1~17 套，剔除
+CCTV_PAID_NAMES = {"风云足球", "风云音乐", "风云剧场", "第一剧场", "怀旧剧场",
+                   "女性时尚", "世界地理", "卫生健康", "央视台球", "台球",
+                   "央视文化精品", "文化精品", "央视高网", "高尔夫网球"}
+
+def cctv_canonical(name):
+    """央视家族判定：返回规范名（1~17 套中文）、False（央视家族但不收，
+    须剔除）或 None（非央视家族，不处理）。"""
+    n = (name or "").strip()
+    base = re.sub(r"(高清|超清|蓝光|HD|频道)+$", "", n, flags=re.I).strip()
+    if base in CCTV_PAID_NAMES:
+        return False
+    m = re.match(r"^(?:中央电视台|央视)\s*(1[0-7]|[1-9])\s*套", n)
+    if m:
+        return CCTV_CANONICAL[m.group(1)]
+    if re.match(r"^(?:CGTN|央视|中央电视台)", n, re.I):
+        return False  # CGTN 外语、央视付费/无套号条目
+    m = re.match(r"^CCTV[- ]?(1[0-7]|[1-9])(\+)?(.*)$", n, re.I)
+    if m:
+        key = m.group(1) + ("+" if m.group(2) else "")
+        if key not in CCTV_CANONICAL:
+            return False  # 如 CCTV-1+、CCTV-6+ 等不存在的套号
+        rest = m.group(3).strip(" -_·•")
+        rest = re.sub(r"\((?:\d{3,4}[pi]|HD|FHD|UHD)\)", "", rest, flags=re.I)
+        rest = re.sub(r"(高清|超清|蓝光|标清|频道|HD|FHD|UHD|\d{3,4}[pi])+$",
+                      "", rest.strip(), flags=re.I).strip(" -_·•")
+        if rest == "套":
+            rest = ""
+        # 英文后缀（America/Asia/Europe/Documentary 等）或陌生后缀不收；
+        # CCTV4K/CCTV8K 的 rest 为 K/K超高清，同样在此剔除
+        return CCTV_CANONICAL[key] if rest in CCTV_SUFFIXES[key] else False
+    if re.match(r"^CCTV", n, re.I):
+        return False  # CCTV+、CCTV-风云剧场等非 1~17 套条目
+    return None
+
+def cctv_url_mismatch(canonical_name, url):
+    """URL 路径明示套号与频道套号不一致 = 上游互标串台线（如 CCTV-1
+    条目下挂 cctv8hd/cctv3hd、CCTV-5 下挂 cctv5p 的 5+ 线、CCTV-4 下挂
+    cctv4k 的 4K 线），剔除；URL 无套号标记（PLTV 数字 ID 等）信任频道名。"""
+    key = next((k for k, v in CCTV_CANONICAL.items() if v == canonical_name), None)
+    m = re.search(r"cctv[-_]?(1[0-7]|[1-9])(\+|p|k)?(?!\d)", url, re.I)
+    if not m:
+        return False
+    tag = m.group(1) + ("+" if (m.group(2) or "").lower() in ("+", "p") else "")
+    if (m.group(2) or "").lower() == "k":
+        return True  # cctv4k/cctv8k 是 4K/8K 超高清频道，非 1~17 套
+    return tag != key
 SAT = ["湖南卫视","浙江卫视","江苏卫视","东方卫视","北京卫视","广东卫视","深圳卫视","山东卫视",
        "安徽卫视","河南卫视","河北卫视","湖北卫视","四川卫视","重庆卫视","天津卫视","辽宁卫视",
        "黑龙江卫视","吉林卫视","山西卫视","陕西卫视","甘肃卫视","青海卫视","宁夏卫视","新疆卫视",
@@ -152,10 +227,10 @@ WIDE_CAP_NAMES = {"凤凰中文", "凤凰资讯", "凤凰香港", "凤凰电影"
 
 def classify(name, hint):
     n, h = name, (hint or "")
+    if CCTV.search(n):
+        return "央视"  # 须在戏曲判定前：CCTV-11 戏曲归央视组（1~17 套齐全）
     if OPERA.search(n):
         return "戏曲"
-    if CCTV.search(n):
-        return "央视"
     if "凤凰" in n:
         return "港澳台"  # 须在卫视判定前，否则凤凰卫视台被误分卫视组
     if any(s in n for s in SAT) or "卫视" in n:
@@ -1381,9 +1456,16 @@ def main():
                 continue
             if name.startswith("http") or "://" in name:
                 continue
-            # 戏曲频道名归一：CCTV11 各种写法合并为一条，梨园频道并入梨园
-            if re.search(r"CCTV-?11(?!\d)", name, re.I):
-                name = "CCTV-11 戏曲"
+            # 央视只收录 1~17 套中文（见 cctv_canonical）：变体合并为
+            # 规范名共享候选池，CGTN/海外版/付费数字频道整条剔除，
+            # URL 套号与频道套号不一致的串台线一并剔除
+            cctv_name = cctv_canonical(name)
+            if cctv_name is False:
+                continue
+            if cctv_name:
+                if cctv_url_mismatch(cctv_name, u):
+                    continue
+                name = cctv_name
             elif name.strip() == "梨园频道":
                 name = "梨园"
             # 别名归一（凤凰等）：去掉分辨率后缀后查表合并同一频道
@@ -1405,7 +1487,8 @@ def main():
             if key not in channels:
                 channels[key] = {"name": name.strip(), "group": group, "urls": []}
             # 卫视候选池 30：前排源失效线多，14 会把后排源的快线挤在池外（四川卫视实测）
-            cap = 24 if name.strip() in WIDE_CAP_NAMES else (30 if group == "卫视" else (6 if CHECK else 4))
+            # 央视候选池 24：1~17 套变体合并后候选多，默认 6 会把后排源好线挤在池外
+            cap = 24 if name.strip() in WIDE_CAP_NAMES else (30 if group == "卫视" else (24 if group == "央视" else (6 if CHECK else 4)))
             if len(channels[key]["urls"]) < cap:
                 channels[key]["urls"].append(u)
                 added += 1
@@ -1440,9 +1523,11 @@ def main():
             if u not in ch["urls"] and len(ch["urls"]) < 6:
                 ch["urls"].append(u)
                 ch.setdefault("latency_ms", []).append(None)
-    # 整频道删除兜底：置顶/备选注入后仍移除（见 DROP_CHANNELS）
+    # 整频道删除兜底：置顶/备选注入后仍移除（见 DROP_CHANNELS）；
+    # 央视兜底：置顶/备选注入的非 1~17 套央视条目同样移除
     channels = OrderedDict((k, v) for k, v in channels.items()
-                           if v["name"] not in DROP_CHANNELS)
+                           if v["name"] not in DROP_CHANNELS
+                           and cctv_canonical(v["name"]) is not False)
     check_info["ffprobe"] = ffprobe_sample(channels) if CHECK else {"enabled": False}
     check_info["before_channels"] = pre_channels
     check_info["before_lines"] = pre_lines
@@ -1450,7 +1535,10 @@ def main():
     groups = OrderedDict((g, []) for g in GROUP_ORDER)
     for ch in channels.values():
         groups.setdefault(ch["group"], []).append(ch)
-    groups = OrderedDict((g, sorted(v, key=lambda c: c["name"])) for g, v in groups.items() if v)
+    # 央视组按套号排序（1,2,...,5,5+,6,...,17），其余组按频道名
+    groups = OrderedDict((g, sorted(v, key=lambda c: (CCTV_ORDER.get(c["name"], 99), c["name"])
+                                     if g == "央视" else c["name"]))
+                          for g, v in groups.items() if v)
     total = sum(len(v) for v in groups.values())
     lines = sum(len(c["urls"]) for v in groups.values() for c in v)
     now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")

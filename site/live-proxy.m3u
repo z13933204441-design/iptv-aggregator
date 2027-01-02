@@ -1,258 +1,132 @@
 #EXTM3U x-tvg-url="https://iptv-org.github.io/epg/guides/cn.xml"
-#EXTINF:-1 group-title="央视",CCTV+ 1 (600p) [Not 24/7]
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9jZC1saXZlLXN0cmVhbS5uZXdzLmNjdHZwbHVzLmNvbS9saXZlL3NtaWw6Q0hBTk5FTDEuc21pbC9wbGF5bGlzdC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV+ 2 (600p) [Not 24/7]
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9jZC1saXZlLXN0cmVhbS5uZXdzLmNjdHZwbHVzLmNvbS9saXZlL3NtaWw6Q0hBTk5FTDIuc21pbC9wbGF5bGlzdC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-1 (720p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzc0LjkxLjI2LjIxODo4Mi9saXZlL2NjdHY4aGQubTN1OA
-#EXTINF:-1 group-title="央视",CCTV-1 (720p) 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzc0LjkxLjI2LjIxODo4Mi9saXZlL2NjdHYzaGQubTN1OA
-#EXTINF:-1 group-title="央视",CCTV-1 (720p) 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzc0LjkxLjI2LjIxODo4Mi9saXZlL2NjdHY3aGQubTN1OA
-#EXTINF:-1 group-title="央视",CCTV-1 (720p) 线路4
+#EXTINF:-1 group-title="央视",CCTV-1 综合
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzc0LjkxLjI2LjIxODo4Mi9saXZlL2NjdHYxaGQubTN1OA
-#EXTINF:-1 group-title="央视",CCTV-1 HD (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzc0LjkxLjI2LjIxODo4Mi9saXZlL2NjdHYxM2hkLm0zdTg
-#EXTINF:-1 group-title="央视",CCTV-1 HD (1080p) 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzc0LjkxLjI2LjIxODo4Mi9saXZlL2NjdHYxNWhkLm0zdTg
-#EXTINF:-1 group-title="央视",CCTV-1 HD (1080p) 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzc0LjkxLjI2LjIxODo4Mi9saXZlL2NjdHYxMmhkLm0zdTg
-#EXTINF:-1 group-title="央视",CCTV-1 HD (1080p) 线路4
+#EXTINF:-1 group-title="央视",CCTV-1 综合 线路2
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djFoZC5tM3U4P2F1dGg9dGVzdDIwMjUxMDA5
-#EXTINF:-1 group-title="央视",CCTV-10
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzY5LjMwLjI0NS41MC9saXZlL2NjdHYxMC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-10 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzIwNC4xMi4yMjEuMjE4OjgxODEvM20xMDgwcC9jY3R2MTAubTN1OA
-#EXTINF:-1 group-title="央视",CCTV-10 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djEwaGQubTN1OD9hdXRoPXRlc3QyMDI1MTAwOQ
-#EXTINF:-1 group-title="央视",CCTV-10 (576i)
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9jZG40LnNreWdvLm1uL2xpdmUvZGlzazEvQ0NUVi0xMC9ITFN2My1GVEEvQ0NUVi0xMC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-10科教
-https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6ODoyMTo6MThdOjY2MTAvb3R0dHYuYmouY2hpbmFtb2JpbGUuY29tL1BMVFYvODg4ODg4ODgvMjI0LzMyMjEyMjY5MzcvMS5tM3U4Pw
-#EXTINF:-1 group-title="央视",CCTV-12
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djEyaGQubTN1OD9hdXRoPXRlc3QyMDI1MTAwOQ
-#EXTINF:-1 group-title="央视",CCTV-12 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2NjdHYxMmhkLm0zdTg_YXV0aD10ZXN0cHVi
-#EXTINF:-1 group-title="央视",CCTV-12 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvY2N0djEyaGQubTN1OA
-#EXTINF:-1 group-title="央视",CCTV-12社会与法
-https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6ODoyMTo6MThdOjY2MTAvb3R0dHYuYmouY2hpbmFtb2JpbGUuY29tL1BMVFYvODg4ODg4ODgvMjI0LzMyMjEyMjY5NDIvMS5tM3U4Pw
-#EXTINF:-1 group-title="央视",CCTV-13 HD (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djEzaGQubTN1OD9hdXRoPXRlc3QyMDI1MTAwOQ
-#EXTINF:-1 group-title="央视",CCTV-13 HD (1080p) 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1jY3R2MTNoZA
-#EXTINF:-1 group-title="央视",CCTV-13 HD (1080p) 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC43Ni4yNDguMTM5L2xpdmUvYmZnZC80MjAwMDAwMDY3Lm0zdTg
-#EXTINF:-1 group-title="央视",CCTV-13新闻
-https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6ODoyMTo6MThdOjY2MTAvb3R0dHYuYmouY2hpbmFtb2JpbGUuY29tL1BMVFYvODg4ODg4ODgvMjI0LzMyMjEyMjYzMTYvMS5tM3U4Pw
-#EXTINF:-1 group-title="央视",CCTV-14 HD (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzIwNC4xMi4yMjEuMjE4OjgxODEvM20xMDgwcC9jY3R2MTQubTN1OA
-#EXTINF:-1 group-title="央视",CCTV-14 HD (1080p) 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUvY2N0djE0aGQubTN1OA
-#EXTINF:-1 group-title="央视",CCTV-14 HD (1080p) 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djE0aGQubTN1OD9hdXRoPXRlc3QyMDI1MTAwOQ
-#EXTINF:-1 group-title="央视",CCTV-14 HD (1080p) 线路4
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1jY3R2MTRoZA
-#EXTINF:-1 group-title="央视",CCTV-14少儿
-https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6ODoyMTo6MThdOjY2MTAvb3R0dHYuYmouY2hpbmFtb2JpbGUuY29tL1BMVFYvODg4ODg4ODgvMjI0LzMyMjEyMjY5NDcvMS5tM3U4Pw
-#EXTINF:-1 group-title="央视",CCTV-15
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzIwNC4xMi4yMjEuMjE4OjgxODEvM20xMDgwcC9jY3R2MTUubTN1OA
-#EXTINF:-1 group-title="央视",CCTV-15 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUvY2N0djE1aGQubTN1OA
-#EXTINF:-1 group-title="央视",CCTV-15 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djE1aGQubTN1OD9hdXRoPXRlc3QyMDI1MTAwOQ
-#EXTINF:-1 group-title="央视",CCTV-15 线路4
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1jY3R2MTVoZA
-#EXTINF:-1 group-title="央视",CCTV-15音乐
-https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6ODoyMTo6MThdOjY2MTAvb3R0dHYuYmouY2hpbmFtb2JpbGUuY29tL1BMVFYvODg4ODg4ODgvMjI0LzMyMjEyMjYzMzMvMS5tM3U4Pw
-#EXTINF:-1 group-title="央视",CCTV-16 HD (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djE2aGQubTN1OD9hdXRoPXRlc3QyMDI1MTAwOQ
-#EXTINF:-1 group-title="央视",CCTV-16 HD (1080p) 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2NjdHYxNmhkLm0zdTg_YXV0aD10ZXN0cHVi
-#EXTINF:-1 group-title="央视",CCTV-16奥林匹克
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzE4My4xMjkuMjU1LjY2Ojg0ODAvaGxzLzE3L2luZGV4Lm0zdTg
-#EXTINF:-1 group-title="央视",CCTV-17 HD (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzc0LjkxLjI2LjIxODo4Mi9saXZlL2NjdHYxN2hkLm0zdTg
-#EXTINF:-1 group-title="央视",CCTV-17 HD (1080p) 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djE3aGQubTN1OD9hdXRoPXRlc3QyMDI1MTAwOQ
-#EXTINF:-1 group-title="央视",CCTV-17 HD (1080p) 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1jY3R2MTdoZA
-#EXTINF:-1 group-title="央视",CCTV-17农业农村
-https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19DQ1RWLTE3LUhRL0dfQ0NUVi0xNy1IUS5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-1综合
+#EXTINF:-1 group-title="央视",CCTV-1 综合 线路3
 https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6ODoyMTo6MThdOjY2MTAvb3R0dHYuYmouY2hpbmFtb2JpbGUuY29tL1BMVFYvODg4ODg4ODgvMjI0LzMyMjEyMjY4OTUvMS5tM3U4Pw
-#EXTINF:-1 group-title="央视",CCTV-2
+#EXTINF:-1 group-title="央视",CCTV-2 财经
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzIwNC4xMi4yMjEuMjE4OjgxODEvM20xMDgwcC9jY3R2Mi5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-2 线路2
+#EXTINF:-1 group-title="央视",CCTV-2 财经 线路2
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUvY2N0djJoZC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-2 线路3
+#EXTINF:-1 group-title="央视",CCTV-2 财经 线路3
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvY2N0djJoZC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-2 线路4
+#EXTINF:-1 group-title="央视",CCTV-2 财经 线路4
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5Mi4xNTEuMTUwLjE1NC9saXZlL2NjdHYyaGQubTN1OA
-#EXTINF:-1 group-title="央视",CCTV-2财经
-https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6ODoyMTo6MThdOjY2MTAvb3R0dHYuYmouY2hpbmFtb2JpbGUuY29tL1BMVFYvODg4ODg4ODgvMjI0LzMyMjEyMjY4OTMvMS5tM3U4Pw
-#EXTINF:-1 group-title="央视",CCTV-3
+#EXTINF:-1 group-title="央视",CCTV-3 综艺
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzY5LjMwLjI0NS41MC9saXZlL2NjdHYzLm0zdTg
-#EXTINF:-1 group-title="央视",CCTV-3 线路2
+#EXTINF:-1 group-title="央视",CCTV-3 综艺 线路2
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvY2N0djNoZC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-3 线路3
+#EXTINF:-1 group-title="央视",CCTV-3 综艺 线路3
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1jY3R2M2hk
-#EXTINF:-1 group-title="央视",CCTV-3综艺
+#EXTINF:-1 group-title="央视",CCTV-3 综艺 线路4
 https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6ODoyMTo6MThdOjY2MTAvb3R0dHYuYmouY2hpbmFtb2JpbGUuY29tL1BMVFYvODg4ODg4ODgvMjI0LzMyMjEyMjY0NzEvMS5tM3U4Pw
-#EXTINF:-1 group-title="央视",CCTV-4
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvY2N0djRoZC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-4 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzE3My4yMDguMjEyLjEzMDo4MTgxLzEwODBwL2NjdHY0Lm0zdTg
-#EXTINF:-1 group-title="央视",CCTV-4 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2NjdHY0ay5tM3U4P2F1dGg9dGVzdHB1Yg
-#EXTINF:-1 group-title="央视",CCTV-4 America
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9oNWN1bDF5YXI0OHVtM3Qud2NldHYuY29tL2hscy9jY3R2NC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-4 Asia (720p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzc0LjkxLjI2LjIxODo4Mi9saXZlL2NjdHY0aGQubTN1OA
-#EXTINF:-1 group-title="央视",CCTV-4 Europe
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9yLmV1LmNkbi1yZWRnZS5tZWRpYS9saXZlaGxzL29ldS9tdC9saXZlL2NjdHZfNC9saXZlLmxpdngvcGxheWxpc3QubTN1OA
-#EXTINF:-1 group-title="央视",CCTV-4中文国际
+#EXTINF:-1 group-title="央视",CCTV-4 中文国际
 https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19DQ1RWLTQtSFEvR19DQ1RWLTQtSFEubTN1OA
-#EXTINF:-1 group-title="央视",CCTV-5
+#EXTINF:-1 group-title="央视",CCTV-4 中文国际 线路2
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvY2N0djRoZC5tM3U4
+#EXTINF:-1 group-title="央视",CCTV-4 中文国际 线路3
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzE3My4yMDguMjEyLjEzMDo4MTgxLzEwODBwL2NjdHY0Lm0zdTg
+#EXTINF:-1 group-title="央视",CCTV-5 体育
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvY2N0djVoZC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-5 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2NjdHY1cC5tM3U4P2F1dGg9dGVzdHB1Yg
-#EXTINF:-1 group-title="央视",CCTV-5+ (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC43Ni4yNDguMTM5L2xpdmUvYmZnZC80MjAwMDAwMjQ2Lm0zdTg
-#EXTINF:-1 group-title="央视",CCTV-5+ (1080p) 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djVwLm0zdTg_YXV0aD10ZXN0MjAyNTEwMDk
-#EXTINF:-1 group-title="央视",CCTV-5+体育赛事
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC4xOTguODQuMTQ2Ojk5MDEvdHNmaWxlL2xpdmUvMTAwNV8xLm0zdTg
-#EXTINF:-1 group-title="央视",CCTV-5体育
+#EXTINF:-1 group-title="央视",CCTV-5 体育 线路2
 https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6ODoyMTo6MThdOjY2MTAvb3R0dHYuYmouY2hpbmFtb2JpbGUuY29tL1BMVFYvODg4ODg4ODgvMjI0LzMyMjEyMjY0NjkvMS5tM3U4Pw
-#EXTINF:-1 group-title="央视",CCTV-6 HD (1080p)
+#EXTINF:-1 group-title="央视",CCTV-5+ 体育赛事
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC43Ni4yNDguMTM5L2xpdmUvYmZnZC80MjAwMDAwMjQ2Lm0zdTg
+#EXTINF:-1 group-title="央视",CCTV-5+ 体育赛事 线路2
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC4xOTguODQuMTQ2Ojk5MDEvdHNmaWxlL2xpdmUvMTAwNV8xLm0zdTg
+#EXTINF:-1 group-title="央视",CCTV-5+ 体育赛事 线路3
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djVwLm0zdTg_YXV0aD10ZXN0MjAyNTEwMDk
+#EXTINF:-1 group-title="央视",CCTV-6 电影
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzc0LjkxLjI2LjIxODo4Mi9saXZlL2NjdHY2aGQubTN1OA
-#EXTINF:-1 group-title="央视",CCTV-6 HD (1080p) 线路2
+#EXTINF:-1 group-title="央视",CCTV-6 电影 线路2
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzY5LjMwLjI0NS41MC9saXZlL2NjdHY2Lm0zdTg
-#EXTINF:-1 group-title="央视",CCTV-6 HD (1080p) 线路3
+#EXTINF:-1 group-title="央视",CCTV-6 电影 线路3
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUvY2N0djZoZC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-6 HD (1080p) 线路4
+#EXTINF:-1 group-title="央视",CCTV-6 电影 线路4
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjQwLjI1MDo4Mi9saXZlL2NjdHY2Lm0zdTg
-#EXTINF:-1 group-title="央视",CCTV-6电影
-https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6ODoyMTo6MThdOjY2MTAvb3R0dHYuYmouY2hpbmFtb2JpbGUuY29tL1BMVFYvODg4ODg4ODgvMjI0LzMyMjEyMjY0NjgvMS5tM3U4Pw
-#EXTINF:-1 group-title="央视",CCTV-7
+#EXTINF:-1 group-title="央视",CCTV-7 国防军事
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvY2N0djdoZC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-7 线路2
+#EXTINF:-1 group-title="央视",CCTV-7 国防军事 线路2
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzY5LjMwLjI0NS41MC9saXZlL2NjdHY3Lm0zdTg
-#EXTINF:-1 group-title="央视",CCTV-7 线路3
+#EXTINF:-1 group-title="央视",CCTV-7 国防军事 线路3
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1jY3R2N2hk
-#EXTINF:-1 group-title="央视",CCTV-7国防军事
+#EXTINF:-1 group-title="央视",CCTV-7 国防军事 线路4
 https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6ODoyMTo6MThdOjY2MTAvb3R0dHYuYmouY2hpbmFtb2JpbGUuY29tL1BMVFYvODg4ODg4ODgvMjI0LzMyMjEyMjY5NDYvMS5tM3U4Pw
-#EXTINF:-1 group-title="央视",CCTV-8
+#EXTINF:-1 group-title="央视",CCTV-8 电视剧
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzY5LjMwLjI0NS41MC9saXZlL2NjdHY4Lm0zdTg
-#EXTINF:-1 group-title="央视",CCTV-8 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1jY3R2OGs
-#EXTINF:-1 group-title="央视",CCTV-8电视剧
+#EXTINF:-1 group-title="央视",CCTV-8 电视剧 线路2
 https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6ODoyMTo6MThdOjY2MTAvb3R0dHYuYmouY2hpbmFtb2JpbGUuY29tL1BMVFYvODg4ODg4ODgvMjI0LzMyMjEyMjY0ODUvMS5tM3U4Pw
-#EXTINF:-1 group-title="央视",CCTV-9
+#EXTINF:-1 group-title="央视",CCTV-9 纪录
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvY2N0djloZC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-9 线路2
+#EXTINF:-1 group-title="央视",CCTV-9 纪录 线路2
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzc0LjkxLjI2LjIxODo4Mi9saXZlL2NjdHY5aGQubTN1OA
-#EXTINF:-1 group-title="央视",CCTV-9 线路3
+#EXTINF:-1 group-title="央视",CCTV-9 纪录 线路3
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5Mi4xNTEuMTUwLjE1NC9saXZlL2NjdHY5aGQubTN1OA
-#EXTINF:-1 group-title="央视",CCTV-9 线路4
+#EXTINF:-1 group-title="央视",CCTV-9 纪录 线路4
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1jY3R2OWhk
-#EXTINF:-1 group-title="央视",CCTV-9纪录
-https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6ODoyMTo6MThdOjY2MTAvb3R0dHYuYmouY2hpbmFtb2JpbGUuY29tL1BMVFYvODg4ODg4ODgvMjI0LzMyMjEyMjY5NDQvMS5tM3U4Pw
-#EXTINF:-1 group-title="央视",CCTV-Billiards (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3lzdHEubTN1OD9hdXRoPXRlc3RwdWI
-#EXTINF:-1 group-title="央视",CCTV-Culture of Quality SD (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3lzanAubTN1OD9hdXRoPXRlc3RwdWI
-#EXTINF:-1 group-title="央视",CCTV-Golf & Tennis (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2dlZndxLm0zdTg_YXV0aD10ZXN0cHVi
-#EXTINF:-1 group-title="央视",CCTV-Health (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3dzamsubTN1OD9hdXRoPXRlc3RwdWI
-#EXTINF:-1 group-title="央视",CCTV-Nostalgia Theater (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2hqamMubTN1OD9hdXRoPXRlc3RwdWI
-#EXTINF:-1 group-title="央视",CCTV-Storm Football (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2Z5enEubTN1OD9hdXRoPXRlc3RwdWI
-#EXTINF:-1 group-title="央视",CCTV-Storm Music (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2Z5eXkubTN1OD9hdXRoPXRlc3RwdWI
-#EXTINF:-1 group-title="央视",CCTV-Storm Theater (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2Z5amMubTN1OD9hdXRoPXRlc3RwdWI
-#EXTINF:-1 group-title="央视",CCTV-The First Theater (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2R5amMubTN1OD9hdXRoPXRlc3RwdWI
-#EXTINF:-1 group-title="央视",CCTV-Weapon & Technology (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2dmanMubTN1OD9hdXRoPXRlc3RwdWI
-#EXTINF:-1 group-title="央视",CCTV-Women's Fashion SD (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL254c3MubTN1OD9hdXRoPXRlc3RwdWI
-#EXTINF:-1 group-title="央视",CCTV-World Geography SD (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3NqZGwubTN1OD9hdXRoPXRlc3RwdWI
-#EXTINF:-1 group-title="央视",CCTV-世界地理
-https://iptv-aggregator.pages.dev/p/aHR0cDovL2Rhc3NieS5xcWZmLnRvcDo5OS9saXZlL-S4lueVjOWcsOeQhi9pbmRleC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-卫生健康
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvd3Nqay5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-央视台球
-https://iptv-aggregator.pages.dev/p/aHR0cDovL2Rhc3NieS5xcWZmLnRvcDo5OS9saXZlL-WkruinhuWPsOeQgy9pbmRleC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-央视文化精品
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUveXNqcC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-央视高网
-https://iptv-aggregator.pages.dev/p/aHR0cDovL2Rhc3NieS5xcWZmLnRvcDo5OS9saXZlL-mrmOWwlOWkq-e9keeQgy9pbmRleC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-女性时尚
-https://iptv-aggregator.pages.dev/p/aHR0cDovL2Rhc3NieS5xcWZmLnRvcDo5OS9saXZlL-Wls-aAp-aXtuWwmi9pbmRleC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-怀旧剧场
-https://iptv-aggregator.pages.dev/p/aHR0cDovL2Rhc3NieS5xcWZmLnRvcDo5OS9saXZlL-aAgOaXp-WJp-Wcui9pbmRleC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-第一剧场
-https://iptv-aggregator.pages.dev/p/aHR0cDovL2Rhc3NieS5xcWZmLnRvcDo5OS9saXZlL-esrOS4gOWJp-Wcui9pbmRleC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-风云剧场
-https://iptv-aggregator.pages.dev/p/aHR0cDovL2Rhc3NieS5xcWZmLnRvcDo5OS9saXZlL-mjjuS6keWJp-Wcui9pbmRleC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-风云足球
-https://iptv-aggregator.pages.dev/p/aHR0cDovL2Rhc3NieS5xcWZmLnRvcDo5OS9saXZlL-mjjuS6kei2s-eQgy9pbmRleC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV-风云音乐
-https://iptv-aggregator.pages.dev/p/aHR0cDovL2Rhc3NieS5xcWZmLnRvcDo5OS9saXZlL-mjjuS6kemfs-S5kC9pbmRleC5tM3U4
-#EXTINF:-1 group-title="央视",CCTV4K超高清
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvY2N0djRrLm0zdTg
-#EXTINF:-1 group-title="央视",CCTV8K超高清
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvY2N0djhrLm0zdTg
-#EXTINF:-1 group-title="央视",CGTN (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9lbmdsaXNoLWxpdmVia2FsaS5jZ3RuLmNvbS9saXZlL2VuY2d0bl8wLm0zdTg
-#EXTINF:-1 group-title="央视",CGTN (1080p) 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9hbWcwMDQwNS1yYWt1dGVudHYtY2d0bi1yYWt1dGVuLWk5dGFyLmFtYWdpLnR2L21hc3Rlci5tM3U4
-#EXTINF:-1 group-title="央视",CGTN (1080p) 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovL2QwMjlkY2VjLmthem1henBhei5ydS9pcHR2L0Q2RjNHUEI5RkZTSE5ZLzgzMC9pbmRleC5tM3U4
-#EXTINF:-1 group-title="央视",CGTN (1080p) 线路4
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9obHNwYWNrYWdlci5ha2FtYWl6ZWQubmV0L2xpdmUvREIvQ0dUTl9FTkdMSVNIL0hMUy9DR1ROX0VOR0xJU0gubTN1OA
-#EXTINF:-1 group-title="央视",CGTN Arabic
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9hcmFiaWMtbGl2ZWFsaS5jZ3RuLmNvbS9obHMvTFN2ZXE1N2JFcldMaW5Cbnhvc3FqaXNaMjIwODAyTFNUZWZUQVM5emM5bXBVMDh5M25wOVRIMjIwODAyY2QvcGxheWxpc3QubTN1OA
-#EXTINF:-1 group-title="央视",CGTN Espanol
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9lc3Bhbm9sLWxpdmVhbGkuY2d0bi5jb20vaGxzL0xTdmVPR0JhQnc0MUVhN3Vra1ZBVWRLUTIyMDgwMkxTVGV4dTZ4QXVGSDhWWk5CTEUxWk5FYTIyMDgwMmNkL3BsYXlsaXN0Lm0zdTg
-#EXTINF:-1 group-title="央视",CGTN Francais
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9mcmFuY2Fpcy1saXZlYWxpLmNndG4uY29tL2hscy9MU3Zldjk1T3VGWnRLTGM2Q2VLRUZZWGoyMjA4MDJMU1RlVjZQTzBVdDlyNzFVcTNrNWdvQ0EyMjA4MDJjZC9wbGF5bGlzdC5tM3U4
-#EXTINF:-1 group-title="央视",CGTN Global Biz (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9mYXN0bGl2ZS5jY3R2cGx1cy5jb20vb3V0L3YxLzJiM2Q4YTBjODA1ZDQzN2Y5ZGM4NWI3NjRjMmFjNTk5L2luZGV4Lm0zdTg
-#EXTINF:-1 group-title="央视",CGTN Russian
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9ydXNzaWFuLWxpdmVhbGkuY2d0bi5jb20vaGxzL0xTdmV4QUJoTmlwaWJLNUtSdVVrdkhaNzIyMDgwMkxTVGV6ZTlvOHRkRlhNSHNiMVZvc2dvVDIyMDgwMmNkL3BsYXlsaXN0Lm0zdTg
-#EXTINF:-1 group-title="央视",CGTN Spanish (720p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzQ1LjE4Ni4xMDYuMTQ3Ojg4ODAvcGxheS9hMDZmL2luZGV4Lm0zdTg
-#EXTINF:-1 group-title="央视",CGTNDocumentary
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9hbWcwMDQwNS1yYWt1dGVudHYtY2d0bmRvY3VtZW50YXJ5LXJha3V0ZW4tMHFsOGouYW1hZ2kudHYvbWFzdGVyLm0zdTg
-#EXTINF:-1 group-title="央视",CGTNDocumentary 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9obHNwYWNrYWdlci5ha2FtYWl6ZWQubmV0L2xpdmUvREIvQ0dUTl9ET0NVTUVOVEFSWS9ITFMvQ0dUTl9ET0NVTUVOVEFSWS5tM3U4
-#EXTINF:-1 group-title="央视",CGTNDocumentary 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9lbmdsaXNoLWxpdmVia2FsaS5jZ3RuLmNvbS9saXZlL2RvY2NndG4ubTN1OA
-#EXTINF:-1 group-title="央视",CGTN法语
-https://iptv-aggregator.pages.dev/p/aHR0cDovL2VzcGFub2wtbGl2ZWFsaS5jZ3RuLmNvbS9obHMvTFN2ZU9HQmFCdzQxRWE3dWtrVkFVZEtRMjIwODAyTFNUZXh1NnhBdUZIOFZaTkJMRTFaTkVhMjIwODAyY2QubTN1OA
-#EXTINF:-1 group-title="央视",CGTN纪录
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9lbmdsaXNoLWxpdmVia2FsaS5jZ3RuLmNvbS9saXZlL2RvY2NndG5fMC5tM3U4
-#EXTINF:-1 group-title="央视",CGTN英语
-https://iptv-aggregator.pages.dev/p/aHR0cDovL2VuZ2xpc2gtbGl2ZXR4LmNndG4uY29tL2hscy95eXBkeXljdHpiX2hkLm0zdTg
-#EXTINF:-1 group-title="央视",CGTN英语 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly8wNDcyLm9yZy9obHMvY2d0bi5tM3U4
-#EXTINF:-1 group-title="央视",CGTN西语
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly8wNDcyLm9yZy9obHMvY2d0bngubTN1OA
-#EXTINF:-1 group-title="央视",CGTN记录
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9lbmdsaXNoLWxpdmV0eC5jZ3RuLmNvbS9obHMveXlwZGpsY3R6Yl9oZC5tM3U4
-#EXTINF:-1 group-title="央视",CGTN记录 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly8wNDcyLm9yZy9obHMvY2d0bmQubTN1OA
-#EXTINF:-1 group-title="央视",CGTN阿语
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly8wNDcyLm9yZy9obHMvY2d0bmEubTN1OA
-#EXTINF:-1 group-title="央视",央视台球
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzE3My4yMDguMjEyLjEzMDo4MTgxLzcyMHAveXN0cS5tM3U4
+#EXTINF:-1 group-title="央视",CCTV-10 科教
+https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9jZG40LnNreWdvLm1uL2xpdmUvZGlzazEvQ0NUVi0xMC9ITFN2My1GVEEvQ0NUVi0xMC5tM3U4
+#EXTINF:-1 group-title="央视",CCTV-10 科教 线路2
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzY5LjMwLjI0NS41MC9saXZlL2NjdHYxMC5tM3U4
+#EXTINF:-1 group-title="央视",CCTV-10 科教 线路3
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzIwNC4xMi4yMjEuMjE4OjgxODEvM20xMDgwcC9jY3R2MTAubTN1OA
+#EXTINF:-1 group-title="央视",CCTV-10 科教 线路4
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djEwaGQubTN1OD9hdXRoPXRlc3QyMDI1MTAwOQ
+#EXTINF:-1 group-title="央视",CCTV-11 戏曲
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUvY2N0djExaGQubTN1OA
+#EXTINF:-1 group-title="央视",CCTV-11 戏曲 线路2
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzIwNC4xMi4yMjEuMjE4OjgxODEvM20xMDgwcC9jY3R2MTEubTN1OA
+#EXTINF:-1 group-title="央视",CCTV-11 戏曲 线路3
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzc0LjkxLjI2LjIxODo4Mi9saXZlL2NjdHYxMWhkLm0zdTg
+#EXTINF:-1 group-title="央视",CCTV-11 戏曲 线路4
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2NjdHYxMWhkLm0zdTg_YXV0aD10ZXN0cHVi
+#EXTINF:-1 group-title="央视",CCTV-12 社会与法
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djEyaGQubTN1OD9hdXRoPXRlc3QyMDI1MTAwOQ
+#EXTINF:-1 group-title="央视",CCTV-12 社会与法 线路2
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2NjdHYxMmhkLm0zdTg_YXV0aD10ZXN0cHVi
+#EXTINF:-1 group-title="央视",CCTV-12 社会与法 线路3
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvY2N0djEyaGQubTN1OA
+#EXTINF:-1 group-title="央视",CCTV-12 社会与法 线路4
+https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6ODoyMTo6MThdOjY2MTAvb3R0dHYuYmouY2hpbmFtb2JpbGUuY29tL1BMVFYvODg4ODg4ODgvMjI0LzMyMjEyMjY5NDIvMS5tM3U4Pw
+#EXTINF:-1 group-title="央视",CCTV-13 新闻
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djEzaGQubTN1OD9hdXRoPXRlc3QyMDI1MTAwOQ
+#EXTINF:-1 group-title="央视",CCTV-13 新闻 线路2
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1jY3R2MTNoZA
+#EXTINF:-1 group-title="央视",CCTV-13 新闻 线路3
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC43Ni4yNDguMTM5L2xpdmUvYmZnZC80MjAwMDAwMDY3Lm0zdTg
+#EXTINF:-1 group-title="央视",CCTV-13 新闻 线路4
+https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6ODoyMTo6MThdOjY2MTAvb3R0dHYuYmouY2hpbmFtb2JpbGUuY29tL1BMVFYvODg4ODg4ODgvMjI0LzMyMjEyMjYzMTYvMS5tM3U4Pw
+#EXTINF:-1 group-title="央视",CCTV-14 少儿
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzIwNC4xMi4yMjEuMjE4OjgxODEvM20xMDgwcC9jY3R2MTQubTN1OA
+#EXTINF:-1 group-title="央视",CCTV-14 少儿 线路2
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUvY2N0djE0aGQubTN1OA
+#EXTINF:-1 group-title="央视",CCTV-14 少儿 线路3
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djE0aGQubTN1OD9hdXRoPXRlc3QyMDI1MTAwOQ
+#EXTINF:-1 group-title="央视",CCTV-14 少儿 线路4
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1jY3R2MTRoZA
+#EXTINF:-1 group-title="央视",CCTV-15 音乐
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzIwNC4xMi4yMjEuMjE4OjgxODEvM20xMDgwcC9jY3R2MTUubTN1OA
+#EXTINF:-1 group-title="央视",CCTV-15 音乐 线路2
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUvY2N0djE1aGQubTN1OA
+#EXTINF:-1 group-title="央视",CCTV-15 音乐 线路3
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djE1aGQubTN1OD9hdXRoPXRlc3QyMDI1MTAwOQ
+#EXTINF:-1 group-title="央视",CCTV-15 音乐 线路4
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1jY3R2MTVoZA
+#EXTINF:-1 group-title="央视",CCTV-16 奥林匹克
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djE2aGQubTN1OD9hdXRoPXRlc3QyMDI1MTAwOQ
+#EXTINF:-1 group-title="央视",CCTV-16 奥林匹克 线路2
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2NjdHYxNmhkLm0zdTg_YXV0aD10ZXN0cHVi
+#EXTINF:-1 group-title="央视",CCTV-16 奥林匹克 线路3
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzE4My4xMjkuMjU1LjY2Ojg0ODAvaGxzLzE3L2luZGV4Lm0zdTg
+#EXTINF:-1 group-title="央视",CCTV-17 农业农村
+https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19DQ1RWLTE3LUhRL0dfQ0NUVi0xNy1IUS5tM3U4
+#EXTINF:-1 group-title="央视",CCTV-17 农业农村 线路2
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzc0LjkxLjI2LjIxODo4Mi9saXZlL2NjdHYxN2hkLm0zdTg
+#EXTINF:-1 group-title="央视",CCTV-17 农业农村 线路3
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djE3aGQubTN1OD9hdXRoPXRlc3QyMDI1MTAwOQ
+#EXTINF:-1 group-title="央视",CCTV-17 农业农村 线路4
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1jY3R2MTdoZA
 #EXTINF:-1 group-title="卫视",东南卫视
 https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19ET05HTkFOLUhRL0dfRE9OR05BTi1IUS5tM3U4
 #EXTINF:-1 group-title="卫视",东南卫视 线路2
@@ -587,14 +461,6 @@ https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvaGxqd3No
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2hsandzaGQubTN1OD9hdXRoPXRlc3RwdWI
 #EXTINF:-1 group-title="卫视",黑龙江卫视 线路3
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1obGp3c2hk
-#EXTINF:-1 group-title="戏曲",CCTV-11 戏曲
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUvY2N0djExaGQubTN1OA
-#EXTINF:-1 group-title="戏曲",CCTV-11 戏曲 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzIwNC4xMi4yMjEuMjE4OjgxODEvM20xMDgwcC9jY3R2MTEubTN1OA
-#EXTINF:-1 group-title="戏曲",CCTV-11 戏曲 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzc0LjkxLjI2LjIxODo4Mi9saXZlL2NjdHYxMWhkLm0zdTg
-#EXTINF:-1 group-title="戏曲",CCTV-11 戏曲 线路4
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2NjdHYxMWhkLm0zdTg_YXV0aD10ZXN0cHVi
 #EXTINF:-1 group-title="戏曲",戏曲精选
 https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6NWUwMDoyNDo6MmRdOjY2MTAvMDAwMDAwMDAxMDAwLzEvNTAwMDAwMDAxMTAwMDI4ODAxMi9pbmRleC5tM3U4P2NoYW5uZWwtaWQ9YmVzdHpiJkNvbnRlbnRpZD01MDAwMDAwMDExMDAwMjg4MDEyJmxpdmVtb2RlPTEmc3RiSWQ9WWFuRy0xOTg5
 #EXTINF:-1 group-title="戏曲",梨园
@@ -997,8 +863,6 @@ https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6MWEwMTpkZjo6NDA1NV06
 https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6MWEwMTpkZjo6NzAwNV06ODAvb3R0cnJzLmhsLmNoaW5hbW9iaWxlLmNvbS9UVk9ELzg4ODg4ODg4LzIyNC8zMjIxMjI1NzE1L2luZGV4Lm0zdTg
 #EXTINF:-1 group-title="体育",辽宁体育
 https://iptv-aggregator.pages.dev/p/aHR0cDovL2Rhc3NieS5xcWZmLnRvcDo5OS9saXZlL-i-veWugeS9k-iCsi9pbmRleC5tM3U4
-#EXTINF:-1 group-title="体育",风云足球
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzE3My4yMDguMjEyLjEzMDo4MTgxLzcyMHAvZnl6cS5tM3U4
 #EXTINF:-1 group-title="影视",AMC电影台
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMi4xMTcuNzEuMTAzOjg1NTkvaHR0cC82MS4yMjIuNTMuMjUwOjgwOTIvdXBsb2FkLzExNS9BTUNfVFMtMTExMV8xLm0zdTg
 #EXTINF:-1 group-title="影视",AMC电影台 线路2
@@ -1097,8 +961,6 @@ https://iptv-aggregator.pages.dev/p/aHR0cDovL2pybGl2ZS5qcm50di5jb20vbGl2ZS9fZGVm
 https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9qd2NkbnF4LmhlYnl1bi5jb20uY24vbGl2ZS9wcXlzLzE1MDBrL3R6d2pfdmlkZW8ubTN1OA
 #EXTINF:-1 group-title="影视",广西影视
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvZ3h5cy5tM3U4
-#EXTINF:-1 group-title="影视",怀旧剧场
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzE3My4yMDguMjEyLjEzMDo4MTgxLzcyMHAvaGpqYy5tM3U4
 #EXTINF:-1 group-title="影视",教科影院
 https://iptv-aggregator.pages.dev/p/aHR0cDovL2FsaS14d2wuY3p0di5jb20vbGl2ZS9jaGFubmVsMDQxMDgwUGx4dy5tM3U4
 #EXTINF:-1 group-title="影视",新昌休闲影视 (1080p) [Not 24/7]
@@ -1297,8 +1159,6 @@ https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMC43Ni4yNDguMTM5L2xpdmUvYmZnZC80
 https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9qd2NkbnF4LmhlYnl1bi5jb20uY24vbGl2ZS94dGNzc2hwZC8xNTAway90endqX3ZpZGVvLm0zdTg
 #EXTINF:-1 group-title="综艺生活",音乐欣赏
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzYxLjIyMS4yMTUuMjU6ODgwMC9obHMvNDkvaW5kZXgubTN1OA
-#EXTINF:-1 group-title="综艺生活",风云音乐
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzE3My4yMDguMjEyLjEzMDo4MTgxLzEwODBwL2Z5eXkubTN1OA
 #EXTINF:-1 group-title="综艺生活",风尚音乐
 https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6NWUwMDoyNDo6MmRdOjY2MTAvMDAwMDAwMDAxMDAwLzEvNTUyOTcyOTA5ODcwMzgzMjE3Ni9pbmRleC5tM3U4P2NoYW5uZWwtaWQ9d2FzdXN5dCZDb250ZW50aWQ9NTUyOTcyOTA5ODcwMzgzMjE3NiZsaXZlbW9kZT0xJnN0YklkPVlhbkctMTk4OQ
 #EXTINF:-1 group-title="综艺生活",高清娱乐
