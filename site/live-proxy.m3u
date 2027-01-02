@@ -1051,8 +1051,6 @@ https://iptv-aggregator.pages.dev/p/aHR0cDovLzYxLjIyMi41My4yNTA6ODA5Mi91cGxvYWQv
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzYxLjIyMS4yMTUuMjU6ODgwMC9obHMvNDMvaW5kZXgubTN1OA
 #EXTINF:-1 group-title="影视",CHC Action (1080p)
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzI3LjQxLjI1MS4xNzoxMDgwL2hscy81MjMvaW5kZXgubTN1OA
-#EXTINF:-1 group-title="影视",CHC Home Theater (1080p)
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzI3LjQxLjI1MS4xNzoxMDgwL2hscy81MjUvaW5kZXgubTN1OA
 #EXTINF:-1 group-title="影视",CHC动作电影
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2NoY2R6Lm0zdTg_YXV0aD10ZXN0cHVi
 #EXTINF:-1 group-title="影视",CHC动作电影 线路2
@@ -1060,13 +1058,17 @@ https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUvY2hjZHou
 #EXTINF:-1 group-title="影视",CHC动作电影 线路3
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvY2hjZHoubTN1OA
 #EXTINF:-1 group-title="影视",CHC家庭影院
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvY2hjanQubTN1OA
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzU4LjE5LjM4LjE2Mjo5OTAxL3RzZmlsZS9saXZlLzEwMDZfMS5tM3U4P2tleT10eGlwdHYmcGxheWxpdmU9MSZhdXRoaWQ9MA
 #EXTINF:-1 group-title="影视",CHC家庭影院 线路2
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1jaGNqdA
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzM5LjEzNC4xOS4xNTMvZGJpcHR2LnNuLmNoaW5hbW9iaWxlLmNvbS9QTFRWLzg4ODg4ODg4LzIyNC8zMjIxMjI2NDYyL2luZGV4Lm0zdTg
 #EXTINF:-1 group-title="影视",CHC家庭影院 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUvY2hjanQubTN1OA
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzI3LjQxLjI1MS4xNzoxMDgwL2hscy81MjUvaW5kZXgubTN1OA
 #EXTINF:-1 group-title="影视",CHC家庭影院 线路4
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5Mi4xNTEuMTUwLjE1NC9saXZlL2NoY2p0Lm0zdTg
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2NoY2p0Lm0zdTg_YXV0aD10ZXN0cHVi
+#EXTINF:-1 group-title="影视",CHC家庭影院 线路5
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvY2hjanQubTN1OA
+#EXTINF:-1 group-title="影视",CHC家庭影院 线路6
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzEyMi4yMjguNzMuMTM4OjIzODAvaHcxbGl2ZS5yeGlwLnNjOTY2NTUuY29tLmh1YW4udHYvbGl2ZS9qYnR5Z3FDSENqdHl5SDI2NV80MDAwLm0zdTg
 #EXTINF:-1 group-title="影视",NewTV 军旅剧场
 https://iptv-aggregator.pages.dev/p/aHR0cDovL1syNDA5OjgwODc6NWUwMDoyNDo6MmRdOjY2MTAvMDAwMDAwMDAxMDAwLzEvMjAwMDAwMDAwMzAwMDAwMDAxNC9pbmRleC5tM3U4P2NoYW5uZWwtaWQ9aG5iYmxpdmUmQ29udGVudGlkPTIwMDAwMDAwMDMwMDAwMDAwMTQmbGl2ZW1vZGU9MSZzdGJJZD1ZYW5HLTE5ODk
 #EXTINF:-1 group-title="影视",NewTV 动作电影
