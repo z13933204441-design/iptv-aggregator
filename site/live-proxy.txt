@@ -170,10 +170,11 @@ CGTN阿语,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly8wNDcyLm9yZy9obHMvY2d0b
 北京卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1iandzaGQ
 北京卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvYmp3c2hkLm0zdTg_YXV0aD10ZXN0MjAyNTEwMDk
 华藏卫视,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly81ZGRjZTMwZWI0YjU1LnN0cmVhbWxvY2submV0L0haVFYvSFpUVi9wbGF5bGlzdC5tM3U4
-厦门卫视,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlMWIua3htLnhtdHYuY24veG10dmJmL3R2emIvbGl2ZS5tM3U4
+厦门卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19YSUFNRU4vR19YSUFNRU4ubTN1OA
 厦门卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUveG13cy5tM3U4
+厦门卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD14bXdz
 厦门卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5Mi4xNTEuMTUwLjE1NC9saXZlL3htd3MubTN1OA
-厦门卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUveG13cy5tM3U4
+厦门卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzIyMy4xMTAuMjQ1LjE1OS9vdHQuanMuY2hpbmFtb2JpbGUuY29tL1BMVFYvMy8yMjQvMzIyMTIyNjk5Ni9pbmRleC5tM3U4
 吉林卫视,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9zaGFuZ3lhbi1saXZvZC1jZG4uY21zcmljdC5jb20vZ2l0dl9saXZlL0dfSklMSU4tSFEvR19KSUxJTi1IUS5tM3U4
 吉林卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19KSUxJTi1IUS9HX0pJTElOLUhRLm0zdTg
 吉林卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1qbHdzaGQ

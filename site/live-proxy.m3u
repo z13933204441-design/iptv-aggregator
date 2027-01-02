@@ -340,13 +340,15 @@ https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2Rx
 #EXTINF:-1 group-title="卫视",华藏卫视
 https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly81ZGRjZTMwZWI0YjU1LnN0cmVhbWxvY2submV0L0haVFYvSFpUVi9wbGF5bGlzdC5tM3U4
 #EXTINF:-1 group-title="卫视",厦门卫视
-https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9saXZlMWIua3htLnhtdHYuY24veG10dmJmL3R2emIvbGl2ZS5tM3U4
+https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19YSUFNRU4vR19YSUFNRU4ubTN1OA
 #EXTINF:-1 group-title="卫视",厦门卫视 线路2
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUveG13cy5tM3U4
 #EXTINF:-1 group-title="卫视",厦门卫视 线路3
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5Mi4xNTEuMTUwLjE1NC9saXZlL3htd3MubTN1OA
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD14bXdz
 #EXTINF:-1 group-title="卫视",厦门卫视 线路4
-https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUveG13cy5tM3U4
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5Mi4xNTEuMTUwLjE1NC9saXZlL3htd3MubTN1OA
+#EXTINF:-1 group-title="卫视",厦门卫视 线路5
+https://iptv-aggregator.pages.dev/p/aHR0cDovLzIyMy4xMTAuMjQ1LjE1OS9vdHQuanMuY2hpbmFtb2JpbGUuY29tL1BMVFYvMy8yMjQvMzIyMTIyNjk5Ni9pbmRleC5tM3U4
 #EXTINF:-1 group-title="卫视",吉林卫视
 https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9zaGFuZ3lhbi1saXZvZC1jZG4uY21zcmljdC5jb20vZ2l0dl9saXZlL0dfSklMSU4tSFEvR19KSUxJTi1IUS5tM3U4
 #EXTINF:-1 group-title="卫视",吉林卫视 线路2

@@ -195,17 +195,18 @@ PINNED_LINES = {
         "http://live.zohi.tv/video/s10001-fztv-3/index.m3u8",
         "http://107.150.60.122/live/dnwshd.m3u8",
     ],
-    # 厦门卫视（2027-01-02 不能播放修复）：原 3 条全为海外 IP 线（同一后端
-    # 173.208、576p，用户本地不能播）。全上游 11 条候选深测：移动 OTT/
-    # 112.25/xiaomidadi/home.wwang 均超时或断连、8.138 线 502、rtp 组播
-    # 非 HLS；cmsrict 猜测名 G_XIAMEN/G_XMWS 返回空播放列表占位（任意名
-    # 均如此）为假线不用。厦门广电官方域名线 live1b.kxm.xmtv.cn 实测
-    # h264 640x360 有真实分片，国内域名置顶；107 线分片吞吐 13Mbps、
-    # 192 线 10Mbps 备选。注：官方线经 Cloudflare 代理实测 500，
-    # 代理版厦门卫视可能播不了，直连版优先。
+    # 厦门卫视（2027-01-02 二次修复）：官方 live1b.kxm.xmtv.cn 360p 线置顶
+    # 后用户反馈本地仍不能播，复测官方线直连/代理均 403，移除不再占用
+    # 首选位。深查发现 cmsrict 无 -HQ 后缀名 G_XIAMEN 为真实流（此前只试
+    # G_XIAMEN-HQ/G_XMWS-HQ 空占位）：国内 CDN 域名线、h264 720x576、
+    # 分片吞吐 4.1~6.5Mbps、代理版播放列表与分片实测均 200，置顶。
+    # 107/63/192 海外 IP 线（576p、分片实测正常）备选，移动 OTT 线
+    # （海外超时、国内可能可播）末位兜底见 EXTRA_LINES；其余候选
+    # 112.25/mobaibox/home.wwang 超时、8.138 502、rtp 组播，均不可用。
     "厦门卫视": [
-        "https://live1b.kxm.xmtv.cn/xmtvbf/tvzb/live.m3u8",
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_XIAMEN/G_XIAMEN.m3u8",
         "http://107.150.60.122/live/xmws.m3u8",
+        "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=xmws",
         "http://192.151.150.154/live/xmws.m3u8",
     ],
     # 广东卫视（2027-01-02 不能播放修复）：原仅 2 线，首线海外 IP 用户本地
@@ -254,6 +255,8 @@ EXTRA_LINES = {
                  "http://223.110.245.136/PLTV/3/224/3221226975/index.m3u8"],
     # 宁夏官方黄河云线：海外 WAF 403，国内宽带可能可播，末位备选
     "宁夏卫视": ["https://hls.ningxiahuangheyun.com/live/nxws1M.m3u8"],
+    # 厦门移动 OTT 线：海外测速超时，国内宽带可能可播，末位备选
+    "厦门卫视": ["http://223.110.245.159/ott.js.chinamobile.com/PLTV/3/224/3221226996/index.m3u8"],
 }
 # 已证实会串台的入口（2027-01-02 复测曾重定向到 yss 延边卫视流），不再收录
 BLOCKED_URLS = {
@@ -272,7 +275,9 @@ BLOCKED_URLS = {
     "http://120.76.248.139/live/bfgd/4200000099.m3u8",
     # 东南卫视 bfgd 线：同上假活（2027-01-02 深测分片超时）
     "http://120.76.248.139/live/bfgd/4200000483.m3u8",
-    # 厦门卫视死线（2027-01-02 深测）：8.138 线 502、xiaomidadi 超时/断连
+    # 厦门卫视死线（2027-01-02 深测）：8.138 线 502、xiaomidadi 超时/断连；
+    # 官方 live1b 线置顶后用户本地仍不能播、复测直连/代理均 403，拉黑
+    "https://live1b.kxm.xmtv.cn/xmtvbf/tvzb/live.m3u8",
     "http://8.138.7.223/tv/fjtv1.php?id=xmws",
     "http://ip1.xiaomidadi.cn:8004/pull/7PXtTuHrH6KsOblC/hls.m3u8",
     # 广东卫视 bfgd 线：两轮深测均断连假线（2027-01-02）
