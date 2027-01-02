@@ -145,7 +145,7 @@ CGTN阿语,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly8wNDcyLm9yZy9obHMvY2d0b
 三沙卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvc3N3cy5tM3U4
 三沙卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL3Nzd3MubTN1OD9hdXRoPXRlc3RwdWI
 三沙卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1zc3dz
-东南卫视,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9zaGFuZ3lhbi1saXZvZC1jZG4uY21zcmljdC5jb20vZ2l0dl9saXZlL0dfRE9OR05BTi1IUS9HX0RPTkdOQU4tSFEubTN1OA
+东南卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19ET05HTkFOLUhRL0dfRE9OR05BTi1IUS5tM3U4
 东南卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL2xpdmUuem9oaS50di92aWRlby9zMTAwMDEtZnp0di0zL2luZGV4Lm0zdTg
 东南卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvZG53c2hkLm0zdTg
 东南卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2Rud3NoZC5tM3U4P2F1dGg9dGVzdHB1Yg

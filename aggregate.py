@@ -188,9 +188,10 @@ PINNED_LINES = {
     # 但分片主机 httplive.slave.bfgd.com.cn 超时/吞吐仅 1.4Mbps（假活线，
     # 已拉黑），其余为海外 IP 线用户本地不能播。全上游 20 条候选两轮深测
     # （分片吞吐+ffprobe）：cmsrict 域名线 1080p h264（国内 CDN、可走代理）
-    # 置顶，zohi.tv 福建官方域名线 1080p、107 线吞吐 10~15Mbps 备选。
+    # 置顶（http 版：https 版经 Cloudflare 代理 1016，http 版代理实测正常），
+    # zohi.tv 福建官方域名线 1080p、107 线吞吐 10~15Mbps 备选。
     "东南卫视": [
-        "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGNAN-HQ/G_DONGNAN-HQ.m3u8",
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGNAN-HQ/G_DONGNAN-HQ.m3u8",
         "http://live.zohi.tv/video/s10001-fztv-3/index.m3u8",
         "http://107.150.60.122/live/dnwshd.m3u8",
     ],

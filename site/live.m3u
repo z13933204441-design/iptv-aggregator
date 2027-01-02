@@ -290,7 +290,7 @@ https://srs.ssws.tv/video/sstv-10/index.m3u8
 #EXTINF:-1 group-title="卫视",三沙卫视 线路5
 https://live2.hnntv.cn/srs/tv/ssws.m3u8
 #EXTINF:-1 group-title="卫视",东南卫视
-https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGNAN-HQ/G_DONGNAN-HQ.m3u8
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGNAN-HQ/G_DONGNAN-HQ.m3u8
 #EXTINF:-1 group-title="卫视",东南卫视 线路2
 http://live.zohi.tv/video/s10001-fztv-3/index.m3u8
 #EXTINF:-1 group-title="卫视",东南卫视 线路3
