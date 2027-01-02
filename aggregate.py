@@ -138,7 +138,9 @@ def classify(name, hint):
         return "国际"
     return "其他"
 
-GROUP_ORDER = ["央视","卫视","戏曲","港澳台","地方/专题","体育","影视","少儿动漫","新闻财经","综艺生活","国际","其他"]
+# 2027-01-02 用户要求删除国际、新闻频道：整组剔除「国际」「新闻财经」，每日更新保持
+DROP_GROUPS = {"国际", "新闻财经"}
+GROUP_ORDER = ["央视","卫视","戏曲","港澳台","地方/专题","体育","影视","少儿动漫","综艺生活","其他"]
 
 # 频道专属优选线（置顶、豁免测速剔除）：测速节点在海外，国内官方域名线常被
 # 地区限制 403 误剔，但用户国内宽带可播；置顶后播放器先试官方线，失败自动切备选。
@@ -161,6 +163,16 @@ PINNED_LINES = {
     "人间卫视": [
         "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8",
         "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8",
+    ],
+    # 山西卫视（2027-01-02 不能播放修复）：原首/末线为 264788 两条，实测重定向
+    # 到 error_account_pirated.mp4 假线（已拉黑，见 BLOCKED_URLS），中间两条海外
+    # IP 线用户本地不能播。全上游 17 条候选三轮深测（分片吞吐+ffprobe）：cmsrict
+    # 域名线 1080p h264（国内 CDN、可走代理）置顶，107 线吞吐 11~12Mbps、
+    # 192 线 4~6Mbps 备选，均为 1080p。
+    "山西卫视": [
+        "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANXI-HQ/G_SHANXI-HQ.m3u8",
+        "http://107.150.60.122/live/sxwshd.m3u8",
+        "http://192.151.150.154/live/sxwshd.m3u8",
     ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
@@ -185,6 +197,9 @@ BLOCKED_URLS = {
     # 人间卫视 IP 线 .m3 与同路径 .m3u8 为同一流重复（且 .m3 后缀个别播放器
     # 识别异常、分片吞吐最差），只保留 .m3u8 版作备选
     "http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3",
+    # 山西卫视 264788 两条：重定向到 error_account_pirated.mp4 假线（2027-01-02 实测）
+    "https://live.264788.xyz/channel/shanxiweishi?streamid=69e002ac7467d661ff7ad0671ed43f16&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+    "https://live.264788.xyz/channel/shanxiweishi?streamid=eeb7d60ca6e0db131ea7a092a3cd28d2&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
 }
 
 
@@ -254,8 +269,11 @@ def _probe_once(url):
             path = urllib.parse.urlparse(url).path.lower()
             if b"<html" in low or b"<!doctype" in low:
                 return (False, ms, "fake", empty)
-            if path.endswith(".mp4") or data[4:8] == b"ftyp":
-                return (False, ms, "fake", empty)  # MP4 点播伪装直播线
+            # 重定向终点也要查：264788 山西卫视线重定向到 error_account_pirated.mp4，
+            # 原始路径无 .mp4、Range 读到的首包偶尔为空，ftyp 检查会漏放
+            final_path = urllib.parse.urlparse(final_url).path.lower()
+            if path.endswith(".mp4") or final_path.endswith(".mp4") or data[4:8] == b"ftyp":
+                return (False, ms, "fake", empty)  # MP4 点播/错误页伪装直播线
             # FLV 流电视端 ExoPlayer 不支持（凤凰多条 .flv/伪 m3u8 实为 FLV 曾被当活线保留）
             if data[:3] == b"FLV" or "flv" in ctype or path.endswith(".flv"):
                 return (False, ms, "fake", empty)
@@ -381,8 +399,6 @@ def check_channels(channels):
         scored = []
         for u in ch["urls"]:
             keep, ms, cat, info = results[u]
-            if keep and ch.get("group") == "国际" and ms is None:
-                keep, cat = False, "dead"
             categories[cat] = categories.get(cat, 0) + 1
             if keep and ch.get("group") == "卫视" and u in sat_retest:
                 keep2, ms2, cat2, _ = sat_retest[u]
@@ -543,7 +559,8 @@ def main():
             if alias_key in CHANNEL_ALIASES:
                 name = CHANNEL_ALIASES[alias_key]
             group = classify(name, hint)
-            # 国际分组恢复：只保留测速实测通过的频道（见 check_channels 严格过滤）
+            if group in DROP_GROUPS:
+                continue
             seen_url.add(u)
             key = norm(name) or name
             if key not in channels:
@@ -562,8 +579,7 @@ def main():
     if CHECK:
         channels = OrderedDict((k, v) for k, v in channels.items() if v["urls"])
     else:
-        # 未测速时国际频道无法确认能看，整组剔除
-        channels = OrderedDict((k, v) for k, v in channels.items() if v["group"] != "国际")
+        channels = OrderedDict((k, v) for k, v in channels.items() if v["group"] not in DROP_GROUPS)
     # 专属优选线置顶（豁免测速剔除，见 PINNED_LINES 说明）
     for pin_name, pin_urls in PINNED_LINES.items():
         key = norm(pin_name) or pin_name
@@ -611,7 +627,6 @@ def main():
                 for u in c["urls"]:
                     f.write(f'{c["name"]},{u}\n')
     write_proxy_files(groups)
-    write_lite_files(groups)
     data = {"updated": now, "total_channels": total, "total_lines": lines, "check": check_info,
             "groups": {g: len(v) for g, v in groups.items()},
             "sources": [{"name": a, "url": b, "parsed": c, "note": d} for a, b, c, d in report],
@@ -658,29 +673,6 @@ def write_proxy_files(groups):
                     f.write(f'{c["name"]},{proxy_url(u)}\n')
     print("代理版订阅已写：site/live-proxy.txt、site/live-proxy.m3u")
 
-LITE_GROUPS = ["央视", "卫视", "戏曲", "港澳台", "地方/专题", "体育", "影视", "少儿动漫"]
-
-def write_lite_files(groups):
-    """精简版订阅 live-lite.txt/live-lite.m3u：只留常用分组（央视/卫视/戏曲/
-    港澳台/地方/体育/影视/少儿），去国际/新闻财经/综艺生活/其他，老盒子翻台更快。
-    完整版 live.txt/live.m3u 不受影响。"""
-    lite = {g: groups[g] for g in LITE_GROUPS if g in groups}
-    with open(SITE / "live-lite.m3u", "w", encoding="utf-8") as f:
-        f.write('#EXTM3U x-tvg-url="https://iptv-org.github.io/epg/guides/cn.xml"\n')
-        for g, chs in lite.items():
-            for c in chs:
-                for i, u in enumerate(c["urls"]):
-                    suffix = "" if i == 0 else f" 线路{i+1}"
-                    f.write(f'#EXTINF:-1 group-title="{g}",{c["name"]}{suffix}\n{u}\n')
-    with open(SITE / "live-lite.txt", "w", encoding="utf-8") as f:
-        for g, chs in lite.items():
-            f.write(f"{g},#genre#\n")
-            for c in chs:
-                for u in c["urls"]:
-                    f.write(f'{c["name"]},{u}\n')
-    n = sum(len(v) for v in lite.values())
-    print(f"精简版订阅已写：site/live-lite.txt、site/live-lite.m3u（{n} 个频道）")
-
 def write_vod_files():
     """影视源接口静态文件：TVBox/影视仓配置 config.json + 自有影片 custom.json。
     点播接口本身在 functions/api/vod.js（Cloudflare Pages Functions，workflow 不动）。
@@ -694,9 +686,6 @@ def write_vod_files():
             "playerType": 1, "ua": "Mozilla/5.0", "epg": "", "logo": "",
         }, {
             "name": "直播(代理)", "type": 0, "url": f"{base_url}/live-proxy.txt",
-            "playerType": 1, "ua": "Mozilla/5.0", "epg": "", "logo": "",
-        }, {
-            "name": "直播(精简)", "type": 0, "url": f"{base_url}/live-lite.txt",
             "playerType": 1, "ua": "Mozilla/5.0", "epg": "", "logo": "",
         }],
         "sites": [{
