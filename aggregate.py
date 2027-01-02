@@ -515,6 +515,19 @@ PINNED_LINES = {
     "广西卫视": [
         "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUANGXI-HQ/G_GUANGXI-HQ.m3u8",
     ],
+    # 华语影院（2027-01-02 不能播放修复）：百视通轮播频道，全部上游
+    # 仅 myIPTV IPv6 一条移动 OTT 线（2409:8087 字面地址，用户本地
+    # 无 IPv6 路由播不了，代理实测 403）。cmsrict 各猜测名
+    # （G_HUAYU/G_HYY 等）均为空播放列表占位，107/38 gslb 无此频道
+    # 入口。改用同一 Contentid 的移动域名线 gslbserv.itv.cmvideo.cn
+    # （fanmingming itv 同格式收录，IPv4 可达）：海外节点 403 地区
+    # 限制、代理同样 403，故不单独代理，国内宽带应可播，置顶；
+    # 同 Contentid 的移动 IPv4 主机线作第二备选，原 IPv6 线保留末位。
+    # Contentid 与上游华语影院条目一致，无串台。
+    "华语影院": [
+        "http://gslbserv.itv.cmvideo.cn/5000000011000288005/1.m3u8?channel-id=bestzb&Contentid=5000000011000288005&livemode=1&stbId=3",
+        "http://39.134.136.161:6610/000000001000/5000000011000288005/index.m3u8?channel-id=bestzb&Contentid=5000000011000288005&livemode=1&stbId=3",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
