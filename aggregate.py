@@ -357,6 +357,32 @@ PINNED_LINES = {
         "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-13-HQ/G_CCTV-13-HQ.m3u8",
         "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv13hd",
     ],
+    # CCTV-14 少儿 / 15 音乐 / 17 农业农村（2027-01-03 不能播放修复）：
+    # 原仅海外 IP 线（204/198/38/63、74/38/63，17 的 cmsrict 线被排
+    # 末位），用户本地不能播。cmsrict 国内 CDN G_CCTV-{14,15,17}-HQ
+    # 均为真实流（h264 1920x1080+AAC、播放列表 10 分片 PDT 实时、
+    # 抓帧台标分别为 CCTV14 少儿/CCTV15 音乐/CCTV17 农业农村、无串台），
+    # http 置顶、https 第二，原海外线备选。其余 cmsrict 猜测名
+    # （G_CCTV-{14,15,17}、G_CCTV{14,15,17}-HQ）均为空占位。
+    # 央视 1~17 规则不变。
+    "CCTV-14 少儿": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-14-HQ/G_CCTV-14-HQ.m3u8",
+        "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-14-HQ/G_CCTV-14-HQ.m3u8",
+        "http://204.12.221.218:8181/3m1080p/cctv14.m3u8",
+        "http://198.204.228.26/live/cctv14hd.m3u8",
+    ],
+    "CCTV-15 音乐": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-15-HQ/G_CCTV-15-HQ.m3u8",
+        "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-15-HQ/G_CCTV-15-HQ.m3u8",
+        "http://204.12.221.218:8181/3m1080p/cctv15.m3u8",
+        "http://198.204.228.26/live/cctv15hd.m3u8",
+    ],
+    "CCTV-17 农业农村": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-17-HQ/G_CCTV-17-HQ.m3u8",
+        "https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-17-HQ/G_CCTV-17-HQ.m3u8",
+        "http://74.91.26.218:82/live/cctv17hd.m3u8",
+        "http://38.75.136.137:98/gslb/dsdqbv/cctv17hd.m3u8?auth=test20251009",
+    ],
     # 人间卫视（2027-01-02 卡顿优化）：全部上游只有台湾源站 bltvhd/bltv1 一个
     # 720p 约 2.5Mbps 流，IP 与 streamlock 域名同源。原排序 IP 线首字节略快
     # 排第一，但三轮分片吞吐中位仅 0.83Mbps（域名线 1.41~1.5Mbps）且代理版

@@ -53,21 +53,21 @@ CCTV-13 新闻,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kL
 CCTV-13 新闻,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9zaGFuZ3lhbi1saXZvZC1jZG4uY21zcmljdC5jb20vZ2l0dl9saXZlL0dfQ0NUVi0xMy1IUS9HX0NDVFYtMTMtSFEubTN1OA
 CCTV-13 新闻,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1jY3R2MTNoZA
 CCTV-13 新闻,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djEzaGQubTN1OD9hdXRoPXRlc3QyMDI1MTAwOQ
+CCTV-14 少儿,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19DQ1RWLTE0LUhRL0dfQ0NUVi0xNC1IUS5tM3U4
+CCTV-14 少儿,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9zaGFuZ3lhbi1saXZvZC1jZG4uY21zcmljdC5jb20vZ2l0dl9saXZlL0dfQ0NUVi0xNC1IUS9HX0NDVFYtMTQtSFEubTN1OA
 CCTV-14 少儿,https://iptv-aggregator.pages.dev/p/aHR0cDovLzIwNC4xMi4yMjEuMjE4OjgxODEvM20xMDgwcC9jY3R2MTQubTN1OA
 CCTV-14 少儿,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUvY2N0djE0aGQubTN1OA
-CCTV-14 少儿,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djE0aGQubTN1OD9hdXRoPXRlc3QyMDI1MTAwOQ
-CCTV-14 少儿,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1jY3R2MTRoZA
+CCTV-15 音乐,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19DQ1RWLTE1LUhRL0dfQ0NUVi0xNS1IUS5tM3U4
+CCTV-15 音乐,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9zaGFuZ3lhbi1saXZvZC1jZG4uY21zcmljdC5jb20vZ2l0dl9saXZlL0dfQ0NUVi0xNS1IUS9HX0NDVFYtMTUtSFEubTN1OA
 CCTV-15 音乐,https://iptv-aggregator.pages.dev/p/aHR0cDovLzIwNC4xMi4yMjEuMjE4OjgxODEvM20xMDgwcC9jY3R2MTUubTN1OA
 CCTV-15 音乐,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUvY2N0djE1aGQubTN1OA
-CCTV-15 音乐,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djE1aGQubTN1OD9hdXRoPXRlc3QyMDI1MTAwOQ
-CCTV-15 音乐,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1jY3R2MTVoZA
 CCTV-16 奥林匹克,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djE2aGQubTN1OD9hdXRoPXRlc3QyMDI1MTAwOQ
 CCTV-16 奥林匹克,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxcHViL2NjdHYxNmhkLm0zdTg_YXV0aD10ZXN0cHVi
 CCTV-16 奥林匹克,https://iptv-aggregator.pages.dev/p/aHR0cDovLzE4My4xMjkuMjU1LjY2Ojg0ODAvaGxzLzE3L2luZGV4Lm0zdTg
 CCTV-17 农业农村,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19DQ1RWLTE3LUhRL0dfQ0NUVi0xNy1IUS5tM3U4
+CCTV-17 农业农村,https://iptv-aggregator.pages.dev/p/aHR0cHM6Ly9zaGFuZ3lhbi1saXZvZC1jZG4uY21zcmljdC5jb20vZ2l0dl9saXZlL0dfQ0NUVi0xNy1IUS9HX0NDVFYtMTctSFEubTN1OA
 CCTV-17 农业农村,https://iptv-aggregator.pages.dev/p/aHR0cDovLzc0LjkxLjI2LjIxODo4Mi9saXZlL2NjdHYxN2hkLm0zdTg
 CCTV-17 农业农村,https://iptv-aggregator.pages.dev/p/aHR0cDovLzM4Ljc1LjEzNi4xMzc6OTgvZ3NsYi9kc2RxYnYvY2N0djE3aGQubTN1OD9hdXRoPXRlc3QyMDI1MTAwOQ
-CCTV-17 农业农村,https://iptv-aggregator.pages.dev/p/aHR0cDovLzYzLjE0MS4yMzAuMTc4OjgyL2dzbGIvemJkcTUubTN1OD9pZD1jY3R2MTdoZA
 卫视,#genre#
 东南卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19ET05HTkFOLUhRL0dfRE9OR05BTi1IUS5tM3U4
 东南卫视,https://iptv-aggregator.pages.dev/p/aHR0cDovL2xpdmUuem9oaS50di92aWRlby9zMTAwMDEtZnp0di0zL2luZGV4Lm0zdTg
