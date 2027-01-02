@@ -114,9 +114,13 @@ CHANNEL_ALIASES = {
     "澳门莲花": "莲花卫视", "澳门莲花卫视": "莲花卫视", "Lotus TV": "莲花卫视",
     # 农林卫视全称陕西农林卫视，上游两种写法并存，合并候选避免拆条目
     "陕西农林卫视": "农林卫视",
+    # 金鹰卡通（2027-01-02 用户要求添加）：iptv-org 英文名 Golden Eagle
+    # Cartoon 此前被 classify 判「国际」整组剔除，中文名候选又多为死线，
+    # 导致频道缺失；别名归一后归少儿动漫组（classify 含金鹰卡通）。
+    "Golden Eagle Cartoon": "金鹰卡通",
 }
 # 候选池扩容频道：上游候选多但失效/假线比例高，默认 cap 6 会把可用线挤在池外
-WIDE_CAP_NAMES = {"凤凰中文", "凤凰资讯", "凤凰香港", "凤凰电影"}
+WIDE_CAP_NAMES = {"凤凰中文", "凤凰资讯", "凤凰香港", "凤凰电影", "金鹰卡通"}
 
 def classify(name, hint):
     n, h = name, (hint or "")
@@ -397,6 +401,17 @@ PINNED_LINES = {
         "http://198.204.228.26/live/nfws.m3u8",
         "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=nfws",
     ],
+    # 金鹰卡通（2027-01-02 用户要求添加，归少儿动漫组）：全部上游候选
+    # 深测——zby TLS 握手失败、iptv1688 断连、tvbox6 返回网页假线、
+    # wwang/freetv 四线/1.24/112.25/gitv 均超时、教育网线 503；
+    # 芒果官方 mgtv 360p 线实测可播但为带签名地址（数小时过期），
+    # 不静态置顶，靠 hujingguang 上游每日刷新进候选池（已扩容 cap）。
+    # cmsrict G_JINYING（无 -HQ 后缀为真实流，-HQ 等变体为空占位）
+    # 国内 CDN 域名线 h264 720x576、两轮分片吞吐 8.7~9.0Mbps、
+    # 抓帧台标「金鹰卡通」无串台、代理版实测 200，置顶。
+    "金鹰卡通": [
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JINYING/G_JINYING.m3u8",
+    ],
 }
 # 备选兜底线（排在实测线之后、豁免测速剔除，总数上限 5）：
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
@@ -430,6 +445,9 @@ EXTRA_LINES = {
     "农林卫视": ["https://live.chinacert.cftest5.cn/cnmg/live/956904896",
                  "http://itv.ahau.edu.cn:81/nlws/sd/live.m3u8",
                  "http://home.wwang.pw:35455/itv/1000000005000266003.m3u8?cdn=ystenlive"],
+    # 金鹰卡通移动 OTT 线（iptv-org 收录）：海外测速超时，国内宽带
+    # 可能可播，末位备选
+    "金鹰卡通": ["http://223.110.245.145/ott.js.chinamobile.com/PLTV/3/224/3221226303/index.m3u8"],
 }
 # 已证实会串台的入口（2027-01-02 复测曾重定向到 yss 延边卫视流），不再收录
 BLOCKED_URLS = {
@@ -480,6 +498,8 @@ BLOCKED_URLS = {
     "http://43.143.123.112:8168/migu/migu.php?uid=13600944913&ukey=123456&pid=956904896",
     # 云南卫视 bfgd 线：播放列表活、分片断连假活（2027-01-02 深测）
     "http://120.76.248.139/live/bfgd/4200000482.m3u8",
+    # 金鹰卡通 tvbox6 线：返回 HTML 网页假线（2027-01-02 深测）
+    "http://tvbox6.icu/tv/mgtv.php?id=287",
 }
 # 按频道拉黑的串台线模式（URL 含任一子串即对该频道剔除，但对正确频道保留）：
 # 山西/陕西拼音与缩写易混，2027-01-02 抓帧看台标核实：cmsrict G_SHANXI-HQ
