@@ -142,10 +142,18 @@ GROUP_ORDER = ["央视","卫视","戏曲","港澳台","地方/专题","体育","
 
 # 频道专属优选线（置顶、豁免测速剔除）：测速节点在海外，国内官方域名线常被
 # 地区限制 403 误剔，但用户国内宽带可播；置顶后播放器先试官方线，失败自动切备选。
-# 三沙卫视：原 4 条全为海外 IP 直连线（1080p 约 4.2Mbps，用户本地不能播、代理版
-# IP 线也被 Cloudflare 拦），官方 ssws.tv 域名线来自 hujingguang 上游，海外节点 403。
+# 三沙卫视：2027-01-02 二次修复。官方 srs.ssws.tv 置顶版用户反馈仍不能播：
+# 官方线海外/代理均 403，用户本地亦未播通，置顶只会拖慢切线。全部上游深查
+# （含 jincg99/iptv-org 新源）仅 8 条候选，实测能播的只有 3 条海外 IP 入口
+# （同一后端 204.12.242.162、1080p 分片正常）；hnntv 官方域名线 403/404、
+# 8.138 线为广告 mp4 假线、nn.7x9d 404、home.wwang 超时，均不可用。
+# 故实测 IP 线置顶先播，官方域名线降为末位备选（见 EXTRA_LINES）。
 PINNED_LINES = {
-    "三沙卫视": ["https://srs.ssws.tv/video/sstv-10/index.m3u8"],
+    "三沙卫视": [
+        "http://107.150.60.122/live/ssws.m3u8",
+        "http://38.75.136.137:98/gslb/dsdqpub/ssws.m3u8?auth=testpub",
+        "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ssws",
+    ],
     # 人间卫视（2027-01-02 卡顿优化）：全部上游只有台湾源站 bltvhd/bltv1 一个
     # 720p 约 2.5Mbps 流，IP 与 streamlock 域名同源。原排序 IP 线首字节略快
     # 排第一，但三轮分片吞吐中位仅 0.83Mbps（域名线 1.41~1.5Mbps）且代理版
@@ -159,6 +167,9 @@ PINNED_LINES = {
 # 凤凰的移动 OTT 线（iptv-org 收录）海外测速节点超时被剔，国内宽带可能可播，
 # 作末位备选不影响首选；实测线全挂时播放器自动切到它。
 EXTRA_LINES = {
+    # 三沙官方域名线：海外/代理 403、用户本地置顶未播通，仅末位备选
+    "三沙卫视": ["https://srs.ssws.tv/video/sstv-10/index.m3u8",
+                 "https://live2.hnntv.cn/srs/tv/ssws.m3u8"],
     "凤凰中文": ["http://223.110.245.139/ott.js.chinamobile.com/PLTV/3/224/3221226922/index.m3u8"],
     "凤凰资讯": ["http://223.110.245.167/ott.js.chinamobile.com/PLTV/3/224/3221226923/index.m3u8"],
     "凤凰香港": ["https://epg.pw/stream/5f16dc7fc8aaaed3205516c63e4a8c24bca9dbba1181684244729cf574505b0e.m3u8",
@@ -167,6 +178,10 @@ EXTRA_LINES = {
 # 已证实会串台的入口（2027-01-02 复测曾重定向到 yss 延边卫视流），不再收录
 BLOCKED_URLS = {
     "http://198.204.228.26/live/ssws.m3u8",
+    # 三沙假线/死线（2027-01-02 深测）：8.138 跳广告 mp4、nn.7x9d 404、
+    # livessws.hnntv 404、home.wwang 超时
+    "http://8.138.7.223/tv/ssws.m3u8",
+    "https://livessws.hnntv.cn/live/ssws_260111hnntv.m3u8",
     # 人间卫视 IP 线 .m3 与同路径 .m3u8 为同一流重复（且 .m3 后缀个别播放器
     # 识别异常、分片吞吐最差），只保留 .m3u8 版作备选
     "http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3",
@@ -566,7 +581,7 @@ def main():
             channels[key] = {"name": extra_name, "group": classify(extra_name, ""), "urls": [], "latency_ms": []}
         ch = channels[key]
         for u in extra_urls:
-            if u not in ch["urls"] and len(ch["urls"]) < 5:
+            if u not in ch["urls"] and len(ch["urls"]) < 6:
                 ch["urls"].append(u)
                 ch.setdefault("latency_ms", []).append(None)
     check_info["ffprobe"] = ffprobe_sample(channels) if CHECK else {"enabled": False}
