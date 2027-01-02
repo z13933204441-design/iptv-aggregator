@@ -402,9 +402,9 @@ http://198.204.228.26/live/ahwshd.m3u8
 #EXTINF:-1 group-title="卫视",安徽卫视 线路3
 http://173.208.212.130:8181/720p/ahws.m3u8
 #EXTINF:-1 group-title="卫视",山东卫视
-http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANDONG-HQ/G_SHANDONG-HQ.m3u8
-#EXTINF:-1 group-title="卫视",山东卫视 线路2
 http://107.150.60.122/live/sdwshd.m3u8
+#EXTINF:-1 group-title="卫视",山东卫视 线路2
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANDONG-HQ/G_SHANDONG-HQ.m3u8
 #EXTINF:-1 group-title="卫视",山东卫视 线路3
 http://222.90.21.30:9901/hls/26/index.m3u8
 #EXTINF:-1 group-title="卫视",山东卫视 线路4

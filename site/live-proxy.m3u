@@ -402,9 +402,9 @@ https://iptv-aggregator.pages.dev/p/aHR0cDovLzE5OC4yMDQuMjI4LjI2L2xpdmUvYWh3c2hk
 #EXTINF:-1 group-title="卫视",安徽卫视 线路3
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzE3My4yMDguMjEyLjEzMDo4MTgxLzcyMHAvYWh3cy5tM3U4
 #EXTINF:-1 group-title="卫视",山东卫视
-https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19TSEFORE9ORy1IUS9HX1NIQU5ET05HLUhRLm0zdTg
-#EXTINF:-1 group-title="卫视",山东卫视 线路2
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzEwNy4xNTAuNjAuMTIyL2xpdmUvc2R3c2hkLm0zdTg
+#EXTINF:-1 group-title="卫视",山东卫视 线路2
+https://iptv-aggregator.pages.dev/p/aHR0cDovL3NoYW5neWFuLWxpdm9kLWNkbi5jbXNyaWN0LmNvbS9naXR2X2xpdmUvR19TSEFORE9ORy1IUS9HX1NIQU5ET05HLUhRLm0zdTg
 #EXTINF:-1 group-title="卫视",山东卫视 线路3
 https://iptv-aggregator.pages.dev/p/aHR0cDovLzIyMi45MC4yMS4zMDo5OTAxL2hscy8yNi9pbmRleC5tM3U4
 #EXTINF:-1 group-title="卫视",山东卫视 线路4

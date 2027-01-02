@@ -204,9 +204,12 @@ PINNED_LINES = {
     # 失败，假活线，已拉黑），次线海外 IP 用户本地不能播。全上游 29 条候选
     # 三轮深测：cmsrict 域名线 1080p h264（国内 CDN、可走代理）置顶，
     # 107 线吞吐 5.5Mbps、222 国内 IP 线 hevc 1080p 备选。
+    # 山东卫视无声修复（2027-01-02）：cmsrict 首线有 AAC 音轨但音量实测
+    # mean -28.9dB 明显偏低（用户反馈没声音），107 线 mean -19.8dB 正常，
+    # 故 107 置顶、cmsrict 降第二、222 第三。
     "山东卫视": [
-        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANDONG-HQ/G_SHANDONG-HQ.m3u8",
         "http://107.150.60.122/live/sdwshd.m3u8",
+        "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANDONG-HQ/G_SHANDONG-HQ.m3u8",
         "http://222.90.21.30:9901/hls/26/index.m3u8",
     ],
     # 东南卫视（2027-01-02 不能播放修复）：原首线 120.76 bfgd 播放列表活着
